@@ -479,3 +479,10 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Run CI/build and review migration/function security before merge.
 - [ ] Apply the migration and deploy the Edge Function to Supabase only after CI passes; verify order creation, owner-only history, cart clearing, and no payment/entitlement side effects with an authorized adult-managed test account.
 - [ ] Seller order management and private product file upload/delivery are still outstanding. This change does not enable real commerce.
+
+
+### 2026-12-18 — Demo order migration and Edge Function hardening follow-up
+- [x] Confirmed Supabase migration `20261218102804_server_side_demo_orders` is applied and the `create-demo-order` Edge Function is ACTIVE with JWT verification enabled.
+- [x] Tightened the stored function to lock the buyer's basket rows as well as product/store rows while calculating and snapshotting the order, preventing concurrent basket edits from changing the transaction midway.
+- [x] Replaced wildcard CORS with the existing production, localhost, and Vercel preview origin allow-list pattern used by the other marketplace functions.
+- [ ] Merge this migration-source/Edge Function sync fix and redeploy the function; run authenticated E2E once an authorized test account and approved published product exist.

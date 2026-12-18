@@ -1,39 +1,64 @@
-import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.1";
+import { createClient } from 'npm:@supabase/supabase-js@2.120.1';
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
+const URL = Deno.env.get('SUPABASE_URL')!;
+const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
+const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+const PRODUCTION_ORIGIN = 'https://wiggleberry-studio-mu.vercel.app';
+const PREVIEW_ORIGIN = /^https:\/\/wiggleberry-studio-[a-z0-9-]+-morepp\.vercel\.app$/;
+const isAllowedOrigin = (origin: string) => origin === PRODUCTION_ORIGIN || origin === 'http://localhost:5173' || PREVIEW_ORIGIN.test(origin);
 
-Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+function respond(body: unknown, status: number, origin: string) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Vary': 'Origin',
+    },
+  });
+}
 
-  try {
-    const authorization = req.headers.get("Authorization") || "";
-    const token = authorization.replace(/^Bearer\s+/i, "");
-    if (!token) return new Response(JSON.stringify({ error: "Sign in is required" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+Deno.serve(async (request: Request) => {
+  const origin = request.headers.get('origin') || '';
+  if (!isAllowedOrigin(origin)) return respond({ error: 'Origin not allowed' }, 403, '');
+  if (request.method === 'OPTIONS') return new Response('ok', {
+    headers: {
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Vary': 'Origin',
+    },
+  });
+  if (request.method !== 'POST') return respond({ error: 'Method not allowed' }, 405, origin);
+  const authorization = request.headers.get('Authorization');
+  if (!authorization?.startsWith('Bearer ')) return respond({ error: 'Authentication required' }, 401, origin);
 
-    const url = Deno.env.get("SUPABASE_URL");
-    const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    if (!url || !anonKey || !serviceKey) throw new Error("Server configuration is incomplete");
+  const userClient = createClient(URL, ANON_KEY, {
+    global: { headers: { Authorization: authorization } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const serviceClient = createClient(URL, SERVICE_ROLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data: userData, error: userError } = await userClient.auth.getUser();
+  if (userError || !userData.user) return respond({ error: 'Invalid session' }, 401, origin);
 
-    const authClient = createClient(url, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false, autoRefreshToken: false } });
-    const { data: { user }, error: authError } = await authClient.auth.getUser(token);
-    if (authError || !user) return new Response(JSON.stringify({ error: "Your session is invalid or expired" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  let payload: { confirm_demo?: boolean };
+  try { payload = await request.json(); }
+  catch { return respond({ error: 'Invalid JSON body' }, 400, origin); }
+  if (payload.confirm_demo !== true) return respond({ error: 'Explicit demo-order confirmation is required' }, 400, origin);
 
-    const body = await req.json().catch(() => ({}));
-    if (body?.confirm_demo !== true) return new Response(JSON.stringify({ error: "Explicit demo-order confirmation is required" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-
-    const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data: orderId, error } = await admin.rpc("create_demo_order", { p_buyer_user_id: user.id });
-    if (error) throw error;
-
-    return new Response(JSON.stringify({ order_id: orderId, status: "demo_completed", payment_collected: false, download_entitlements_created: false }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-  } catch (error) {
-    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : "Unable to create demo order" }), { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-  }
+  const { data: orderId, error } = await serviceClient.rpc('create_demo_order', {
+    p_buyer_user_id: userData.user.id,
+  });
+  if (error) return respond({ error: error.message }, 400, origin);
+  return respond({
+    order_id: orderId,
+    status: 'demo_completed',
+    payment_collected: false,
+    download_entitlements_created: false,
+  }, 200, origin);
 });

@@ -40,7 +40,7 @@ begin
       and p.published_at is not null
       and p.currency = 'USD'
     order by ci.created_at
-    for share of p, s
+    for share of ci, p, s
   loop
     if v_item.quantity < 1 or v_item.quantity > 99 or v_item.price_cents < 1 then
       raise exception 'Basket contains an invalid item';
@@ -69,7 +69,7 @@ begin
       and p.published_at is not null
       and p.currency = 'USD'
     order by ci.created_at
-    for share of p, s
+    for share of ci, p, s
   loop
     v_line_total := v_item.price_cents * v_item.quantity;
     v_rate := case when v_line_total <= 1000 then 1000 else 1500 end;
