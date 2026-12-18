@@ -353,3 +353,13 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Full marketplace audit remains open: storefront is a preview, live inventory is empty, basket is local-only, and real checkout/orders/payments, seller ledger/payouts, private digital file storage/downloads, real launch assets, legal/support content, admin bootstrap, Google OAuth E2E, and browser/accessibility/security QA remain incomplete.
 - [ ] Cloudflare R2 and payment provider activation are intentionally deferred per current project direction. No Cloudflare or payment gateway configuration was changed.
 - [ ] Fix branch: fix/mobile-render-crash-audit-2026-12-18. Changes are subject to CI and production verification before merge.
+
+
+### 2026-12-18 — Demo shopping journey
+- [x] Added a clearly labelled local demo checkout from the basket, with required name/email validation and an order summary.
+- [x] Added local demo order confirmation with a reference, line items, total, and explicit no-payment/no-delivery disclosure.
+- [x] Demo orders persist only in the current browser via localStorage; no Supabase order rows, payment details, emails, file delivery, or seller payouts are created.
+- [x] Added responsive styling for checkout and order confirmation.
+- [x] Local verification: npm test passes (5/5); Vite production build passes.
+- [ ] Browser E2E on an actual mobile viewport remains pending; the sandbox has no installed browser binary.
+- [ ] Current Vercel deployment quota is exhausted for API-created deployments; Vercel CLI sandbox is unauthenticated. Production alias remains on the prior deployed commit until an authorized deployment can be created.
