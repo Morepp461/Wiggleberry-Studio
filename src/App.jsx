@@ -30,6 +30,7 @@ function App(){
  const [category,setCategory]=useState('All activities'),[query,setQuery]=useState(''),[saved,setSaved]=useState([]),[cart,setCart]=useState([]),[menu,setMenu]=useState(false),[notice,setNotice]=useState(''),[accountTab,setAccountTab]=useState('buyer'),[formSent,setFormSent]=useState(false);
  const [session,setSession]=useState(null),[authEvent,setAuthEvent]=useState(null),[profile,setProfile]=useState(null),[roles,setRoles]=useState([]),[application,setApplication]=useState(null),[sellerStore,setSellerStore]=useState(null),[sellerProducts,setSellerProducts]=useState([]);
  const [editingProduct,setEditingProduct]=useState(null);
+ const [liveProducts,setLiveProducts]=useState(null),[liveCategories,setLiveCategories]=useState(null);
  useEffect(()=>{const update=()=>{setRoute(window.location.pathname.split('/').filter(Boolean).join('/')||'home');setMenu(false);setFormSent(false);setNotice('');window.scrollTo({top:0,behavior:'auto'});};window.addEventListener('popstate',update);return()=>window.removeEventListener('popstate',update);},[]);
  useEffect(()=>{
   if(!supabaseConfigured||!supabase){setSession(null);return;}
@@ -69,16 +70,50 @@ function App(){
  },[session?.user?.id]);
  const handleSignOut=async()=>{if(!supabase)return;const {error}=await supabase.auth.signOut();if(error)setNotice(error.message);else setNotice('You have signed out.');};
  const handleSellerSubmitted=data=>{setApplication(data);setNotice('Seller application submitted for review.');};
+ useEffect(()=>{
+  if(!supabaseConfigured||!supabase){setLiveProducts(null);setLiveCategories(null);return;}
+  let active=true;
+  async function loadCatalog(){
+   const [productResult,categoryResult]=await Promise.all([
+    supabase.from('products').select('id,slug,title,subtitle,description,price_cents,currency,age_min,age_max,page_count,product_type,categories(name)').eq('status','published').not('published_at','is',null).order('published_at',{ascending:false}),
+    supabase.from('categories').select('id,slug,name').eq('is_active',true).order('sort_order')
+   ]);
+   if(!active)return;
+   if(!productResult.error){
+    const palette=['peach','mint','lilac','yellow','blue','pink'];
+    setLiveProducts((productResult.data||[]).map((item,index)=>({
+     id:item.id,slug:item.slug,title:item.title,subtitle:item.subtitle||item.description.slice(0,90),
+     category:item.categories?.name||'Activities',
+     age:item.age_min===null&&item.age_max===null?'All ages':`Ages ${item.age_min??'?'}–${item.age_max??'?'}`,
+     pages:item.page_count?`${item.page_count} activity pages`:'Digital printable',
+     price:item.price_cents/100,color:palette[index%palette.length],mark:'PLAY',emoji:'✿',description:item.description
+    })));
+   }
+   if(!categoryResult.error)setLiveCategories(categoryResult.data||[]);
+  }
+  loadCatalog().catch(()=>{if(active)setNotice('The live catalogue could not be loaded.');});
+  return()=>{active=false;};
+ },[session?.user?.id]);
+ useEffect(()=>{
+  if(!session?.user?.id||!supabase){return;}
+  let active=true;
+  supabase.from('wishlist_items').select('product_id').eq('user_id',session.user.id)
+   .then(({data,error})=>{if(active&&!error)setSaved((data||[]).map(item=>item.product_id));});
+  return()=>{active=false;};
+ },[session?.user?.id]);
+
 
  const [page,slug='']=route.split('/');
  const count=cart.reduce((n,item)=>n+item.qty,0);
- const shown=useMemo(()=>products.filter(p=>(category==='All activities'||p.category===category)&&(p.title+p.subtitle+p.category).toLowerCase().includes(query.toLowerCase())&&(page!=='wishlist'||saved.includes(p.id))),[category,query,page,saved]);
+ const catalogProducts=liveProducts?.length?liveProducts:products;
+ const categoryOptions=liveCategories?.length?['All activities',...liveCategories.map(item=>item.name)]:categories;
+ const shown=useMemo(()=>catalogProducts.filter(p=>(category==='All activities'||p.category===category)&&(p.title+p.subtitle+p.category).toLowerCase().includes(query.toLowerCase())&&(page!=='wishlist'||saved.includes(p.id))),[catalogProducts,category,query,page,saved]);
  const go=(id,value)=>{window.history.pushState({},'',pathFor(id,value));setRoute(value?`${id}/${value}`:id);setMenu(false);window.scrollTo({top:0,behavior:'smooth'});};
- const save=id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]);
+ const save=async id=>{const wasSaved=saved.includes(id);setSaved(s=>wasSaved?s.filter(x=>x!==id):[...s,id]);if(session?.user?.id&&supabase){const result=wasSaved?await supabase.from('wishlist_items').delete().eq('user_id',session.user.id).eq('product_id',id):await supabase.from('wishlist_items').insert({user_id:session.user.id,product_id:id});if(result.error)setNotice('Wishlist could not be synced.');}};
  const add=id=>{setCart(c=>c.some(x=>x.id===id)?c.map(x=>x.id===id?{...x,qty:x.qty+1}:x):[...c,{id,qty:1}]);setNotice('Added to your preview basket. Checkout is not active yet.');};
- const cartTotal=cart.reduce((sum,item)=>sum+products.find(p=>p.id===item.id).price*item.qty,0);
+ const cartTotal=cart.reduce((sum,item)=>sum+(catalogProducts.find(p=>p.id===item.id)?.price||0)*item.qty,0);
  const openProduct=p=>go('products',p.slug);
- const selected=products.find(p=>p.slug===slug||p.id===slug);
+ const selected=catalogProducts.find(p=>p.slug===slug||p.id===slug);
  useEffect(()=>{
   const pageTitles={home:'Little pages, big imaginations',explore:'Explore printable activities',categories:'Activity categories',wishlist:'Your wishlist',cart:'Your basket',freebies:'Free printable activities',about:'About Wiggleberry Studio',faq:'Frequently asked questions',contact:'Contact Wiggleberry Studio',learn:'Learning resources',stores:'Creator directory','print-guide':'Printable activity print guide',account:'Your account',seller:'Creator workspace',admin:'Marketplace admin preview'};
   const title=page==='products'&&selected?selected.title:page==='policy'?(slug==='privacy'?'Privacy overview':slug==='seller'?'Seller policy preview':slug==='refunds'?'Refund policy preview':slug==='usage'?'Personal use licence preview':'Marketplace terms preview'):(pageTitles[page]||'Wiggleberry Studio');
@@ -95,7 +130,7 @@ function App(){
  },[page,slug,selected]);
  const header=<><div className="wb-announcement">🌼 LITTLE PAGES, BIG IMAGINATIONS <span>•</span> A HAPPY LITTLE WORLD IS GROWING</div><header className="wb-header"><Brand/><button className="wb-menu-button" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label="Toggle navigation">{menu?'×':'☰'}</button><nav className={menu?'wb-nav open':'wb-nav'} aria-label="Main navigation">{nav.map(([id,label])=><a key={id} className={page===id?'active':''} href={pathFor(id)}>{label}</a>)}</nav><a className="wb-header-cta" href={pathFor('explore')}>Explore the shop ↗</a><a className="wb-cart-trigger" href={pathFor('cart')}>Bag <b>{count}</b></a></header></>;
  const footer=<footer className="wb-footer"><Brand/><p>Little pages, big imaginations. Made with care for curious families. ♥</p><div><a href={pathFor('faq')}>Help & FAQ</a><a href={pathFor('contact')}>Contact</a><a href={pathFor('policy','privacy')}>Privacy</a><a href={pathFor('policy','terms')}>Terms</a><a href={pathFor('policy','refunds')}>Refunds</a><a href={pathFor('print-guide')}>Print guide</a><a href={pathFor('learn')}>Learning resources</a><a href={pathFor('stores')}>Creators</a><a href={pathFor('seller','apply')}>Sell with us</a></div><small>© {new Date().getFullYear()} Wiggleberry Studio. All little rights reserved.</small></footer>;
- const catalog=<section className="wb-catalog"><div className="wb-section-top"><div><Eyebrow>THE FUN STARTS HERE</Eyebrow><h2>Find a little something<br/>for every <em>curious mind.</em></h2></div><p>Cheerful printable activity ideas for tiny hands, bright ideas, and lovely little learning moments.</p></div><div className="wb-tools"><label className="wb-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search activities..." aria-label="Search activities"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search">×</button>}</label><div className="wb-category-scroll">{categories.map(c=><button key={c} className={category===c?'selected':''} onClick={()=>{setCategory(c);if(page!=='categories')go('categories');}}>{c}</button>)}</div></div><div className="wb-product-grid">{shown.length?shown.map(p=><ProductCard key={p.id} p={p} saved={saved.includes(p.id)} onSave={save} onOpen={openProduct} onAdd={add}/>):<div className="wb-empty"><span>🌱</span><h3>{page==='wishlist'?'Your wishlist is waiting':'No little matches yet'}</h3><p>{page==='wishlist'?'Save an activity with the heart button and it will appear here.':'Try another search or category.'}</p><button onClick={()=>{setQuery('');setCategory('All activities');go('explore');}}>See all activities</button></div>}</div><div className="wb-coming-note"><span>🌱</span><div><b>Preview collection</b><p>Sample listings help preview the shop experience. These are not purchasable products and no files are available yet.</p></div></div></section>;
+ const catalog=<section className="wb-catalog"><div className="wb-section-top"><div><Eyebrow>THE FUN STARTS HERE</Eyebrow><h2>Find a little something<br/>for every <em>curious mind.</em></h2></div><p>Cheerful printable activity ideas for tiny hands, bright ideas, and lovely little learning moments.</p></div><div className="wb-tools"><label className="wb-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search activities..." aria-label="Search activities"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search">×</button>}</label><div className="wb-category-scroll">{categoryOptions.map(c=><button key={c} className={category===c?'selected':''} onClick={()=>{setCategory(c);if(page!=='categories')go('categories');}}>{c}</button>)}</div></div><div className="wb-product-grid">{shown.length?shown.map(p=><ProductCard key={p.id} p={p} saved={saved.includes(p.id)} onSave={save} onOpen={openProduct} onAdd={add}/>):<div className="wb-empty"><span>🌱</span><h3>{page==='wishlist'?'Your wishlist is waiting':'No little matches yet'}</h3><p>{page==='wishlist'?'Save an activity with the heart button and it will appear here.':'Try another search or category.'}</p><button onClick={()=>{setQuery('');setCategory('All activities');go('explore');}}>See all activities</button></div>}</div><div className="wb-coming-note"><span>🌱</span><div><b>Preview collection</b><p>Sample listings help preview the shop experience. These are not purchasable products and no files are available yet.</p></div></div></section>;
  let body;
  if(page==='home') body=<><section className="wb-hero" id="home"><div className="wb-hero-copy"><Eyebrow>MADE FOR LITTLE LEARNERS</Eyebrow><h1>Little pages.<br/><em>Big</em> imaginations.</h1><p>A sprinkle of fun, a dash of discovery, and lots of room to grow. Find thoughtful printable activities that make learning feel like play.</p><div className="wb-hero-actions"><a className="wb-primary-button" href={pathFor('explore')}>Explore activities →</a><a className="wb-quiet-button" href={pathFor('about')}>Our little story ↗</a></div><div className="wb-hero-note"><span>🐻 🐸 🐰</span> For curious kids and the grown-ups cheering them on.</div></div><div className="wb-hero-art" aria-label="Playful printable worksheet illustration"><div className="wb-sun"/><div className="wb-orbit">✦</div><div className="wb-sheet wb-sheet-back"><b>LET'S PLAY!</b><span>♡ ☆ ○</span></div><div className="wb-sheet wb-sheet-front"><small>TODAY'S LITTLE ADVENTURE</small><div className="wb-rainbow"/><strong>A&nbsp; B&nbsp; C</strong><label>TRACE • COLOR • SMILE</label></div><div className="wb-hero-cat">🐱</div><span className="wb-yay">Yay!</span></div></section><section className="wb-benefits"><span>✿ Screen-free fun</span><i>•</i><span>♡ Made with care</span><i>•</i><span>✦ Learn through play</span></section>{catalog}<section className="wb-freebies"><div className="wb-freebie-art"><span>✿</span><b>A LITTLE<br/>GIFT FOR YOU</b><small>FREE PRINTABLES</small></div><div><Eyebrow>A LITTLE SOMETHING EXTRA</Eyebrow><h2>Good things are<br/>even sweeter <em>shared.</em></h2><p>We're preparing free sample pages so grown-ups can get a feel for the Wiggleberry world before the first collection launches.</p><a className="wb-primary-button" href={pathFor('freebies')}>Visit the freebie library →</a></div></section><section className="wb-story"><div className="wb-story-doodle">🐱</div><div><Eyebrow>HELLO FROM WIGGLEBERRY</Eyebrow><h2>A happy little corner<br/>for <em>growing minds.</em></h2><p>We believe the best little moments can start with a pencil, a curious question, and a page full of possibilities. Wiggleberry Studio is made for families who want to turn everyday moments into little adventures.</p><div className="wb-values"><span>✿ Playful by nature</span><span>♡ Easy for grown-ups</span><span>✦ Made with care</span></div><a className="wb-quiet-button" href={pathFor('about')}>More about us ↗</a></div></section><section className="wb-seller"><div><Eyebrow>MADE SOMETHING LOVELY?</Eyebrow><h2>For creators with<br/><em>something to share.</em></h2><p>Wiggleberry is being built as a home for independent printable creators. Seller applications will open when the marketplace's seller tools and payment arrangements are ready.</p><a className="wb-primary-button" href={pathFor('seller','apply')}>Seller information →</a></div><div className="wb-seller-card"><span>✧</span><b>Your little shop,<br/>a whole new audience.</b><small>SELLER PROGRAM IN PREPARATION</small></div></section></>;
  else if(page==='explore'||page==='categories'||page==='wishlist') body=<><PageIntro eyebrow={page==='wishlist'?'YOUR SAVED IDEAS':page==='categories'?'A WORLD OF LITTLE DISCOVERIES':'THE WIGGLEBERRY SHOP'} title={page==='wishlist'?'Your little wishlist.':page==='categories'?'Explore by category.':'Find your next little adventure.'} description={page==='wishlist'?'Keep the activities you love close by.':'Browse cheerful printable activity concepts for curious little learners.'}/>{catalog}</>;
