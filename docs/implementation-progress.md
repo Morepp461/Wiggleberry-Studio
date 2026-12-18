@@ -486,3 +486,11 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Tightened the stored function to lock the buyer's basket rows as well as product/store rows while calculating and snapshotting the order, preventing concurrent basket edits from changing the transaction midway.
 - [x] Replaced wildcard CORS with the existing production, localhost, and Vercel preview origin allow-list pattern used by the other marketplace functions.
 - [ ] Merge this migration-source/Edge Function sync fix and redeploy the function; run authenticated E2E once an authorized test account and approved published product exist.
+
+
+### 2026-12-18 — Demo order compatibility and numeric safety correction
+- [x] Follow-up audit caught a schema mismatch before any buyer order was created: `cart_items.product_id` is text, not UUID. The initial RPC join compared UUID to text and would fail at runtime.
+- [x] Added and applied `demo_order_product_id_compatibility`: catalogue join now compares `products.id::text` to the text basket key, so non-catalogue preview IDs are ignored safely.
+- [x] Changed subtotal/line calculations to bigint and added explicit upper bounds before converting to the integer-cent order schema.
+- [x] Confirmed no production orders or cart rows were present when the correction was applied; no customer transaction was affected.
+- [ ] CI and final migration/source review before merging this correction.
