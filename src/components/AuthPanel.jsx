@@ -13,6 +13,31 @@ export default function AuthPanel({ session, profile, roles = [], application, a
 
   useEffect(()=>{if(authEvent==='PASSWORD_RECOVERY')setMode('update');},[authEvent]);
 
+  async function signInWithProvider(provider) {
+    setError('');
+    setMessage('');
+    if (!supabaseConfigured || !supabase) return;
+    setBusy(true);
+    try {
+      const options = {
+        redirectTo: window.location.origin + '/account',
+      };
+      if (provider === 'google') {
+        options.queryParams = { prompt: 'select_account' };
+      } else if (provider === 'apple') {
+        options.scopes = 'name email';
+      }
+      const { error: authError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options,
+      });
+      if (authError) throw authError;
+    } catch (err) {
+      setError(err?.message || `Sign in with ${provider} could not be started.`);
+      setBusy(false);
+    }
+  }
+
   async function submit(event) {
     event.preventDefault();
     setError('');
@@ -87,6 +112,15 @@ export default function AuthPanel({ session, profile, roles = [], application, a
     </div>
     <h2>{mode === 'signup' ? 'A little space of your own.' : mode === 'reset' ? 'Reset your password.' : mode === 'update' ? 'Choose a new password.' : 'Welcome back.'}</h2>
     <p className="wb-auth-help">Wiggleberry accounts are intended for adults managing learning resources and creator shops.</p>
+    <div className="wb-social-auth" aria-label="Social sign in">
+      <button type="button" className="wb-social-button" onClick={() => signInWithProvider('google')} disabled={busy}>
+        <span className="wb-google-mark" aria-hidden="true">G</span> Continue with Google
+      </button>
+      <button type="button" className="wb-social-button wb-apple-button" onClick={() => signInWithProvider('apple')} disabled={busy}>
+        <span className="wb-apple-mark" aria-hidden="true">●</span> Continue with Apple
+      </button>
+    </div>
+    <div className="wb-auth-divider"><span>or use email</span></div>
     <form className="wb-demo-form" onSubmit={submit}>
       {mode === 'signup' && <label>Display name<input required maxLength="80" value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Your name"/></label>}
       {mode !== 'update' && <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>}
