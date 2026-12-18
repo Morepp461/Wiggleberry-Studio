@@ -133,3 +133,9 @@
 .wb-store-grid article>span{font-size:27px;color:#d99175}.wb-store-grid h2{font:600 22px 'Fredoka';color:#51483e;margin:12px 0 6px}.wb-store-grid p{font-size:12px;line-height:1.8;color:#82786d}
 .wb-seller-byline{font-size:11px!important;color:#82786d}.wb-seller-byline a{color:#a66f5b;font-weight:800}
 @media(max-width:680px){.wb-store-grid{grid-template-columns:1fr;padding:0 20px}}
+
+.wb-support-ticket-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.wb-support-ticket-footer>div{display:flex;flex-wrap:wrap;gap:6px}
+.wb-support-ticket-footer button{border:1px solid #e9dfd2;background:#fffdfa;border-radius:16px;padding:7px 10px;font-size:9px;font-weight:800;color:#73685d}
+.wb-support-ticket-footer button:disabled{opacity:.5}
+@media(max-width:680px){.wb-support-ticket-footer{align-items:flex-start;flex-direction:column}.wb-support-ticket-footer>div{width:100%}.wb-support-ticket-footer button{flex:1}}
