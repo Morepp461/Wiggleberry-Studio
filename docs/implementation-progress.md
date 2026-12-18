@@ -452,3 +452,11 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Production Supabase migration applied and verified: `cart_items` table plus four owner-only RLS policies.
 - [ ] Vercel Production deployment cannot currently be triggered: deployment API quota returned HTTP 402 `api-deployments-free-per-day` (retry after 24 hours); CLI fallback has no authenticated Vercel credentials in the build sandbox. Existing Production alias has not yet received this basket release.
 - [ ] Cross-account and cross-device browser E2E remains pending an authorized adult-managed test account. Automated browser launch in the isolated build sandbox failed before the browser test ran; do not treat it as a passed E2E test.
+
+
+### 2026-12-18 — Rebrand website to Bumbleberry Studio
+- [x] Updated visible brand identity, page titles, metadata, footer, account copy, store/about copy, and download naming from Wiggleberry Studio to Bumbleberry Studio.
+- [x] Replaced the text/flower header mark with the uploaded repository logo `Bumbleberry Studio.png`, used in the shared header/footer brand component.
+- [x] Kept the existing local demo-order storage key unchanged to preserve existing browser demo receipts; repository and Vercel project identifiers remain unchanged because the request changes only the public website name.
+- [x] No catalogue, product, pricing, layout system, authentication, basket, checkout, or payment behavior intentionally changed in this branding pass.
+- [ ] Run CI/build verification, merge the branding branch, and verify the live production domain displays Bumbleberry Studio and serves the uploaded logo.
