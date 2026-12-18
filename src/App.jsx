@@ -34,6 +34,7 @@ function App(){
  const [session,setSession]=useState(null),[authEvent,setAuthEvent]=useState(null),[profile,setProfile]=useState(null),[roles,setRoles]=useState([]),[application,setApplication]=useState(null),[sellerStore,setSellerStore]=useState(null),[sellerProducts,setSellerProducts]=useState([]);
  const [editingProduct,setEditingProduct]=useState(null);
  const [liveProducts,setLiveProducts]=useState(null),[liveCategories,setLiveCategories]=useState(null);
+ const [liveStores,setLiveStores]=useState([]);
  useEffect(()=>{const update=()=>{setRoute(window.location.pathname.split('/').filter(Boolean).join('/')||'home');setMenu(false);setFormSent(false);setNotice('');window.scrollTo({top:0,behavior:'auto'});};window.addEventListener('popstate',update);return()=>window.removeEventListener('popstate',update);},[]);
  useEffect(()=>{
   if(!supabaseConfigured||!supabase){setSession(null);return;}
@@ -77,15 +78,16 @@ function App(){
   if(!supabaseConfigured||!supabase){setLiveProducts(null);setLiveCategories(null);return;}
   let active=true;
   async function loadCatalog(){
-   const [productResult,categoryResult]=await Promise.all([
-    supabase.from('products').select('id,slug,title,subtitle,description,price_cents,currency,age_min,age_max,page_count,product_type,categories(name)').eq('status','published').not('published_at','is',null).order('published_at',{ascending:false}),
-    supabase.from('categories').select('id,slug,name').eq('is_active',true).order('sort_order')
+   const [productResult,categoryResult,storeResult]=await Promise.all([
+    supabase.from('products').select('id,slug,title,subtitle,description,price_cents,currency,age_min,age_max,page_count,product_type,seller_user_id,categories(name)').eq('status','published').not('published_at','is',null).order('published_at',{ascending:false}),
+    supabase.from('categories').select('id,slug,name').eq('is_active',true).order('sort_order'),
+    supabase.from('stores').select('id,seller_user_id,slug,store_name,description,logo_url').eq('status','active').order('store_name')
    ]);
    if(!active)return;
    if(!productResult.error){
     const palette=['peach','mint','lilac','yellow','blue','pink'];
     setLiveProducts((productResult.data||[]).map((item,index)=>({
-     id:item.id,slug:item.slug,title:item.title,subtitle:item.subtitle||item.description.slice(0,90),
+     id:item.id,slug:item.slug,title:item.title,subtitle:item.subtitle||item.description.slice(0,90),sellerUserId:item.seller_user_id,
      category:item.categories?.name||'Activities',
      age:item.age_min===null&&item.age_max===null?'All ages':`Ages ${item.age_min??'?'}–${item.age_max??'?'}`,
      pages:item.page_count?`${item.page_count} activity pages`:'Digital printable',
@@ -93,6 +95,7 @@ function App(){
     })));
    }
    if(!categoryResult.error)setLiveCategories(categoryResult.data||[]);
+   if(!storeResult.error)setLiveStores(storeResult.data||[]);
   }
   loadCatalog().catch(()=>{if(active)setNotice('The live catalogue could not be loaded.');});
   return()=>{active=false;};
