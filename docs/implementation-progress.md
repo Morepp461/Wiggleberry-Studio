@@ -146,6 +146,19 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Verified the seller-review RPC can be executed by `service_role` only; anon and authenticated cannot call it. Ordinary users cannot assign roles or update review notes, but can update their own application details only when resubmission is requested.
 - [x] Renamed the tracked migration file to match the exact remote Supabase version.
 
+
+### 2026-12-18 — Seller product submission and admin moderation
+- [x] Added seller product listing creation using Supabase categories, USD integer-cent pricing, age range, page count, and product type. Sellers can save drafts or submit metadata for moderation; active seller role/store is enforced by RLS.
+- [x] Added admin product moderation queue with approve, request-changes, and reject actions.
+- [x] Added JWT-verified `moderate-product` Edge Function and service-role-only SQL RPC. Both seller-review and product-moderation RPCs now run as `SECURITY INVOKER`, are executable only by `service_role`, and re-check the admin role in SQL.
+- [x] Product publication is explicitly blocked until a private downloadable product file exists and the seller store is active.
+- [x] Applied `product_moderation` migration; Supabase history records version `20261218040301`.
+- [x] Deployed Edge Function `moderate-product` as ACTIVE with JWT verification enabled.
+- [x] Verified SQL function privileges: anon/authenticated cannot execute either admin RPC; service_role can. Both functions are SECURITY INVOKER.
+- [ ] Cloudflare account does not yet have R2 enabled; bucket listing returns the provider's instruction to enable R2 from its dashboard. Enabling storage can involve account/billing setup, so this requires the authorized adult account holder. No bucket or billable resource was created.
+- [ ] Product file upload, preview image upload, and actual publishing remain blocked until private R2 storage is configured.
+- [ ] Admin moderation end-to-end remains blocked until an authorized adult operator provisions the initial admin role. No account or role was fabricated.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
@@ -154,7 +167,7 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
 | 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema, RLS, migrations and client/Auth UI wired; Auth redirect settings and real mailbox tests pending |
 | 3 | Seller onboarding and admin approval | Partial | Application submission, admin-only review Edge Function, approval role/store creation, and resubmission flow implemented; end-to-end test awaits adult admin bootstrap |
-| 4 | Seller catalog CRUD, private digital-file storage, moderation | Not implemented | Upload validation, moderation and private-object tests |
+| 4 | Seller catalog CRUD, private digital-file storage, moderation | Partial | Product listing creation/draft/submission and admin moderation implemented; editing, R2 upload, private object access, and publication remain |
 | 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
 | 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and approved sandbox credentials |
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
@@ -162,7 +175,7 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
 | 10 | Admin console, support, audit, privacy and operations | Partial | Admin seller review and audit event path implemented; product moderation, support tooling, and operational QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
-| 12 | Full QA, CI, security review and production deployment | Partial | CI business-rule tests and build pass; route smoke tests, accessibility, security review and final acceptance remain |
+| 12 | Full QA, CI, security review and production deployment | Partial | GitHub Actions tests/build pass; current Vercel preview is blocked by account build rate limit; route smoke tests, accessibility, security review and final acceptance remain |
 
 ## Decisions and safety gates
 
