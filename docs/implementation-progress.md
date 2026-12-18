@@ -10,18 +10,29 @@ Repository: https://github.com/Morepp461/Wiggleberry-Studio
 
 ## Current truthful status
 
-The project now has a larger public-site and interaction preview, including dedicated page routes, product detail pages, preview basket, wishlist, and demonstration seller/contact workflows. It is still not a live multi-seller marketplace: demo listings are not for sale, forms do not submit to a backend, accounts are not authenticated, and no downloadable product files are present.
+The repository now contains the V1 storefront, dedicated public and account routes, Supabase-backed buyer/seller/admin workflows, role-gated moderation and support operations, and the marketplace's line-level commission rules. It is a functional marketplace application foundation, but it is **not yet cleared for live commerce**: checkout, payment capture, seller settlement/payouts, private digital-file delivery, real catalog assets, and final production operational/legal approvals remain incomplete.
 
-The user's newly created Supabase project has been located and checked read-only:
+Supabase project:
 - Project: `Wiggleberry-Studio-production`
 - Project ref: `ggsfcjtkobbecenemscu`
 - Status: `ACTIVE_HEALTHY`
 - Region: `ap-northeast-1` (Tokyo)
-- Public schema: no application tables currently exist.
-- Migration history: empty.
-- No database changes have been made in this inspection.
+- Application schema: 20 tables with RLS.
+- Remote migration history: applied through `20261218041705`.
+- Three Edge Functions are ACTIVE with JWT verification enabled.
+- No demo customer, seller, order, payment, or payout records were seeded.
 
-Agreed implementation sequence: finish public website and demo workflows first; connect Supabase at the final backend stage; integrate Airwallex only after Supabase and only if provider/legal eligibility and adult account-holder requirements are satisfied. Real catalog files remain deferred until the website/platform is ready and are not a blocker for building the website.
+Authentication:
+- Email/password account flows are implemented.
+- Google OAuth UI/PKCE flow is implemented; the user reports Google provider configuration is complete. A real sign-in round-trip still needs testing.
+- Apple sign-in is explicitly cancelled for V1. Its button and provider-specific frontend path are being removed; no Apple credentials or identifiers are required.
+
+Hosting:
+- Vercel project: `wiggleberry-studio`, framework Vite, production domain `https://wiggleberry-studio-mu.vercel.app`.
+- Latest known production deployment is behind `main`; a new production deployment must be verified after this change.
+- Vercel's prior daily deployment/build quota blocked the latest-main rollout. No quota bypass or plan/billing change is authorized.
+
+Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflare R2 and Airwallex remain later-stage integrations. Real catalog assets remain deferred and are not a blocker for frontend implementation. Do not activate real-money commerce or seller payouts until provider/legal eligibility and an eligible adult account holder have completed the required approvals.
 
 ## Progress log
 
@@ -234,23 +245,31 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [ ] Browser-side runtime/console execution has not been inspected, so the reported blank screen is not yet conclusively diagnosed. The new error boundary should make future React render failures visible instead of silently blanking.
 - [ ] Google and Apple OAuth provider credentials and Supabase redirect allow-list remain external configuration tasks.
 
+### 2026-12-18 — Apple sign-in cancelled for V1
+
+- [x] Removed the Apple sign-in button from `src/components/AuthPanel.jsx`; Google and email/password authentication remain available.
+- [x] Removed the Apple-specific OAuth options branch and unused Apple button styles.
+- [x] Decision: Apple sign-in is deferred indefinitely for V1; no Apple Developer Team ID, Services ID, private key, or Apple Client Secret is required.
+- [ ] Verify Google OAuth with a real authorized test account after production deployment; the user reports provider setup is complete, but this session has not performed the interactive browser round-trip.
+- [ ] Run CI and deploy the resulting `main` commit to Vercel production; deployment must be confirmed READY and the production alias checked.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
 | 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR workflow and progress history |
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
-| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema, RLS, migrations and client/Auth UI wired; Auth redirect settings and real mailbox tests pending |
+| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | 20 RLS-enabled application tables, 10 applied migrations through 20261218041705, three JWT-verified Edge Functions, client/Auth UI wired; real email and Google OAuth round-trip QA pending |
 | 3 | Seller onboarding and admin approval | Partial | Application submission, admin-only review Edge Function, approval role/store creation, and resubmission flow implemented; end-to-end test awaits adult admin bootstrap |
 | 4 | Seller catalog CRUD, private digital-file storage, moderation | Partial | Live public catalog, seller draft/create/edit/submit, and admin moderation implemented; R2 upload, private object access, and publication remain |
 | 5 | Buyer cart, order creation, commission snapshots | Partial | Live wishlist and buyer order-history view implemented; cart remains preview-only and order creation is deferred until payment stage |
-| 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and approved sandbox credentials |
+| 6 | Airwallex adapter and sandbox payment lifecycle | Blocked | Requires an eligible adult/legal account holder and written provider approval for this Indonesian multi-seller digital-goods use case before credentials or live/sandbox payment activation |
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
 | 8 | Entitlements and one-successful-download enforcement | Not implemented | Atomic concurrency and private signed-URL tests |
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
 | 10 | Admin console, support, audit, privacy and operations | Partial | Seller/product moderation, support intake and admin support inbox implemented; ticket status management, privacy operations and final audit QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
-| 12 | Full QA, CI, security review and production deployment | Partial | GitHub Actions tests/build pass; current Vercel preview is blocked by account build rate limit; route smoke tests, accessibility, security review and final acceptance remain |
+| 12 | Full QA, CI, security review and production deployment | Partial | GitHub Actions tests/build pass on earlier changes; current Apple-removal change needs CI, production deployment, browser route/auth QA, accessibility and final security review |
 
 ## Decisions and safety gates
 
@@ -267,12 +286,13 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 
 ## External decisions/dependencies currently required
 
+0. **Apple sign-in:** Explicitly cancelled for V1. Do not re-enable the Apple button or block launch on Apple Developer enrollment.
 1. **Airwallex eligibility:** The exact Indonesian marketplace model, seller onboarding, commission deduction, refunds, and payouts need written provider approval. No live funds flow until approved.
 2. **Adult/legal account holder:** An eligible adult/legal representative must own/approve financial, provider, and contractual accounts.
 3. **Product assets:** Actual 3–5 launch products, preview images, downloadable files, descriptions, prices, seller attribution, and rights confirmation have not been provided. These are intentionally deferred until the platform is ready.
 4. **Operational content:** Real support contact details, legal/privacy/refund/seller policies and business/operator details need approval before launch.
-5. **Cloudflare R2:** Storage credentials, private bucket, CORS and access policy are not configured yet.
-6. **Supabase integration:** Project exists but still needs reviewed schema, migrations, Auth settings, role model, RLS, and environment configuration.
+5. **Cloudflare R2:** Storage credentials, private bucket, CORS and access policy are not configured yet. Paid file uploads/downloads remain disabled until private object access and one-download entitlement enforcement are implemented and tested.
+6. **Supabase operations:** Schema, RLS, migrations, Auth client, roles and Edge Functions are integrated. Confirm Site URL/redirect allow-list and complete real email/Google login round-trip QA. The first trusted admin role still needs provisioning by an authorized adult operator.
 
 ## Rules for every future progress update
 
