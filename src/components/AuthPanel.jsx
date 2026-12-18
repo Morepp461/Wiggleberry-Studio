@@ -2,7 +2,7 @@ import React from 'react';
 import { useEffect, useState } from 'react';
 import { supabase, supabaseConfigured } from '../lib/supabase.js';
 
-export default function AuthPanel({ session, profile, roles = [], application, authEvent, onSignOut }) {
+export default function AuthPanel({ session, profile, roles = [], application, authEvent, onSignOut, redirectTo }) {
   const [mode, setMode] = useState('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,7 +21,7 @@ export default function AuthPanel({ session, profile, roles = [], application, a
     setBusy(true);
     try {
       const options = {
-        redirectTo: window.location.origin + '/account',
+        redirectTo: redirectTo || window.location.origin + '/account',
       };
       if (provider === 'google') {
         options.queryParams = { prompt: 'select_account' };
@@ -61,7 +61,7 @@ export default function AuthPanel({ session, profile, roles = [], application, a
           password,
           options: {
             data: { display_name: displayName.trim() },
-            emailRedirectTo: window.location.origin + '/account',
+            emailRedirectTo: redirectTo || window.location.origin + '/account',
           },
         });
         if (authError) throw authError;
