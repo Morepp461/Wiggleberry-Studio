@@ -1,55 +1,76 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
-Latest documentation merge: `35da4eb95c268d8dc0c87f8c20cd397e302f5a6c`
-Branch: `docs/log-storefront-expansion-2026-12-18`
-Baseline production commit: `ce78357c83115605d7708e433361af354a51cf9c`
+Current implementation branch: `feat/public-pages-demo-workflows-2026-12-18`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
+Repository: https://github.com/Morepp461/Wiggleberry-Studio
 
 > This file is the mandatory execution log and source of truth for implementation status. Update it in every implementation PR/commit before that progress is considered complete. Never mark a stage complete without a test result or external verification.
 
 ## Current truthful status
 
-The application is an expanded storefront prototype. It is not yet a functioning multi-seller marketplace. Product cards and prices are illustrative UI data only; no real product files/catalog have been supplied. Build the complete public-facing site and demo flows first; connect Supabase and Airwallex at the end of the agreed implementation sequence.
+The project now has a larger public-site and interaction preview, including dedicated page routes, product detail pages, preview basket, wishlist, and demonstration seller/contact workflows. It is still not a live multi-seller marketplace: demo listings are not for sale, forms do not submit to a backend, accounts are not authenticated, and no downloadable product files are present.
+
+The user's newly created Supabase project has been located and checked read-only:
+- Project: `Wiggleberry-Studio-production`
+- Project ref: `ggsfcjtkobbecenemscu`
+- Status: `ACTIVE_HEALTHY`
+- Region: `ap-northeast-1` (Tokyo)
+- Public schema: no application tables currently exist.
+- Migration history: empty.
+- No database changes have been made in this inspection.
+
+Agreed implementation sequence: finish public website and demo workflows first; connect Supabase at the final backend stage; integrate Airwallex only after Supabase and only if provider/legal eligibility and adult account-holder requirements are satisfied. Real catalog files remain deferred until the website/platform is ready and are not a blocker for building the website.
 
 ## Progress log
 
-### 2026-12-18 — Storefront expansion and follow-up audit
-- [x] Expanded the public storefront from a four-card teaser into a six-item illustrative catalog with search, category filtering, wishlist controls, product previews, and clear non-purchasable sample status.
-- [x] Added a client-side basket preview with quantity controls, removal, and calculated USD preview totals. Checkout is explicitly disabled and does not collect payment.
-- [x] Added buyer/seller account information panels, seller information entry point, FAQ section, and responsive styling for new sections.
-- [x] Kept all listings explicitly marked as preview concepts; no fabricated real seller, inventory, download file, or completed order is represented.
-- [x] GitHub Vercel preview check for commit `758e5fa55c4f1f34c48b8e087f43eb2a795fb8ba` reported `success` (PR #9 preview build check).
-- [x] PR #9 merged to `main` as `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15`.
-- [x] Production Vercel Git check for merge commit `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15` subsequently reported `success` at `https://vercel.com/morepp/wiggleberry-studio/8Mh7DZPFHSsjzr9mG8DmKorxwRnM`.
-- [x] Production deployment check for the storefront code merge is successful. The following PR #10 only changed documentation; GitHub reported no deployment status for its documentation-only merge commit.
-- [ ] This is frontend-only progress. Authentication, persistence, backend, moderation, R2, real catalog, payments and payouts remain unimplemented.
+### 2026-12-18 — Public pages and demo workflow expansion
+- [x] Replaced modal-only product previews with dedicated product detail routes for the six illustrative product concepts.
+- [x] Added standalone routes for home, explore, categories, wishlist, basket, product details, freebies, about, FAQ, contact, policy previews, learning resources, print guide, creator directory, seller application preview, seller workspace preview, buyer account preview, and a clearly labelled admin dashboard preview.
+- [x] Added mobile bottom navigation with the six approved destinations: Home, Explore, Categories, Freebies, Wishlist, Account.
+- [x] Added demonstration contact and seller application forms with explicit no-submit/no-storage notices; form completion does not create a real record.
+- [x] Added seller workspace and admin operations dashboard previews using only labelled illustrative data.
+- [x] Added Vercel SPA rewrite configuration to support direct path navigation and canonical URLs.
+- [x] Added route-specific page titles, descriptions, Open Graph metadata, canonical URLs, and noindex rules for account/cart/seller/admin areas.
+- [x] Added favicon, robots.txt, sitemap.xml, canonical metadata, Open Graph and Twitter metadata.
+- [x] Preserved clear preview-only labels. No checkout, payment, product download, authentication, or payout is represented as active.
+- [x] Vercel production build completed successfully for branch commit `16246823d1e172f9c1374eab15018c70f30560cf`; deployment `dpl_BT228D3asdNdhUCNgeT24p89DDsD` is `READY` at `https://wiggleberry-studio-3hzb7c2qb-morepp.vercel.app`.
+- [ ] Browser-based route smoke tests and accessibility review remain pending; the public preview URL could not be independently opened by the available inspection browser.
+- [ ] Page metadata is updated client-side after route load; server-rendered metadata/SSR is not implemented.
 
-### 2026-12-18 — Follow-up audit
-- [x] Re-read this progress document and the technical architecture, data/security, and open-constraints specifications.
-- [x] Inspected `package.json`: only React 18, React DOM, Vite 6, and the Vite React plugin are installed. No Supabase SDK, test runner, router, backend, or R2 integration is present.
-- [x] Inspected `src/App.jsx`: storefront content is hard-coded sample data; wishlist is browser-memory state only; account navigation is an explanatory notice; product detail is a local preview modal; no real buyer/seller/admin workflows exist.
-- [x] Inspected `index.html`: basic title, description, Open Graph metadata and Google Fonts are present; no sitemap/robots or full SEO/content implementation verified.
-- [x] Read-only inventory of both connected Supabase accounts confirms there is no Wiggleberry project. Primary account currently contains only Caleris testing/production; Asatriyo account contains only Janji-Kita staging/production. No existing project was modified.
-- [x] Confirmed Supabase can remain deferred until the final integration stage, as requested. No new Supabase project was created and no existing project was modified.
-- [ ] No application code was changed in this audit; no build or test was run.
+### 2026-12-18 — Supabase project discovery (read-only)
+- [x] Located the newly created project under the connected Wiggleberry Supabase account.
+- [x] Confirmed project ref `ggsfcjtkobbecenemscu`, project name `Wiggleberry-Studio-production`, status `ACTIVE_HEALTHY`, region `ap-northeast-1`.
+- [x] Inspected public schema: no application tables.
+- [x] Inspected migration history: empty.
+- [x] Confirmed this is a clean project ready for a future planned migration stage.
+- [x] No schema, Auth configuration, Storage bucket, data, key, or setting was changed during inspection.
+
+### Previous verified storefront progress
+- [x] Six illustrative product concepts with search, category filtering, wishlist controls, and preview pricing.
+- [x] Client-side basket preview with quantity controls, removal, and calculated USD preview totals.
+- [x] Buyer/seller account information panels and FAQ.
+- [x] PR #9 merged to `main` as `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15`.
+- [x] Production Vercel Git check for that code merge reported `success` at `https://vercel.com/morepp/wiggleberry-studio/8Mh7DZPFHSsjzr9mG8DmKorxwRnM`.
+- [x] PRs #10 and #11 updated implementation documentation.
+- [ ] No claim is made that the earlier production deployment independently passed a browser-based route smoke test.
 
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
-| 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PRs #4–#8 merged; historical preview and production deployments recorded READY |
-| 1 | Storefront UX, real public pages, responsive/accessibility/SEO | Partial | Page-level QA, metadata, sitemap, policies/content |
-| 2 | Supabase project, migrations, Auth, roles, RLS | Blocked on organization selection | Project created, migrations applied, RLS tests |
-| 3 | Seller onboarding and admin approval | Not implemented | End-to-end role and approval tests |
-| 4 | Seller catalog CRUD, private R2 uploads, moderation | Not implemented | Upload validation, moderation and private-object tests |
-| 5 | Buyer cart, order creation, commission snapshots | Not implemented | Decimal-safe boundary tests and ownership tests |
-| 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and sandbox credentials/approval |
+| 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR workflow and progress history |
+| 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
+| 2 | Supabase schema, migrations, Auth, roles, RLS | Ready, not implemented | Reviewed migrations, RLS tests, Auth flow |
+| 3 | Seller onboarding and admin approval | Demo preview only | Real role and approval tests |
+| 4 | Seller catalog CRUD, private digital-file storage, moderation | Not implemented | Upload validation, moderation and private-object tests |
+| 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
+| 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and approved sandbox credentials |
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
 | 8 | Entitlements and one-successful-download enforcement | Not implemented | Atomic concurrency and private signed-URL tests |
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
-| 10 | Admin console, support, audit, privacy and operations | Not implemented | Permission matrix, audit and policy QA |
+| 10 | Admin console, support, audit, privacy and operations | Demo preview only | Server-enforced permission matrix, audit and policy QA |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
 | 12 | Full QA, CI, security review and production deployment | Not complete | CI green, Vercel READY, public smoke tests and acceptance checklist |
 
@@ -61,18 +82,19 @@ The application is an expanded storefront prototype. It is not yet a functioning
 - Commission is calculated per product line: 10% when the line price is <= USD 10.00; 15% when > USD 10.00. Exactly USD 10.00 uses 10%.
 - USD is canonical catalog currency.
 - Paid product files must remain private; one successful download per entitlement by default.
-- Supabase is the database/auth platform; Cloudflare R2 is the private digital-file store; Vercel hosts the frontend.
+- Supabase is the database/auth platform; Cloudflare R2 is the planned private digital-file store; Vercel hosts the frontend.
 - Airwallex remains preferred but is not approved/confirmed for this Indonesian marketplace use case. No live charges, split settlement, custody of seller funds, or payouts may be enabled before provider and legal eligibility are confirmed in writing.
 - Do not bypass KYC/KYB, falsify age/identity/business status, or use another person's identity. Financial accounts and contracts require an eligible adult/legal representative.
-- Never reuse unrelated Caleris or Janji-Kita Supabase projects.
+- Never reuse unrelated Caleris or Janji-Kita Supabase projects. The Wiggleberry project above is the correct dedicated project.
 
 ## External decisions/dependencies currently required
 
-1. **Supabase organization selection:** There is no Wiggleberry Supabase project. The connected Primary account currently contains only Caleris testing/production projects; the connected Asatriyo account currently contains only Janji-Kita staging/production projects. Choose which organization is authorized to own a new Wiggleberry project. Creating a project may incur charges; any non-zero quote must be shown and explicitly approved before creation.
-2. **Airwallex eligibility:** The exact Indonesian marketplace model, seller onboarding, commission deduction, refunds, and payouts need written provider approval. No live funds flow until approved.
-3. **Adult/legal account holder:** An eligible adult/legal representative must own/approve financial, provider, and contractual accounts.
-4. **Product assets:** Actual 3–5 launch products, preview images, downloadable files, descriptions, prices, seller attribution, and rights confirmation have not been provided.
-5. **Operational content:** Real support contact details, legal/privacy/refund/seller policies and business/operator details need approval before launch.
+1. **Airwallex eligibility:** The exact Indonesian marketplace model, seller onboarding, commission deduction, refunds, and payouts need written provider approval. No live funds flow until approved.
+2. **Adult/legal account holder:** An eligible adult/legal representative must own/approve financial, provider, and contractual accounts.
+3. **Product assets:** Actual 3–5 launch products, preview images, downloadable files, descriptions, prices, seller attribution, and rights confirmation have not been provided. These are intentionally deferred until the platform is ready.
+4. **Operational content:** Real support contact details, legal/privacy/refund/seller policies and business/operator details need approval before launch.
+5. **Cloudflare R2:** Storage credentials, private bucket, CORS and access policy are not configured yet.
+6. **Supabase integration:** Project exists but still needs reviewed schema, migrations, Auth settings, role model, RLS, and environment configuration.
 
 ## Rules for every future progress update
 
