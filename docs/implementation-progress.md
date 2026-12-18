@@ -376,3 +376,9 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Existing unit tests pass: 5/5.
 - [ ] Authenticated Supabase E2E (Google OAuth, buyer wishlist sync, seller submission/review, seller product lifecycle, admin queue) still requires valid test accounts and a browser session connected to the configured Supabase project.
 - [ ] Production deployment is pending because the Vercel deployment API returned 402 api-deployments-free-per-day (limit 100/day). The current CLI sandbox is not authenticated to the user's Vercel account.
+
+
+### 2026-12-18 — Free printable launch sample
+- [x] Added an original one-page A4-proportioned SVG worksheet, Little Shape Safari, with shape tracing, drawing prompts, and print guidance.
+- [x] Replaced the empty freebies coming-soon state with a real same-origin downloadable sample and a clear personal/classroom-use notice.
+- [ ] Verify the asset and download link in the deployed preview before release.
