@@ -469,3 +469,13 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Production alias `https://wiggleberry-studio-mu.vercel.app` still serves the previous Wiggleberry build. Vercel deployment API returned HTTP 402 `api-deployments-free-per-day` with retry-after 86400 seconds; the Vercel CLI fallback reports `Logged out` in the sandbox. Do not mark the live rebrand released until a Production deployment for commit `fdd1c76e95fadf410a554d6e66bf254bc9177a7c` reaches READY and the alias smoke test shows Bumbleberry Studio.
 - [ ] Required deployment action: after Vercel's quota reset, deploy the current `main` commit to Production from the authorized Vercel account, or authorize a deployment CLI session for the correct team/project.
 - [x] Cloudflare and payment gateway remain unchanged/deferred as requested. No other product behavior was intentionally changed by the brand-only PR.
+
+
+### 2026-12-18 — Server-side unpaid demo order workflow (implementation branch)
+- [x] Added a server-side SQL transaction that reads the signed-in buyer's account-owned basket, validates only currently published products from active stores, snapshots product title/price/seller and commission values, creates an order with explicit `demo_completed` status, deletes the buyer's basket, and writes an audit event.
+- [x] Added a JWT-verified Edge Function that resolves the buyer from the verified Supabase session; it does not trust a buyer ID supplied by the browser.
+- [x] Updated checkout to invoke the server function instead of browser localStorage. Order confirmation now reads the buyer-owned order and line snapshots from Supabase; the local-only demo history UI was removed.
+- [x] Demo orders are unpaid by definition: the workflow creates no payment attempt, no paid status, no download entitlement, and no seller payout.
+- [ ] Run CI/build and review migration/function security before merge.
+- [ ] Apply the migration and deploy the Edge Function to Supabase only after CI passes; verify order creation, owner-only history, cart clearing, and no payment/entitlement side effects with an authorized adult-managed test account.
+- [ ] Seller order management and private product file upload/delivery are still outstanding. This change does not enable real commerce.
