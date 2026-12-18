@@ -41,6 +41,7 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
     const amount = Math.round(Number(price) * 100);
     if (!Number.isSafeInteger(amount) || amount < 1) return setError('Enter a valid price greater than zero.');
     if (Number(ageMin) > Number(ageMax)) return setError('Minimum age cannot be greater than maximum age.');
+    if (submitForReview && !productFile) return setError('Attach a PDF file before submitting this product for moderation.');
     setBusy(true);
     try {
       const slug = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -75,9 +76,6 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
         if (uploadError) throw uploadError;
       }
       if (submitForReview) {
-        const { count, error: fileCheckError } = await supabase.from('product_files').select('id', { count:'exact', head:true }).eq('product_id', data.id);
-        if (fileCheckError) throw fileCheckError;
-        if (!count) throw new Error('Upload a PDF product file before submitting this listing for moderation.');
         const { data: submitted, error: submitError } = await supabase.from('products').update({ status:'submitted' }).eq('id', data.id).eq('seller_user_id', user.id)
           .select('id,title,status,price_cents,currency,category_id,subtitle,description,age_min,age_max,page_count,product_type').single();
         if (submitError) throw submitError;
