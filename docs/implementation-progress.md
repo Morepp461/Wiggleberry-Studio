@@ -189,7 +189,17 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Added live creator directory and individual creator storefront routes using approved active stores and published products.
 - [x] Added creator attribution and route-specific SEO metadata to product/store pages.
 - [x] GitHub Actions CI Quality Gate run `50222817816` passed: npm ci, all 5 business-rule tests, and Vite production build.
-- [ ] Vercel still returns `upgradeToPro=build-rate-limit` for the current branch commit; no preview deployment exists for the latest SHA. No bypass was attempted.
+- [ ] Vercel rejects deployment creation for the current branch commit with HTTP 402 `api-deployments-free-per-day`, retry-after 86400 seconds; no preview deployment exists for the latest SHA. No bypass was attempted.
+
+
+### 2026-12-18 — Support ticket workflow and deployment quota state
+- [x] Added admin support-ticket status management through a JWT-verified `manage-support-ticket` Edge Function and a service-role-only, SECURITY INVOKER SQL RPC.
+- [x] Applied `support_ticket_management`; Supabase remote migration history records version `20261218041336`.
+- [x] Corrected the tracked migration filename to exactly match Supabase history version `20261218041336`.
+- [x] Supabase now lists three ACTIVE Edge Functions, each with JWT verification enabled.
+- [x] Latest CI Quality Gate on PR head `1a1f79e` passed: install, five tests, and Vite production build.
+- [x] Latest READY Vercel preview remains on earlier commit `883624a`; current PR head has no deployment.
+- [ ] Direct deployment attempt for the current PR head was rejected by Vercel with HTTP 402 `api-deployments-free-per-day` and `retryAfter=86400` (one day). No account plan or billing setting was changed and no rate-limit workaround was attempted.
 
 ## Implementation stages
 
