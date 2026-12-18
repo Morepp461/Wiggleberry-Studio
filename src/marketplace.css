@@ -127,3 +127,9 @@
 .wb-order-item,.wb-order-total{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #f3ede5;font-size:10px;color:#746b60}
 .wb-order-item b,.wb-order-total b{color:#51483e}.wb-order-total{font-weight:800}
 .wb-seller-form-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.wb-seller-form-heading h3{margin:0}
+
+.wb-store-grid{max-width:1050px;margin:0 auto 85px;padding:0 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wb-store-grid article{background:#fff;border:1px solid #eee5d9;border-radius:18px;padding:24px;box-shadow:0 10px 28px #6d59400b}
+.wb-store-grid article>span{font-size:27px;color:#d99175}.wb-store-grid h2{font:600 22px 'Fredoka';color:#51483e;margin:12px 0 6px}.wb-store-grid p{font-size:12px;line-height:1.8;color:#82786d}
+.wb-seller-byline{font-size:11px!important;color:#82786d}.wb-seller-byline a{color:#a66f5b;font-weight:800}
+@media(max-width:680px){.wb-store-grid{grid-template-columns:1fr;padding:0 20px}}
