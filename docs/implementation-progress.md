@@ -104,13 +104,24 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Renamed the local migration file to match the remote applied migration version so repository and Supabase history remain aligned.
 - [ ] Supabase Auth client/UI, Auth redirect configuration, seller approval Edge Functions, R2 private file integration, and runtime RLS tests remain outstanding.
 
+
+### 2026-12-18 — Supabase client and account workflows
+- [x] Added pinned `@supabase/supabase-js@2.120.1` and generated `package-lock.json` through GitHub Actions; CI now uses `npm ci`.
+- [x] Added a browser client that reads only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`; no service-role key is included in frontend code.
+- [x] Added Vercel environment variables for production, preview, and development. Both values are encrypted in Vercel; the publishable key is intentionally browser-visible by Supabase design.
+- [x] Added email/password sign-in, adult-managed account acknowledgement on signup, email confirmation redirect, password reset/recovery, and sign-out UI.
+- [x] Connected seller application submission to `public.seller_applications`; RLS allows a user to submit/read only their own application. Seller/admin workspaces now check assigned roles and active store state before showing protected content.
+- [x] Vercel preview build `dpl_32Dg5u4oifJJuggpdAqLWhwBeS3W` reached `READY` for code commit `0e4c23229693ea5545d7cf0250f063f6f20dba76`.
+- [ ] Real sign-up/sign-in/password recovery has not been exercised with a test mailbox. Supabase Auth Site URL and redirect allow-list still need confirmation in the Supabase dashboard before email confirmation links are considered production-ready.
+- [ ] Profile/order history, live product catalogue, seller product CRUD, admin Edge Functions, and R2 uploads remain outstanding.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
 | 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR workflow and progress history |
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
-| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Remote schema applied; table/RLS/grant checks pass; Auth UI and runtime policy tests pending |
+| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema/RLS verified; client/Auth UI wired; email redirect settings and real auth/RLS tests pending |
 | 3 | Seller onboarding and admin approval | Demo preview only | Real role and approval tests |
 | 4 | Seller catalog CRUD, private digital-file storage, moderation | Not implemented | Upload validation, moderation and private-object tests |
 | 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
