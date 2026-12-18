@@ -138,6 +138,14 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [ ] End-to-end admin review cannot be exercised until an authorized adult operator provisions the initial admin role to a verified adult-managed account. No account or admin role was fabricated or self-assigned.
 - [ ] Supabase Auth Site URL/redirect allow-list must be confirmed in project Auth settings; real email confirmation/reset flows need a controlled test mailbox.
 
+
+### 2026-12-18 — Admin review policies consolidated
+- [x] Consolidated overlapping SELECT policies for seller applications, stores, products, product assets, and moderation events into one policy per table/action.
+- [x] Applied migration `consolidate_read_policies`; Supabase history records version `20261218035416`.
+- [x] Re-ran Supabase advisor checks: multiple-permissive-policy warnings are cleared. Remaining INFO findings are service-role-only tables with no client policy and unused indexes on the new/empty marketplace.
+- [x] Verified the seller-review RPC can be executed by `service_role` only; anon and authenticated cannot call it. Ordinary users cannot assign roles or update review notes, but can update their own application details only when resubmission is requested.
+- [x] Renamed the tracked migration file to match the exact remote Supabase version.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
