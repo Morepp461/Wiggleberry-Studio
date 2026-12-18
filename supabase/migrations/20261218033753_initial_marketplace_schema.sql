@@ -153,7 +153,9 @@ create table public.orders (
   total_cents integer not null check (total_cents >= 0),
   currency char(3) not null default 'USD' check (currency = 'USD'),
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  check (discount_cents <= subtotal_cents),
+  check (total_cents = subtotal_cents - discount_cents)
 );
 
 create table public.order_items (
@@ -169,7 +171,9 @@ create table public.order_items (
   platform_commission_cents integer not null check (platform_commission_cents >= 0),
   seller_share_cents integer not null check (seller_share_cents >= 0),
   currency char(3) not null default 'USD' check (currency = 'USD'),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  check (platform_commission_cents + seller_share_cents = line_total_cents),
+  check ((line_total_cents <= 1000 and commission_rate_bps = 1000) or (line_total_cents > 1000 and commission_rate_bps = 1500))
 );
 
 create table public.payment_attempts (
@@ -234,6 +238,13 @@ create table public.audit_logs (
   metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
+
+
+insert into public.categories (slug, name, description, sort_order) values
+  ('early-learning', 'Early Learning', 'Playful first steps in letters, shapes, and early concepts.', 1),
+  ('numbers-counting', 'Numbers & Counting', 'Friendly number recognition, counting, and early maths activities.', 2),
+  ('creative-play', 'Creative Play', 'Open-ended colouring, imagination, and screen-free activity ideas.', 3)
+on conflict (slug) do nothing;
 
 create index products_public_listing_idx on public.products(status, published_at desc) where status = 'published';
 create index products_seller_idx on public.products(seller_user_id, created_at desc);
