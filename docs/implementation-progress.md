@@ -115,6 +115,17 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [ ] Real sign-up/sign-in/password recovery has not been exercised with a test mailbox. Supabase Auth Site URL and redirect allow-list still need confirmation in the Supabase dashboard before email confirmation links are considered production-ready.
 - [ ] Profile/order history, live product catalogue, seller product CRUD, admin Edge Functions, and R2 uploads remain outstanding.
 
+
+### 2026-12-18 — Supabase security hardening applied
+- [x] PR #17 merged to `main`; merge commit `cccb430361d5a9594e19ca8c7a6916b360b9bd2b`.
+- [x] PR #17 GitHub Actions CI passed: npm ci, all business-rule tests, and Vite build.
+- [x] Vercel preview deployment for PR #17 reached `READY`.
+- [x] Applied `security_hardening` to Supabase; migration history now records `20261218034847`.
+- [x] Revoked direct EXECUTE access to the Supabase-managed `rls_auto_enable()` event-trigger helper from PUBLIC, anon, and authenticated. The event trigger itself remains installed for database DDL.
+- [x] Added indexes for the 12 foreign keys identified by the initial advisor run.
+- [x] Re-ran Supabase advisors: the two SECURITY DEFINER exposure warnings and the unindexed-foreign-key warning are no longer reported. Remaining INFO findings are intentional service-role-only tables without client policies and unused indexes on a currently empty/new database.
+- [x] Renamed the tracked security migration to the exact version recorded by Supabase so repository migration history stays aligned.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
