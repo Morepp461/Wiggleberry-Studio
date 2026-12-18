@@ -1,0 +1,1 @@
+-- Intentionally empty. No production-like user, seller, product, order, or payment data is seeded.

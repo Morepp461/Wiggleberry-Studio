@@ -81,13 +81,24 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] GitHub Actions CI run `50218271220` completed successfully, including tests and Vite production build.
 - [x] Vercel production deployment `dpl_4GTtZRwTdPvgDvVTu4SqnTRvcPeB` reached `READY` for the merge commit; production alias remains `https://wiggleberry-studio-mu.vercel.app`.
 
+
+### 2026-12-18 — Supabase core schema prepared
+- [x] Confirmed the dedicated Supabase project is healthy and empty before schema work.
+- [x] Added Supabase CLI project config and a safe empty `seed.sql`; local config disables automatic exposure of new public tables and requires stronger email-auth defaults.
+- [x] Generated timestamped migration `supabase/migrations/20261218033753_initial_marketplace_schema.sql` through GitHub Actions using Supabase CLI v2 (pinned because CLI v3 changes remote command defaults and confirmation behavior).
+- [x] Added RLS to all 20 application tables and explicit Data API grants; role assignment, moderation, payment/order writes, private product-file metadata, entitlements, provider events, and audit logs are restricted to trusted server operations.
+- [x] Added the approved category taxonomy only; no user, seller, product, order, payment, or payout dummy records are seeded.
+- [x] Added integer-cent order constraints and commission snapshot constraints to enforce the agreed 10% / 15% line-level rate boundary.
+- [ ] Migration has not yet been applied to the hosted project. Awaiting PR review/build and a final SQL safety pass before applying to the clean project.
+- [ ] Supabase Auth settings, user-facing auth UI, Edge Functions, private R2 storage, and RLS runtime tests remain outstanding.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
 | 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR workflow and progress history |
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
-| 2 | Supabase schema, migrations, Auth, roles, RLS | Ready, not implemented | Reviewed migrations, RLS tests, Auth flow |
+| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | CLI-generated migration and RLS policies prepared; remote application and runtime tests pending |
 | 3 | Seller onboarding and admin approval | Demo preview only | Real role and approval tests |
 | 4 | Seller catalog CRUD, private digital-file storage, moderation | Not implemented | Upload validation, moderation and private-object tests |
 | 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
