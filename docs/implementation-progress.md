@@ -460,3 +460,12 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Kept the existing local demo-order storage key unchanged to preserve existing browser demo receipts; repository and Vercel project identifiers remain unchanged because the request changes only the public website name.
 - [x] No catalogue, product, pricing, layout system, authentication, basket, checkout, or payment behavior intentionally changed in this branding pass.
 - [ ] Run CI/build verification, merge the branding branch, and verify the live production domain displays Bumbleberry Studio and serves the uploaded logo.
+
+
+### 2026-12-18 — Bumbleberry Studio brand release verification
+- [x] PR #35 merged to `main`: `fdd1c76e95fadf410a554d6e66bf254bc9177a7c`.
+- [x] Main GitHub Actions CI passed (run 50274010078); `npm ci`, 5/5 tests, and Vite production build passed.
+- [x] Anonymous temporary Vercel build deployed and smoke-checked: homepage HTML title/description show Bumbleberry Studio; bundled logo asset URL returns HTTP 200.
+- [ ] Production alias `https://wiggleberry-studio-mu.vercel.app` still serves the previous Wiggleberry build. Vercel deployment API returned HTTP 402 `api-deployments-free-per-day` with retry-after 86400 seconds; the Vercel CLI fallback reports `Logged out` in the sandbox. Do not mark the live rebrand released until a Production deployment for commit `fdd1c76e95fadf410a554d6e66bf254bc9177a7c` reaches READY and the alias smoke test shows Bumbleberry Studio.
+- [ ] Required deployment action: after Vercel's quota reset, deploy the current `main` commit to Production from the authorized Vercel account, or authorize a deployment CLI session for the correct team/project.
+- [x] Cloudflare and payment gateway remain unchanged/deferred as requested. No other product behavior was intentionally changed by the brand-only PR.
