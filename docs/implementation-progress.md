@@ -382,3 +382,12 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Added an original one-page A4-proportioned SVG worksheet, Little Shape Safari, with shape tracing, drawing prompts, and print guidance.
 - [x] Replaced the empty freebies coming-soon state with a real same-origin downloadable sample and a clear personal/classroom-use notice.
 - [x] Verified the deployed temporary preview serves the SVG asset with HTTP 200 and the expected image/svg+xml content type; the original SVG content is returned.
+
+
+### 2026-12-18 — Demo account history and truthful preview copy
+- [x] Added a browser-local demo order history to the account page, with links back to each local demo receipt.
+- [x] Validated locally stored demo order records before rendering to reduce malformed-storage render failures.
+- [x] Corrected preview notice wording so it accurately explains that demo orders are local-only and never create real purchases, payments, emails, digital deliveries, or seller payouts.
+- [x] Updated the FAQ to reflect that the Little Shape Safari free worksheet is now available.
+- [x] Added responsive order-history styling.
+- [ ] Re-run full browser QA and merge after CI.
