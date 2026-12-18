@@ -1,138 +1,36 @@
-import { useState } from 'react';
-
-const products = [
-  { id: 1, emoji: '🔤', title: 'Alphabet Adventure', detail: 'Trace, spot & discover letters', tag: 'EARLY LEARNING', color: 'peach', pages: '25+ playful pages' },
-  { id: 2, emoji: '🐻', title: 'Counting Critters', detail: 'Little numbers, big discoveries', tag: 'NUMBERS & COUNTING', color: 'mint', pages: '20+ playful pages' },
-  { id: 3, emoji: '🖍️', title: 'Color & Create', detail: 'A happy place for big ideas', tag: 'CREATIVE PLAY', color: 'lilac', pages: '18+ playful pages' },
+import { useMemo, useState } from 'react';
+import './marketplace.css';
+const products=[
+{id:'alphabet',title:'Alphabet Adventure',subtitle:'A playful first journey through letters',category:'Early Learning',age:'Ages 3–5',pages:'25 activity pages',color:'peach',mark:'A B C',emoji:'🔤',description:'A gentle introduction to letter recognition, tracing, and early sound play. Designed for short, joyful learning moments.'},
+{id:'counting',title:'Counting Critters',subtitle:'Little numbers, lovely discoveries',category:'Numbers & Counting',age:'Ages 3–6',pages:'20 activity pages',color:'mint',mark:'1 2 3',emoji:'🐻',description:'Explore early counting and number recognition through friendly prompts, simple matching, and playful number practice.'},
+{id:'color',title:'Color & Create',subtitle:'A happy space for big ideas',category:'Creative Play',age:'Ages 3–7',pages:'18 activity pages',color:'lilac',mark:'♡ ☆ ○',emoji:'🖍️',description:'Open-ended coloring and creative prompts that invite children to experiment, imagine, and make each page their own.'},
+{id:'nature',title:'Little Nature Hunt',subtitle:'Notice the tiny wonders outside',category:'Creative Play',age:'Ages 4–7',pages:'12 activity pages',color:'yellow',mark:'☼ ✿ ♧',emoji:'🌼',description:'A screen-free observation activity concept for curious walks, garden discoveries, and conversations about nature.'}
 ];
-
-function Sparkle({ className = '' }) {
-  return <span aria-hidden="true" className={`sparkle ${className}`}>✦</span>;
-}
-
-function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><span>✿</span></span>;
-}
-
-function ProductCard({ product }) {
-  return (
-    <article className={`product-card ${product.color}`}>
-      <div className="product-art">
-        <span className="art-sticker">{product.tag}</span>
-        <span className="product-emoji" aria-hidden="true">{product.emoji}</span>
-        <span className="art-doodle doodle-one">✳</span>
-        <span className="art-doodle doodle-two">✦</span>
-        <div className="paper-stack">
-          <div className="paper-line wide"></div><div className="paper-line"></div>
-          <div className="paper-drawing">{product.id === 1 ? 'A B C' : product.id === 2 ? '1 2 3' : '♡ ☆ ○'}</div>
-          <div className="paper-line short"></div>
-        </div>
-      </div>
-      <div className="product-info">
-        <div className="product-meta">{product.pages}</div>
-        <h3>{product.title}</h3>
-        <p>{product.detail}</p>
-        <span className="coming-pill"><span></span> Coming soon</span>
-      </div>
-    </article>
-  );
-}
-
-export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
-
-  return (
-    <div className="site-shell">
-      <div className="announcement"><span>🌼</span> Little pages, big imaginations <span className="announcement-heart">♥</span></div>
-      <header className="site-header">
-        <a href="#home" className="brand" aria-label="Wiggleberry Studio home" onClick={closeMenu}>
-          <BrandMark />
-          <span className="brand-name">wiggleberry<span>studio</span></span>
-        </a>
-        <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? '✕' : '☰'}</button>
-        <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
-          <a href="#shop" onClick={closeMenu}>Shop printables</a>
-          <a href="#why-wiggleberry" onClick={closeMenu}>Why Wiggleberry?</a>
-          <a href="#about" onClick={closeMenu}>Our little story</a>
-          <a className="nav-cta" href="#shop" onClick={closeMenu}>Explore the fun <span>↗</span></a>
-        </nav>
-      </header>
-
-      <main>
-        <section className="hero section-wrap" id="home">
-          <div className="hero-copy">
-            <div className="eyebrow"><span>✷</span> MADE FOR LITTLE LEARNERS</div>
-            <h1>Little pages.<br /><em>Big</em> imaginations.</h1>
-            <p className="hero-description">A sprinkle of fun, a dash of discovery, and lots of room to grow. Meet printable activities that make learning feel like play.</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#shop">Find your next fun thing <span>→</span></a>
-              <a className="text-link" href="#why-wiggleberry">Get to know us <span>↗</span></a>
-            </div>
-            <div className="hero-note"><span className="tiny-avatars">🐻 🐸 🐰</span><span>Made for curious kids & the grown-ups cheering them on.</span></div>
-          </div>
-          <div className="hero-visual" aria-label="Illustration of colorful printable activity sheets">
-            <div className="sun-shape"></div>
-            <div className="hero-star star-a">✦</div><div className="hero-star star-b">✳</div>
-            <div className="hero-flower">✿</div>
-            <div className="hero-sheet sheet-back"><span>LET'S PLAY!</span><div className="sheet-scribbles">♡ ☆ ○</div></div>
-            <div className="hero-sheet sheet-front">
-              <div className="sheet-label">TODAY'S LITTLE ADVENTURE</div>
-              <div className="rainbow"><i></i><i></i><i></i></div>
-              <div className="sheet-letters"><b>A</b><b>B</b><b>C</b></div>
-              <div className="sheet-caption">Trace • Color • Smile</div>
-            </div>
-            <div className="hero-bubble bubble-one">Yay!</div>
-            <div className="hero-bubble bubble-two">✧</div>
-            <div className="hero-ground"></div>
-          </div>
-        </section>
-
-        <section className="trust-strip" aria-label="Our values">
-          <div><span>✿</span> Screen-free fun</div><i>•</i><div><span>♡</span> Made with care</div><i>•</i><div><span>✦</span> Learn through play</div>
-        </section>
-
-        <section className="shop-section section-wrap" id="shop">
-          <div className="section-heading">
-            <div><div className="eyebrow"><span>✷</span> THE FUN STARTS HERE</div><h2>A little something<br className="mobile-break" /> for every <em>curious mind.</em></h2></div>
-            <p>Thoughtful printable activities for tiny hands, bright ideas, and lovely little learning moments.</p>
-          </div>
-          <div className="product-grid">{products.map(product => <ProductCard key={product.id} product={product} />)}</div>
-          <div className="collection-note"><span>🌱</span><p><strong>Our first collection is growing!</strong><br />We're putting the finishing touches on our very first printable play packs.</p></div>
-        </section>
-
-        <section className="why-section" id="why-wiggleberry">
-          <div className="why-inner section-wrap">
-            <div className="why-illustration"><div className="blob blob-back"></div><div className="blob blob-front"><span>✿</span></div><div className="why-spark">✦</div><div className="why-heart">♡</div><div className="why-cloud">little<br />by little</div></div>
-            <div className="why-copy">
-              <div className="eyebrow"><span>♡</span> A LITTLE MORE ABOUT THE MAGIC</div>
-              <h2>Learning is better<br />when it feels like <em>play.</em></h2>
-              <p>We believe the best little moments can start with a pencil, a curious question, and a page full of possibilities. That's why we're creating cheerful printables that invite children to explore at their own pace.</p>
-              <div className="value-list">
-                <div><span className="value-icon peach-icon">✿</span><span><b>Playful by nature</b><small>Activities that make room for curiosity.</small></span></div>
-                <div><span className="value-icon mint-icon">♡</span><span><b>Easy for grown-ups</b><small>Simple print-and-play moments at home.</small></span></div>
-                <div><span className="value-icon lilac-icon">✦</span><span><b>Made with care</b><small>Thoughtful pages for little learners.</small></span></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="about-section section-wrap" id="about">
-          <div className="about-card">
-            <div className="about-deco">✿　✦　♡</div>
-            <div className="eyebrow"><span>🌼</span> HELLO FROM WIGGLEBERRY</div>
-            <h2>A happy little corner<br />for <em>growing minds.</em></h2>
-            <p>Wiggleberry Studio is a tiny world of printable play, made to help families turn everyday moments into little adventures. We're just getting started, and we're so glad you're here.</p>
-            <a href="#shop" className="button button-light">See what's growing <span>→</span></a>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <a href="#home" className="brand footer-brand"><BrandMark /><span className="brand-name">wiggleberry<span>studio</span></span></a>
-        <p>Made for little learners, with a whole lot of heart. <span>♥</span></p>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Wiggleberry Studio</span><span>Little pages, big imaginations.</span></div>
-      </footer>
-    </div>
-  );
-}
+const cats=['All activities','Early Learning','Numbers & Counting','Creative Play'];
+const nav=[['home','Home'],['explore','Explore'],['categories','Categories'],['freebies','Freebies'],['wishlist','Wishlist'],['account','Account']];
+function Brand(){return <a className="wb-brand" href="#home"><span className="wb-brand-icon">✿</span><span>wiggleberry<small>STUDIO</small></span></a>}
+function Eyebrow({children}){return <div className="wb-eyebrow"><span>✷</span>{children}</div>}
+function Card({p,saved,onSave,onOpen}){return <article className="wb-product-card"><button className={`wb-product-art ${p.color}`} onClick={()=>onOpen(p)} aria-label={`Preview ${p.title}`}><span className="wb-product-sticker">COMING SOON</span><span className="wb-product-emoji">{p.emoji}</span><span className="wb-paper"><b>{p.mark}</b><i/><i/><small>PLAY • LEARN • GROW</small></span><span className="wb-art-spark">✦</span></button><div className="wb-product-body"><div className="wb-product-meta"><span>{p.category}</span><span>{p.age}</span></div><button className="wb-product-title" onClick={()=>onOpen(p)}>{p.title}</button><p>{p.subtitle}</p><div className="wb-product-foot"><span>{p.pages}</span><button className={saved?'wb-save saved':'wb-save'} onClick={()=>onSave(p.id)} aria-label="Toggle wishlist">{saved?'♥':'♡'}</button></div></div></article>}
+export default function App(){
+const [active,setActive]=useState('home'),[category,setCategory]=useState('All activities'),[query,setQuery]=useState(''),[saved,setSaved]=useState([]),[selected,setSelected]=useState(null),[menu,setMenu]=useState(false),[notice,setNotice]=useState('');
+const shown=useMemo(()=>products.filter(p=>(category==='All activities'||p.category===category)&&(p.title+p.subtitle+p.category).toLowerCase().includes(query.toLowerCase())&&(active!=='wishlist'||saved.includes(p.id))),[category,query,active,saved]);
+const go=id=>{setActive(id);setMenu(false);if(id==='home')window.scrollTo({top:0,behavior:'smooth'});else document.getElementById(id==='explore'||id==='categories'||id==='wishlist'?'catalog':id)?.scrollIntoView({behavior:'smooth'})};
+const save=id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]);
+return <div className="wb-shell">
+<div className="wb-announcement">🌼 LITTLE PAGES, BIG IMAGINATIONS <span>•</span> A HAPPY LITTLE WORLD IS GROWING</div>
+<header className="wb-header"><Brand/><button className="wb-menu-button" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label="Toggle navigation">{menu?'×':'☰'}</button><nav className={menu?'wb-nav open':'wb-nav'} aria-label="Main navigation">{nav.map(([id,label])=><button key={id} className={active===id?'active':''} onClick={()=>go(id)}>{label}</button>)}</nav><button className="wb-header-cta" onClick={()=>go('explore')}>Explore the shop ↗</button></header>
+<main>
+<section className="wb-hero" id="home"><div className="wb-hero-copy"><Eyebrow>MADE FOR LITTLE LEARNERS</Eyebrow><h1>Little pages.<br/><em>Big</em> imaginations.</h1><p>A sprinkle of fun, a dash of discovery, and lots of room to grow. Find thoughtful printable activities that make learning feel like play.</p><div className="wb-hero-actions"><button className="wb-primary-button" onClick={()=>go('explore')}>Explore activities →</button><button className="wb-quiet-button" onClick={()=>document.getElementById('story').scrollIntoView({behavior:'smooth'})}>Our little story ↗</button></div><div className="wb-hero-note"><span>🐻 🐸 🐰</span> For curious kids and the grown-ups cheering them on.</div></div><div className="wb-hero-art" aria-label="Playful printable worksheet illustration"><div className="wb-sun"/><div className="wb-orbit">✦</div><div className="wb-sheet wb-sheet-back"><b>LET'S PLAY!</b><span>♡ ☆ ○</span></div><div className="wb-sheet wb-sheet-front"><small>TODAY'S LITTLE ADVENTURE</small><div className="wb-rainbow"/><strong>A&nbsp; B&nbsp; C</strong><label>TRACE • COLOR • SMILE</label></div><div className="wb-hero-cat">🐱</div><span className="wb-yay">Yay!</span></div></section>
+<section className="wb-benefits"><span>✿ Screen-free fun</span><i>•</i><span>♡ Made with care</span><i>•</i><span>✦ Learn through play</span></section>
+<section className="wb-catalog" id="catalog"><div className="wb-section-top"><div><Eyebrow>THE FUN STARTS HERE</Eyebrow><h2>Find a little something<br/>for every <em>curious mind.</em></h2></div><p>Cheerful printable activity ideas for tiny hands, bright ideas, and lovely little learning moments.</p></div><div className="wb-tools"><label className="wb-search"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search activities..." aria-label="Search activities"/>{query&&<button onClick={()=>setQuery('')} aria-label="Clear search">×</button>}</label><div className="wb-category-scroll" id="categories">{cats.map(c=><button key={c} className={category===c?'selected':''} onClick={()=>{setCategory(c);setActive('categories')}}>{c}</button>)}</div></div>
+{active==='wishlist'&&<div className="wb-inline-note">Saved ideas live here. Tap the heart on an activity to add or remove it.</div>}
+<div className="wb-product-grid">{shown.length?shown.map(p=><Card key={p.id} p={p} saved={saved.includes(p.id)} onSave={save} onOpen={setSelected}/>):<div className="wb-empty"><span>🌱</span><h3>{active==='wishlist'?'Your wishlist is waiting':'No little matches yet'}</h3><p>{active==='wishlist'?'Save an activity with the heart button and it will appear here.':'Try another search or category.'}</p><button onClick={()=>{setQuery('');setCategory('All activities');setActive('explore')}}>See all activities</button></div>}</div>
+<div className="wb-coming-note"><span>🌱</span><div><b>Our first collection is growing!</b><p>These are launch previews. Product files and checkout are not available yet.</p></div></div></section>
+<section className="wb-freebies" id="freebies"><div className="wb-freebie-art"><span>✿</span><b>A LITTLE<br/>GIFT FOR YOU</b><small>FREE PRINTABLES</small></div><div><Eyebrow>A LITTLE SOMETHING EXTRA</Eyebrow><h2>Good things are<br/>even sweeter <em>shared.</em></h2><p>We're preparing free sample pages so grown-ups can get a feel for the Wiggleberry world before the first collection launches.</p><span className="wb-soon-label">FREEBIE LIBRARY COMING SOON</span></div></section>
+<section className="wb-story" id="story"><div className="wb-story-doodle">🐱</div><div><Eyebrow>HELLO FROM WIGGLEBERRY</Eyebrow><h2>A happy little corner<br/>for <em>growing minds.</em></h2><p>We believe the best little moments can start with a pencil, a curious question, and a page full of possibilities. Wiggleberry Studio is made for families who want to turn everyday moments into little adventures.</p><div className="wb-values"><span>✿ Playful by nature</span><span>♡ Easy for grown-ups</span><span>✦ Made with care</span></div></div></section>
+<section className="wb-seller" id="seller"><div><Eyebrow>MADE SOMETHING LOVELY?</Eyebrow><h2>For creators with<br/><em>something to share.</em></h2><p>Wiggleberry is being built as a home for independent printable creators. Seller applications will open after marketplace onboarding and payment arrangements are ready.</p></div><div className="wb-seller-card"><span>✧</span><b>Your little shop,<br/>a whole new audience.</b><small>SELLER APPLICATIONS OPENING LATER</small></div></section>
+</main>
+<footer className="wb-footer"><Brand/><p>Little pages, big imaginations. Made with care for curious families. ♥</p><div><button onClick={()=>setNotice('Help and FAQ pages are being prepared for launch.')}>Help & FAQ</button><button onClick={()=>setNotice('Contact details will be published before launch.')}>Contact</button><button onClick={()=>setNotice('Privacy and marketplace policies will be published before launch.')}>Privacy & policies</button></div><small>© {new Date().getFullYear()} Wiggleberry Studio. All little rights reserved.</small></footer>
+{selected&&<div className="wb-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><section className="wb-product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button className="wb-modal-close" onClick={()=>setSelected(null)} aria-label="Close preview">×</button><div className={`wb-modal-art ${selected.color}`}><span>{selected.emoji}</span><b>{selected.mark}</b></div><div className="wb-modal-copy"><span className="wb-soon-label">LAUNCH PREVIEW</span><h2 id="modal-title">{selected.title}</h2><p>{selected.description}</p><ul><li>{selected.age}</li><li>{selected.pages}</li><li>Printable activity concept</li></ul><button className="wb-primary-button" onClick={()=>{save(selected.id);setNotice(saved.includes(selected.id)?'Removed from saved ideas.':'Saved to your wishlist.')}}>{saved.includes(selected.id)?'♥ Saved to wishlist':'♡ Save for later'}</button><small>Not available to purchase or download yet.</small></div></section></div>}
+{notice&&<div className="wb-toast" role="status">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
+</div>}
