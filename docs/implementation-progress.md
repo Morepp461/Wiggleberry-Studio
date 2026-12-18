@@ -201,6 +201,13 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Latest READY Vercel preview remains on earlier commit `883624a`; current PR head has no deployment.
 - [ ] Direct deployment attempt for the current PR head was rejected by Vercel with HTTP 402 `api-deployments-free-per-day` and `retryAfter=86400` (one day). No account plan or billing setting was changed and no rate-limit workaround was attempted.
 
+
+### 2026-12-18 — Supabase policy advisor cleanup
+- [x] Consolidated the duplicate admin/seller SELECT policies for product moderation events and support tickets.
+- [x] Applied `consolidate_admin_read_policies`; Supabase history records version `20261218041705`.
+- [x] Re-ran performance advisors: multiple-permissive-policy WARN findings are cleared. The remaining 22 unused-index INFO findings are expected on a newly created database with no real marketplace activity; indexes are retained for the planned query patterns.
+- [x] The three RLS-enabled tables without client policies (`audit_logs`, `product_files`, `provider_events`) remain intentionally service-role-only.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
