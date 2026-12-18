@@ -89,7 +89,7 @@ export default function AuthPanel({ session, profile, roles = [], application, a
     <p className="wb-auth-help">Wiggleberry accounts are intended for adults managing learning resources and creator shops.</p>
     <form className="wb-demo-form" onSubmit={submit}>
       {mode === 'signup' && <label>Display name<input required maxLength="80" value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Your name"/></label>}
-      <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
+      {mode !== 'update' && <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>}
       {mode !== 'reset' && <label>Password<input required type="password" minLength="8" autoComplete={mode === 'signup' || mode === 'update' ? 'new-password' : 'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label>}
       {mode === 'signup' && <label className="wb-auth-check"><input type="checkbox" checked={adultConfirmed} onChange={e=>setAdultConfirmed(e.target.checked)}/> I confirm this account is managed by an adult.</label>}
       <button className="wb-primary-button" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : mode === 'reset' ? 'Send reset link' : 'Sign in'}</button>
