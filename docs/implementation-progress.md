@@ -126,21 +126,33 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Re-ran Supabase advisors: the two SECURITY DEFINER exposure warnings and the unindexed-foreign-key warning are no longer reported. Remaining INFO findings are intentional service-role-only tables without client policies and unused indexes on a currently empty/new database.
 - [x] Renamed the tracked security migration to the exact version recorded by Supabase so repository migration history stays aligned.
 
+
+### 2026-12-18 — Seller application moderation workflow
+- [x] Added a service-role-only SQL RPC that checks the admin role again, locks the application row, records a review decision, creates the seller store and seller role only on approval, and writes an audit event.
+- [x] Added admin-only read policies for seller applications, stores, products, product assets, and moderation events.
+- [x] Added an authenticated Edge Function `review-seller-application`; it verifies the caller JWT, checks the caller's admin role, validates the decision, and calls the restricted SQL RPC. Function is ACTIVE, version 1, with JWT verification enabled.
+- [x] Added an admin seller-review screen with approve/reject/request-information actions.
+- [x] Added a resubmission flow when an admin requests more information; column-level UPDATE grants and RLS restrict the transition to the applicant's own row from `needs_information` to `submitted`.
+- [x] Applied `seller_application_review` and `seller_application_resubmission` migrations to the dedicated Supabase project; remote versions are `20261218035118` and `20261218035237`.
+- [x] Verified Edge Function is listed as ACTIVE and `verify_jwt=true`.
+- [ ] End-to-end admin review cannot be exercised until an authorized adult operator provisions the initial admin role to a verified adult-managed account. No account or admin role was fabricated or self-assigned.
+- [ ] Supabase Auth Site URL/redirect allow-list must be confirmed in project Auth settings; real email confirmation/reset flows need a controlled test mailbox.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
 | 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR workflow and progress history |
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
-| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema/RLS verified; client/Auth UI wired; email redirect settings and real auth/RLS tests pending |
-| 3 | Seller onboarding and admin approval | Demo preview only | Real role and approval tests |
+| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema, RLS, migrations and client/Auth UI wired; Auth redirect settings and real mailbox tests pending |
+| 3 | Seller onboarding and admin approval | Partial | Application submission, admin-only review Edge Function, approval role/store creation, and resubmission flow implemented; end-to-end test awaits adult admin bootstrap |
 | 4 | Seller catalog CRUD, private digital-file storage, moderation | Not implemented | Upload validation, moderation and private-object tests |
 | 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
 | 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and approved sandbox credentials |
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
 | 8 | Entitlements and one-successful-download enforcement | Not implemented | Atomic concurrency and private signed-URL tests |
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
-| 10 | Admin console, support, audit, privacy and operations | Demo preview only | Server-enforced permission matrix, audit and policy QA |
+| 10 | Admin console, support, audit, privacy and operations | Partial | Admin seller review and audit event path implemented; product moderation, support tooling, and operational QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
 | 12 | Full QA, CI, security review and production deployment | Partial | CI business-rule tests and build pass; route smoke tests, accessibility, security review and final acceptance remain |
 
