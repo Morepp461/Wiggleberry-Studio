@@ -20,9 +20,9 @@ function ProductCard({p,saved,onSave,onOpen,onAdd}){return <article className="w
 function PageIntro({eyebrow,title,description}){return <div className="wb-page-intro"><Eyebrow>{eyebrow}</Eyebrow><h1>{title}</h1>{description&&<p>{description}</p>}</div>}
 function DemoNotice(){return <div className="wb-demo-banner"><span>✦</span><div><b>Interactive preview mode</b><p>Forms and account actions on this page are demonstrations. Nothing is submitted to a live account, and no order or payment is created.</p></div></div>}
 function App(){
- const [route,setRoute]=useState(()=>window.location.pathname.replace(/^\\/+|\\/+$/g,'')||'home');
+ const [route,setRoute]=useState(()=>window.location.pathname.split('/').filter(Boolean).join('/')||'home');
  const [category,setCategory]=useState('All activities'),[query,setQuery]=useState(''),[saved,setSaved]=useState([]),[cart,setCart]=useState([]),[menu,setMenu]=useState(false),[notice,setNotice]=useState(''),[accountTab,setAccountTab]=useState('buyer'),[formSent,setFormSent]=useState(false);
- useEffect(()=>{const update=()=>{setRoute(window.location.pathname.replace(/^\\/+|\\/+$/g,'')||'home');setMenu(false);window.scrollTo({top:0,behavior:'auto'});};window.addEventListener('popstate',update);return()=>window.removeEventListener('popstate',update);},[]);
+ useEffect(()=>{const update=()=>{setRoute(window.location.pathname.split('/').filter(Boolean).join('/')||'home');setMenu(false);window.scrollTo({top:0,behavior:'auto'});};window.addEventListener('popstate',update);return()=>window.removeEventListener('popstate',update);},[]);
  const [page,slug='']=route.split('/');
  const count=cart.reduce((n,item)=>n+item.qty,0);
  const shown=useMemo(()=>products.filter(p=>(category==='All activities'||p.category===category)&&(p.title+p.subtitle+p.category).toLowerCase().includes(query.toLowerCase())&&(page!=='wishlist'||saved.includes(p.id))),[category,query,page,saved]);
