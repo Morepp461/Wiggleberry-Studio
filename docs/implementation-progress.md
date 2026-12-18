@@ -413,5 +413,6 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Unauthenticated visitors now see the existing Supabase sign-in/create-account panel at checkout instead of the order form.
 - [x] Added a second guard in the demo order submit handler; a missing authenticated user cannot create a local demo order through the form handler.
 - [x] Associate demo receipts with the signed-in user ID and filter account history/receipt lookup by that ID.
-- [ ] Verify the unauthenticated checkout gate and signed-in continuation in a deployed preview; real account E2E requires an authorized adult-managed test account.
+- [x] Mobile Playwright smoke test against the production build: added a product to the basket, opened `/checkout` without a session, confirmed the sign-in gate rendered, confirmed `form.wb-demo-checkout` was absent, and observed zero browser JS/console errors.
+- [ ] Verify signed-in continuation using an authorized adult-managed test account; no account credentials were used or created for this test.
 - [ ] This remains a local demo checkout only. It does not create server-side orders or provide real payment/order security; server-authoritative commerce remains future work.
