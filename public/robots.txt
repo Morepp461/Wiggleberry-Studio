@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /#/account
+Disallow: /#/seller
+Disallow: /#/admin
+Disallow: /#/cart
+Sitemap: https://wiggleberry-studio-mu.vercel.app/sitemap.xml
