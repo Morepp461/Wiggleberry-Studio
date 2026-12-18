@@ -1,8 +1,8 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
-Branch: `docs/record-pr7-production`
-Baseline production commit: `be384623e70d86019b57fb254d528c32d3ca7a78`
+Branch: `chore/update-progress-audit-2026-12-18`
+Baseline production commit: `ce78357c83115605d7708e433361af354a51cf9c`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
 
@@ -14,34 +14,31 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 
 ## Progress log
 
-### 2026-12-18 — Baseline audit and progress tracking
-- [x] PR #7 merged to main: https://github.com/Morepp461/Wiggleberry-Studio/pull/7 (merge commit `ce78357c83115605d7708e433361af354a51cf9c`).
-- [x] PR #7 preview deployment READY: https://wiggleberry-studio-o4kju9euq-morepp.vercel.app (deployment `dpl_DkuD4oTu7ZyALNdjB6uAubbZwzQU`).
-- [x] Latest production deployment READY: https://wiggleberry-studio-mu.vercel.app (deployment `dpl_EHFgE5o6FrZA292Uer3BpGUnPikx`, alias error null).
-- [x] PR #6 merged to main: https://github.com/Morepp461/Wiggleberry-Studio/pull/6 (merge commit `1eb824a9631e9f0f0c09556c0e09a64df2bc8568`).
-- [x] PR #6 preview deployment READY: https://wiggleberry-studio-3ffdv4z6f-morepp.vercel.app (deployment `dpl_8mFi19KhB3QGeGvHhCPugKtucatc`).
-- [x] Latest production deployment READY: https://wiggleberry-studio-mu.vercel.app (deployment `dpl_74RT1ZuipcidiYtmNVzYaVaukcGy`, alias error null).
-- [x] PR #5 merged to main: https://github.com/Morepp461/Wiggleberry-Studio/pull/5 (merge commit `16c20b74277b2759fddfb1de38878148d87d4988`).
-- [x] PR #5 preview deployment READY: https://wiggleberry-studio-pc7a9ta4w-morepp.vercel.app (deployment `dpl_J95DK9DEwHr3eAk6QtSxMtEL8Pzf`).
-- [x] Latest production deployment READY: https://wiggleberry-studio-mu.vercel.app (deployment `dpl_Eq7bM8WY8J62kMV7bbGER43soNqS`, alias error null).
-- [x] PR #4 merged to main: https://github.com/Morepp461/Wiggleberry-Studio/pull/4 (merge commit `4735ad76c266d885e6bb89c4ca934e7cbd44e9f5`).
-- [x] Vercel preview deployment READY: https://wiggleberry-studio-fzkxhb3hv-morepp.vercel.app (deployment `dpl_Bqix2SrXnK1pMqnCPCva433qvLfz`).
-- [x] Vercel production deployment READY: https://wiggleberry-studio-mu.vercel.app (deployment `dpl_CtCH2Njowa63N22iCnT5Vu8sUvCd`, alias error null).
-- [x] Inspected the current `main` commit and confirmed it is `be384623e70d86019b57fb254d528c32d3ca7a78`.
-- [x] Inspected the React/Vite app, package manifest, existing product rules, payment constraints, technical architecture, data/security model, roadmap, and open constraints.
-- [x] Confirmed current production Vercel project is configured for Vite and its latest production deployment reports `READY`.
-- [x] Confirmed current repo dependencies are only React 18, React DOM, Vite and the Vite React plugin; there is no Supabase SDK, test runner, router, backend, or storage integration.
-- [x] Confirmed no Wiggleberry Supabase project exists in either connected Supabase account. Existing projects found belong to other projects and must not be reused.
-- [x] Created this mandatory progress and remaining-work document on a feature branch.
-- [x] This entry was documentation-only; no application implementation changes were made.
+### 2026-12-18 — Storefront expansion and follow-up audit
+- [x] Expanded the public storefront from a four-card teaser into a six-item illustrative catalog with search, category filtering, wishlist controls, product previews, and clear non-purchasable sample status.
+- [x] Added a client-side basket preview with quantity controls, removal, and calculated USD preview totals. Checkout is explicitly disabled and does not collect payment.
+- [x] Added buyer/seller account information panels, seller information entry point, FAQ section, and responsive styling for new sections.
+- [x] Kept all listings explicitly marked as preview concepts; no fabricated real seller, inventory, download file, or completed order is represented.
+- [ ] Build and browser QA are pending because the Vercel sandbox execution endpoint is currently returning HTTP 403 Forbidden; no test result is claimed.
+- [ ] This is frontend-only progress. Authentication, persistence, backend, moderation, R2, real catalog, payments and payouts remain unimplemented.
+
+### 2026-12-18 — Follow-up audit
+- [x] Re-read this progress document and the technical architecture, data/security, and open-constraints specifications.
+- [x] Inspected `package.json`: only React 18, React DOM, Vite 6, and the Vite React plugin are installed. No Supabase SDK, test runner, router, backend, or R2 integration is present.
+- [x] Inspected `src/App.jsx`: storefront content is hard-coded sample data; wishlist is browser-memory state only; account navigation is an explanatory notice; product detail is a local preview modal; no real buyer/seller/admin workflows exist.
+- [x] Inspected `index.html`: basic title, description, Open Graph metadata and Google Fonts are present; no sitemap/robots or full SEO/content implementation verified.
+- [x] Read-only inventory of both connected Supabase accounts confirms there is no Wiggleberry project. Primary account currently contains only Caleris testing/production; Asatriyo account contains only Janji-Kita staging/production. No existing project was modified.
+- [x] Confirmed the organization choice is still unresolved. No new Supabase project was created and no billing/ownership choice was assumed.
+- [ ] Vercel deployment re-verification is pending: Vercel project/deployment API returned HTTP 403 Forbidden in this session. Do not infer current deployment state from that failed request. The previously recorded production deployment remains the last known successful verification, not a fresh check.
+- [ ] No application code was changed in this audit; no build or test was run.
 
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
-| 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR #4 merged; preview and production Vercel deployments READY |
+| 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PRs #4–#8 merged; historical preview and production deployments recorded READY |
 | 1 | Storefront UX, real public pages, responsive/accessibility/SEO | Partial | Page-level QA, metadata, sitemap, policies/content |
-| 2 | Supabase project, migrations, Auth, roles, RLS | Blocked on project/organization selection | Project created, migrations applied, RLS tests |
+| 2 | Supabase project, migrations, Auth, roles, RLS | Blocked on organization selection | Project created, migrations applied, RLS tests |
 | 3 | Seller onboarding and admin approval | Not implemented | End-to-end role and approval tests |
 | 4 | Seller catalog CRUD, private R2 uploads, moderation | Not implemented | Upload validation, moderation and private-object tests |
 | 5 | Buyer cart, order creation, commission snapshots | Not implemented | Decimal-safe boundary tests and ownership tests |
@@ -68,7 +65,7 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 
 ## External decisions/dependencies currently required
 
-1. **Supabase organization selection:** There is no Wiggleberry Supabase project. Connected account A has organization `MfcId`; connected account B has organization `asatriyo`. Choose which organization is authorized to own a new Wiggleberry project. Creating a project may incur charges; any non-zero quote must be shown and explicitly approved before creation.
+1. **Supabase organization selection:** There is no Wiggleberry Supabase project. The connected Primary account currently contains only Caleris testing/production projects; the connected Asatriyo account currently contains only Janji-Kita staging/production projects. Choose which organization is authorized to own a new Wiggleberry project. Creating a project may incur charges; any non-zero quote must be shown and explicitly approved before creation.
 2. **Airwallex eligibility:** The exact Indonesian marketplace model, seller onboarding, commission deduction, refunds, and payouts need written provider approval. No live funds flow until approved.
 3. **Adult/legal account holder:** An eligible adult/legal representative must own/approve financial, provider, and contractual accounts.
 4. **Product assets:** Actual 3–5 launch products, preview images, downloadable files, descriptions, prices, seller attribution, and rights confirmation have not been provided.
