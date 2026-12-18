@@ -115,3 +115,15 @@
 .wb-product-form-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .wb-admin-product-meta{font-size:10px!important;color:#998a7a!important}
 @media(max-width:680px){.wb-product-form-row{grid-template-columns:1fr 1fr}.wb-product-form-row label:last-child{grid-column:1/-1}}
+
+.wb-buyer-account{margin-top:30px;padding-top:25px;border-top:1px solid #eee5d9}
+.wb-account-section-head h2{font:600 25px 'Fredoka';color:#51483e;margin:0}
+.wb-account-section-head p{font-size:11px;color:#82786d}
+.wb-order-list{display:grid;gap:12px;margin-top:18px}
+.wb-order-card{border:1px solid #eee5d9;border-radius:13px;padding:16px}
+.wb-order-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.wb-order-head>div{display:grid;gap:4px}.wb-order-head b{font-size:11px;color:#51483e}.wb-order-head small{font-size:9px;color:#928577}
+.wb-order-head>span{font-size:9px;text-transform:capitalize;border-radius:20px;padding:6px 10px;background:#f4eee3;color:#746b60}
+.wb-order-item,.wb-order-total{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #f3ede5;font-size:10px;color:#746b60}
+.wb-order-item b,.wb-order-total b{color:#51483e}.wb-order-total{font-weight:800}
+.wb-seller-form-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.wb-seller-form-heading h3{margin:0}
