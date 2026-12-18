@@ -523,3 +523,9 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Deployed `upload-product-file`, `download-product-file`, `seller-order-summary`, and `admin-order-overview` Edge Functions as ACTIVE with JWT verification enabled.
 - [x] Synced the migration filename to the exact version recorded by Supabase.
 - [ ] Authenticated seller upload, moderation, buyer paid-download, and seller/admin dashboard E2E remain pending authorized test accounts and real seller/product fixtures. No users, seller roles, products, paid orders, or entitlements were fabricated.
+
+### 2026-12-18 — Seller store profile permission and migration history sync
+- [x] Applied seller storefront profile edit policy to Supabase; remote migration version is `20261218103604_seller_store_profile_edit`.
+- [x] Verified that only an active seller can update their own shop name, slug, and description; seller status and ownership remain unmodifiable.
+- [x] Renamed the account-owned cart, server-side demo orders, demo order compatibility, and seller store profile migration files to match exact remote migration versions.
+- [ ] Authenticated seller profile update and order/upload E2E remain pending a verified active seller account and test data.
