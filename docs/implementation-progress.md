@@ -14,6 +14,14 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 
 ## Progress log
 
+### 2026-12-18 — Storefront expansion and follow-up audit
+- [x] Expanded the public storefront from a four-card teaser into a six-item illustrative catalog with search, category filtering, wishlist controls, product previews, and clear non-purchasable sample status.
+- [x] Added a client-side basket preview with quantity controls, removal, and calculated USD preview totals. Checkout is explicitly disabled and does not collect payment.
+- [x] Added buyer/seller account information panels, seller information entry point, FAQ section, and responsive styling for new sections.
+- [x] Kept all listings explicitly marked as preview concepts; no fabricated real seller, inventory, download file, or completed order is represented.
+- [ ] Build and browser QA are pending because the Vercel sandbox execution endpoint is currently returning HTTP 403 Forbidden; no test result is claimed.
+- [ ] This is frontend-only progress. Authentication, persistence, backend, moderation, R2, real catalog, payments and payouts remain unimplemented.
+
 ### 2026-12-18 — Follow-up audit
 - [x] Re-read this progress document and the technical architecture, data/security, and open-constraints specifications.
 - [x] Inspected `package.json`: only React 18, React DOM, Vite 6, and the Vite React plugin are installed. No Supabase SDK, test runner, router, backend, or R2 integration is present.
