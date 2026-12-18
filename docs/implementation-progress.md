@@ -494,3 +494,15 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Changed subtotal/line calculations to bigint and added explicit upper bounds before converting to the integer-cent order schema.
 - [x] Confirmed no production orders or cart rows were present when the correction was applied; no customer transaction was affected.
 - [ ] CI and final migration/source review before merging this correction.
+
+
+### 2026-12-18 — Private PDF upload and entitlement-gated delivery (implementation branch)
+- [x] Added a private Supabase Storage bucket for PDF product files (25 MB cap, no public bucket access).
+- [x] Added authenticated seller upload Edge Function: verifies JWT, active seller role/store, product ownership and draft/needs-changes state; validates PDF MIME, extension, magic signature and size; computes SHA-256; stores randomized object key and service-only file metadata.
+- [x] Added an atomic one-use download-claim RPC that checks buyer ownership, paid order status, entitlement limit, locks the entitlement row, records download event, and returns private object metadata.
+- [x] Added authenticated download Edge Function that creates a 60-second signed URL only after the entitlement RPC succeeds.
+- [x] Updated seller product form to require a PDF upload before submitting a listing for moderation.
+- [x] Added buyer account download action for paid-order entitlements. Demo orders remain unpaid and never receive entitlements.
+- [ ] Run CI/build and review storage/function behavior before applying the storage migration and deploying upload/download functions.
+- [ ] Run seller upload, admin moderation, paid entitlement, expiry, and one-use download E2E with authorized adult-managed test accounts and controlled files. No test account or paid entitlement is fabricated.
+- [ ] Actual paid entitlements cannot be issued until the later payment-provider stage; this implementation intentionally does not simulate payment success.
