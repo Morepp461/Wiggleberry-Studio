@@ -22,8 +22,6 @@ begin
   where de.id = p_entitlement_id and de.buyer_user_id = p_buyer_user_id
   for update;
   if not found then
-    insert into public.download_events(entitlement_id,buyer_user_id,result)
-    values (p_entitlement_id,p_buyer_user_id,'denied');
     raise exception 'Download entitlement not found';
   end if;
 
