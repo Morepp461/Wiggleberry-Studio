@@ -10,7 +10,7 @@ Repository: https://github.com/Morepp461/Wiggleberry-Studio
 
 ## Current truthful status
 
-The repository now contains the V1 storefront, dedicated public and account routes, Supabase-backed buyer/seller/admin workflows, role-gated moderation and support operations, and the marketplace's line-level commission rules. It is a functional marketplace application foundation, but it is **not yet cleared for live commerce**: checkout, payment capture, seller settlement/payouts, private digital-file delivery, real catalog assets, and final production operational/legal approvals remain incomplete.
+The repository contains a V1 storefront and Supabase-backed identity, seller application, catalog moderation, and support foundations. Public product listings and the basket remain preview-only; the repository is **not yet a production commerce marketplace**. Server-authoritative order creation, payment capture/webhooks/refunds, ledger/payout/reconciliation, private file delivery, real catalog assets, and final operational/legal approvals remain incomplete.
 
 Supabase project:
 - Project: `Wiggleberry-Studio-production`
@@ -25,11 +25,11 @@ Supabase project:
 Authentication:
 - Email/password account flows are implemented.
 - Google OAuth UI/PKCE flow is implemented; the user reports Google provider configuration is complete. A real sign-in round-trip still needs testing.
-- Apple sign-in is explicitly cancelled for V1. Its button and provider-specific frontend path are being removed; no Apple credentials or identifiers are required.
+- Apple sign-in is explicitly cancelled for V1 and its frontend button/provider-specific path have been removed; no Apple credentials or identifiers are required.
 
 Hosting:
 - Vercel project: `wiggleberry-studio`, framework Vite, production domain `https://wiggleberry-studio-mu.vercel.app`.
-- Latest production deployment is `READY` for `main` commit `0b9579647b0ddf088a4b43b6109d8e3fd29e9982` (`dpl_EgbdXLiTi5cSggHNja4p3zoDrQgy`) with the `wiggleberry-studio-mu.vercel.app` alias.
+- Latest deployment known from the previous release log was `READY` on commit `ac87dd3a9cbe0b266d2374e1716aec40bb07f83e` (`dpl_GCkMYfjii3FbaJERb12SNjkbap68`). The current session independently confirmed the production host responds HTTP 200 on `/`, `/explore`, `/account`, `/seller/apply`, and `/admin`; these checks confirm SPA delivery, not authenticated workflow success.
 - The previous Vercel daily deployment/build quota issue no longer blocks this release. No quota bypass or plan/billing change was made.
 
 Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflare R2 and Airwallex remain later-stage integrations. Real catalog assets remain deferred and are not a blocker for frontend implementation. Do not activate real-money commerce or seller payouts until provider/legal eligibility and an eligible adult account holder have completed the required approvals.
@@ -316,3 +316,16 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - Mark each stage only as `Complete`, `Partial`, `Blocked`, or `Not implemented`.
 - List every remaining item; do not hide external blockers behind a successful frontend build.
 - Do not merge until CI/QA pass. After merge, verify Vercel production deployment state.
+
+
+### 2026-12-18 — Persistent preview basket and renewed production audit
+- [x] Created branch `feat/persistent-preview-cart-2026-12-18` from the current `main` commit `ac87dd3a9cbe0b266d2374e1716aec40bb07f83e`.
+- [x] Basket preview now restores a validated list of product IDs and quantities from browser local storage, survives page reloads/visits on the same browser, caps quantities at 99, and resolves basket items against the current live catalogue when available.
+- [x] Kept the basket explicitly preview-only. No checkout or payment is claimed or enabled by this change.
+- [x] Re-audited production delivery: homepage, explore, account, seller application, and admin SPA routes each returned HTTP 200. This is a route delivery smoke check only, not a browser interaction, authentication, or end-to-end test.
+- [x] Reconfirmed Supabase project `ggsfcjtkobbecenemscu` is `ACTIVE_HEALTHY`; remote schema reports 20 public application tables with RLS enabled, 10 migration records through `20261218041705`, and three ACTIVE Edge Functions with JWT verification enabled.
+- [x] Reconfirmed Cloudflare account exists, but R2 API returns HTTP 403 / error 10042: R2 must first be enabled in Cloudflare Dashboard. No bucket or credentials were created.
+- [ ] CI/build and Vercel Preview/Production checks for this branch are pending.
+- [ ] Payment provider activation remains blocked pending lawful provider approval and eligible adult account-holder onboarding. No production payment, seller balance custody, or payout path may be enabled before written approval.
+- [ ] Secure server-side order/payment lifecycle, signed webhook verification, idempotent refund/reconciliation, append-only seller ledger, payout workflow, R2 private uploads/download entitlements, real product files, admin bootstrap, real Google OAuth round-trip, and full browser/E2E/accessibility QA remain incomplete.
+- [ ] Launch catalog target remains 3–5 real approved products; current illustrative concepts are not sale inventory.
