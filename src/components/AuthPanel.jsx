@@ -95,7 +95,7 @@ export default function AuthPanel({ session, profile, roles = [], application, a
 
   if (session && mode !== 'update') {
     return <section className="wb-auth-panel">
-      <div className="wb-auth-profile"><span className="wb-auth-avatar">☺</span><div><b>{profile?.display_name || session.user.user_metadata?.display_name || 'Wiggleberry member'}</b><small>{session.user.email}</small></div></div>
+      <div className="wb-auth-profile"><span className="wb-auth-avatar">☺</span><div><b>{profile?.display_name || session.user.user_metadata?.display_name || 'Bumbleberry member'}</b><small>{session.user.email}</small></div></div>
       <div className="wb-auth-roles"><span>Account status</span><b>Signed in</b></div>
       <div className="wb-auth-roles"><span>Access roles</span><b>{roles.length ? roles.join(', ') : 'Buyer'}</b></div>
       {application && <div className="wb-auth-roles"><span>Seller application</span><b>{application.status.replaceAll('_', ' ')}</b></div>}
@@ -110,7 +110,7 @@ export default function AuthPanel({ session, profile, roles = [], application, a
       <button className={mode === 'signup' ? 'selected' : ''} onClick={() => {setMode('signup');setError('');setMessage('');}}>Create account</button>
     </div>
     <h2>{mode === 'signup' ? 'A little space of your own.' : mode === 'reset' ? 'Reset your password.' : mode === 'update' ? 'Choose a new password.' : 'Welcome back.'}</h2>
-    <p className="wb-auth-help">Wiggleberry accounts are intended for adults managing learning resources and creator shops.</p>
+    <p className="wb-auth-help">Bumbleberry accounts are intended for adults managing learning resources and creator shops.</p>
     <div className="wb-social-auth" aria-label="Social sign in">
       <button type="button" className="wb-social-button" onClick={() => signInWithProvider('google')} disabled={busy}>
         <span className="wb-google-mark" aria-hidden="true">G</span> Continue with Google
