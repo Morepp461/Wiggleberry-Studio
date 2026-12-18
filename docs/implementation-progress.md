@@ -10,29 +10,30 @@ Repository: https://github.com/Morepp461/Wiggleberry-Studio
 
 ## Current truthful status
 
-The repository contains a V1 storefront and Supabase-backed identity, seller application, catalog moderation, and support foundations. Public product listings and the basket remain preview-only; the repository is **not yet a production commerce marketplace**. Server-authoritative order creation, payment capture/webhooks/refunds, ledger/payout/reconciliation, private file delivery, real catalog assets, and final operational/legal approvals remain incomplete.
+The V1 storefront now includes account-owned baskets, server-side unpaid demo orders, buyer order history, seller product draft/moderation workflows, private PDF upload and entitlement-gated download delivery, seller order activity, seller storefront profile editing, and an admin operations overview. It is still **not a production commerce marketplace**: the catalogue has no real products/files, no seller/admin roles have been provisioned, paid checkout is deferred, and authenticated end-to-end launch QA is outstanding.
 
 Supabase project:
 - Project: `Wiggleberry-Studio-production`
 - Project ref: `ggsfcjtkobbecenemscu`
 - Status: `ACTIVE_HEALTHY`
 - Region: `ap-northeast-1` (Tokyo)
-- Application schema: 20 tables with RLS.
-- Remote migration history: applied through `20261218041705`.
-- Three Edge Functions are ACTIVE with JWT verification enabled.
-- No demo customer, seller, order, payment, or payout records were seeded.
+- Application schema: 21 public tables with RLS enabled.
+- Remote migration history: 14 application migrations applied through `20261218103604_seller_store_profile_edit`.
+- Eight Edge Functions are ACTIVE with JWT verification enabled.
+- Private Storage bucket `product-files` is ACTIVE, non-public, PDF-only, with a 25 MiB limit.
+- Read-only data audit: one Auth account exists; role assignments=0, stores=0, products=0, orders=0, product files=0, download entitlements=0. No privileged role or demo business records were fabricated.
 
 Authentication:
-- Email/password account flows are implemented.
+- Email/password sign-up, sign-in, sign-out, and password recovery UI are implemented.
 - Google OAuth UI/PKCE flow is implemented; the user reports Google provider configuration is complete. A real sign-in round-trip still needs testing.
-- Apple sign-in is explicitly cancelled for V1 and its frontend button/provider-specific path have been removed; no Apple credentials or identifiers are required.
+- Apple sign-in is explicitly cancelled for V1 and its frontend button/provider-specific path have been removed.
+- Supabase leaked-password protection is currently disabled; enable it in Authentication → Settings → Password Security before public account launch.
 
 Hosting:
-- Vercel project: `wiggleberry-studio`, framework Vite, production domain `https://wiggleberry-studio-mu.vercel.app`.
-- Latest production deployment is `READY` for `main` commit `1563b308856ea8f5e570ac74bab2157b26cb9b8b` (`dpl_BtKudd4ifsaZ8T5hq5T6CB1oBD6k`) with alias `https://wiggleberry-studio-mu.vercel.app`. The current session confirmed HTTP 200 on `/`; `/explore`, `/account`, `/seller/apply`, and `/admin` also returned HTTP 200 before the latest UI-only basket change. These checks confirm SPA delivery, not authenticated workflow success.
-- The previous Vercel daily deployment/build quota issue no longer blocks this release. No quota bypass or plan/billing change was made.
+- Vercel project: `wiggleberry-studio`, framework Vite, production alias `https://wiggleberry-studio-mu.vercel.app`.
+- Deployment verification is intentionally outside this work session per the current instruction; merging to `main` is expected to trigger the connected Vercel deployment.
 
-Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflare R2 and Airwallex remain later-stage integrations. Real catalog assets remain deferred and are not a blocker for frontend implementation. Do not activate real-money commerce or seller payouts until provider/legal eligibility and an eligible adult account holder have completed the required approvals.
+Agreed boundaries: Supabase is integrated and must not be reset or replaced. Cloudflare R2 and the payment gateway remain excluded. Demo orders are unpaid and do not create payment attempts, paid status, download entitlements, or seller payouts. Real-money commerce and seller payouts must wait for provider/legal eligibility and an eligible adult account holder. A real approved seller, original product files, initial admin provisioning, and authenticated E2E QA are required before the catalogue and dashboards can be considered operationally launch-ready.
 
 ## Progress log
 
