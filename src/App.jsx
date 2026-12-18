@@ -14,7 +14,7 @@ function Card({p,saved,onSave,onOpen}){return <article className="wb-product-car
 export default function App(){
 const [active,setActive]=useState('home'),[category,setCategory]=useState('All activities'),[query,setQuery]=useState(''),[saved,setSaved]=useState([]),[selected,setSelected]=useState(null),[menu,setMenu]=useState(false),[notice,setNotice]=useState('');
 const shown=useMemo(()=>products.filter(p=>(category==='All activities'||p.category===category)&&(p.title+p.subtitle+p.category).toLowerCase().includes(query.toLowerCase())&&(active!=='wishlist'||saved.includes(p.id))),[category,query,active,saved]);
-const go=id=>{setActive(id);setMenu(false);if(id==='home')window.scrollTo({top:0,behavior:'smooth'});else document.getElementById(id==='explore'||id==='categories'||id==='wishlist'?'catalog':id)?.scrollIntoView({behavior:'smooth'})};
+const go=id=>{setActive(id);setMenu(false);if(id==='account'){setNotice('Buyer accounts will open when secure sign-in is connected.');return}if(id==='home')window.scrollTo({top:0,behavior:'smooth'});else document.getElementById(id==='explore'||id==='categories'||id==='wishlist'?'catalog':id)?.scrollIntoView({behavior:'smooth'})};
 const save=id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[...s,id]);
 return <div className="wb-shell">
 <div className="wb-announcement">🌼 LITTLE PAGES, BIG IMAGINATIONS <span>•</span> A HAPPY LITTLE WORLD IS GROWING</div>
