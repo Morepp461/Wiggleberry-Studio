@@ -170,6 +170,13 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Updated both Edge Functions to allow only the production origin, localhost development, and the Wiggleberry Vercel preview hostname pattern. Both functions redeployed as ACTIVE version 2 with JWT verification enabled.
 - [ ] The Vercel preview for PR #19 remains blocked by the Vercel account's build rate limit. This is an external platform limit, not a code/build error; no bypass or alternate account was used.
 
+
+### 2026-12-18 — Buyer account and support workflows
+- [x] Added buyer account order-history view using buyer-scoped RLS for orders and order items, with entitlement status summary.
+- [x] Connected the signed-in contact page to private support-ticket creation; guest contact remains a clearly labelled sign-in/demo state and does not pretend to send email.
+- [x] Fixed one-to-one download entitlement relation handling in the buyer order summary.
+- [ ] Order creation and checkout remain disabled until payment integration is the final stage; download delivery remains disabled until private R2 storage is ready.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
@@ -179,12 +186,12 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 | 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema, RLS, migrations and client/Auth UI wired; Auth redirect settings and real mailbox tests pending |
 | 3 | Seller onboarding and admin approval | Partial | Application submission, admin-only review Edge Function, approval role/store creation, and resubmission flow implemented; end-to-end test awaits adult admin bootstrap |
 | 4 | Seller catalog CRUD, private digital-file storage, moderation | Partial | Live public catalog, seller draft/create/edit/submit, and admin moderation implemented; R2 upload, private object access, and publication remain |
-| 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
+| 5 | Buyer cart, order creation, commission snapshots | Partial | Live wishlist and buyer order-history view implemented; cart remains preview-only and order creation is deferred until payment stage |
 | 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and approved sandbox credentials |
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
 | 8 | Entitlements and one-successful-download enforcement | Not implemented | Atomic concurrency and private signed-URL tests |
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
-| 10 | Admin console, support, audit, privacy and operations | Partial | Admin seller review and audit event path implemented; product moderation, support tooling, and operational QA remain |
+| 10 | Admin console, support, audit, privacy and operations | Partial | Seller/product moderation and buyer support-ticket intake implemented; admin support queue, privacy operations and final audit QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
 | 12 | Full QA, CI, security review and production deployment | Partial | GitHub Actions tests/build pass; current Vercel preview is blocked by account build rate limit; route smoke tests, accessibility, security review and final acceptance remain |
 
