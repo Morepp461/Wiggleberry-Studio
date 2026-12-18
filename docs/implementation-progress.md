@@ -392,3 +392,14 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Added responsive order-history styling.
 - [x] Local verification: `npm test` 5/5 and `npm run build` passed.
 - [x] Mobile Playwright E2E: add item → demo checkout → confirmation → account history shows the order → download Little Shape Safari; download filename correct and no JS/console errors.
+
+
+### 2026-12-18 — Consolidated release status after PR #27
+- [x] PR #24 merged: null-safe catalogue rendering and session restoration hardening.
+- [x] PR #25 merged: fixed the reproduced React runtime crash, added local demo checkout and confirmation, and passed responsive browser QA.
+- [x] PR #26 merged: published the original Little Shape Safari free printable.
+- [x] PR #27 merged: added browser-local demo order history and clarified demo-only behaviour.
+- [x] Main CI after PR #27 passed (run 50254422031).
+- [x] Final temporary preview built successfully and verified: homepage HTTP 200, account route HTTP 200, printable asset HTTP 200 (`image/svg+xml`). Temporary preview: https://flying-timpani-bzvcs11.tmp.now (expires after 60 minutes).
+- [ ] Production alias still serves commit 1563b308. Authenticated Vercel deployment API is currently rate-limited (`api-deployments-free-per-day`, 100/day); anonymous temporary preview cannot be promoted to the user's project/domain. Production redeploy remains pending until Vercel quota/authorized deployment is available.
+- [ ] Full authenticated Supabase end-to-end tests still need authorized test accounts. Cloudflare R2 and payment gateway remain deferred as requested.
