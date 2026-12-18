@@ -506,3 +506,5 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Run CI/build and review storage/function behavior before applying the storage migration and deploying upload/download functions.
 - [ ] Run seller upload, admin moderation, paid entitlement, expiry, and one-use download E2E with authorized adult-managed test accounts and controlled files. No test account or paid entitlement is fabricated.
 - [ ] Actual paid entitlements cannot be issued until the later payment-provider stage; this implementation intentionally does not simulate payment success.
+
+- [x] Added a seller-scoped order summary endpoint and dashboard panel. It exposes only the seller's own order line items and status; buyer contact details are not returned.
