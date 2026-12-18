@@ -18,7 +18,7 @@ Supabase project:
 - Status: `ACTIVE_HEALTHY`
 - Region: `ap-northeast-1` (Tokyo)
 - Application schema: 21 public tables with RLS enabled.
-- Remote migration history: 14 application migrations applied through `20261218103604_seller_store_profile_edit`.
+- Remote migration history: 15 application migrations applied through `20261218103844_lock_all_demo_order_basket_rows`.
 - Eight Edge Functions are ACTIVE with JWT verification enabled.
 - Private Storage bucket `product-files` is ACTIVE, non-public, PDF-only, with a 25 MiB limit.
 - Read-only data audit: one Auth account exists; role assignments=0, stores=0, products=0, orders=0, product files=0, download entitlements=0. No privileged role or demo business records were fabricated.
@@ -555,3 +555,10 @@ Agreed boundaries: Supabase is integrated and must not be reset or replaced. Clo
 - [x] Added an explicit row lock over every basket row before price calculation, including non-catalogue IDs, so concurrent product_id/quantity edits cannot alter the basket between validation and snapshot.
 - [x] Applied migration `20261218103844_lock_all_demo_order_basket_rows` and synced its source filename.
 - [ ] CI and authenticated order E2E remain required; no test order or account data was inserted.
+
+
+### 2026-12-18 — Final server-side demo order concurrency safeguard
+- [x] PR #46 merged: all rows in the buyer basket are locked before server-side demo order validation and price snapshot, including legacy/preview IDs that do not match catalogue products.
+- [x] Applied Supabase migration `20261218103844_lock_all_demo_order_basket_rows`; repository filename matches remote migration history.
+- [x] PR #45 merged: refreshed the top-level current implementation summary with the actual Supabase state and remaining launch gates.
+- [ ] Final authenticated buyer/seller/admin E2E and browser QA remain blocked on authorized adult-managed roles, real seller/product fixtures, and account settings; CI passing does not substitute for those runtime checks.
