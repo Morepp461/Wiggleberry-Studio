@@ -514,3 +514,12 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Added seller-owned storefront profile editing (shop name, unique slug, description) with column-level grants and owner/active-seller RLS; status and ownership fields remain immutable to the seller client.
 
 - [x] Added immutable per-product PDF version numbering with a unique (product_id, version) index; upload function increments version and randomized object keys, and concurrent duplicate version attempts fail safely.
+
+
+### 2026-12-18 — Private file storage and dashboard endpoints deployed to Supabase
+- [x] Applied private storage migration to the connected Supabase project; remote migration version is `20261218103441_private_product_file_storage`.
+- [x] Created/verified private bucket `product-files` with public access disabled, PDF-only MIME allow-list, and 25 MiB file limit.
+- [x] Added unique per-product file version constraint and service-role-only entitlement claim RPC. Download claims verify buyer ownership, paid order state, one-use limit, and that the file belongs to the exact purchased product.
+- [x] Deployed `upload-product-file`, `download-product-file`, `seller-order-summary`, and `admin-order-overview` Edge Functions as ACTIVE with JWT verification enabled.
+- [x] Synced the migration filename to the exact version recorded by Supabase.
+- [ ] Authenticated seller upload, moderation, buyer paid-download, and seller/admin dashboard E2E remain pending authorized test accounts and real seller/product fixtures. No users, seller roles, products, paid orders, or entitlements were fabricated.
