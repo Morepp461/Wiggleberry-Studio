@@ -223,6 +223,17 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [ ] The production deployment is still commit `68d6dc0`; the latest branch code has not reached production. Browser-side console execution could not be inspected from the HTTP fetch, so the user's reported blank screen is not yet conclusively root-caused.
 - [ ] Google and Apple providers still require provider credentials and redirect allow-list configuration in Supabase. UI buttons alone do not activate OAuth until those settings are completed.
 
+
+### 2026-12-18 — PR #19 merged; production rollout pending
+- [x] PR #19 merged to `main`; merge commit `55814603a32c4f9b7a54b0b14099382b0943db3a`.
+- [x] Includes Google and Apple OAuth buttons using Supabase PKCE, plus a root React error boundary with a visible recovery screen.
+- [x] CI Quality Gate run `50225821260` passed on code commit `00a22f5`; docs-only head CI run `50225947407` also passed.
+- [x] Production HTTP checks confirmed HTML, JavaScript, CSS, and favicon return 200; last-hour Vercel runtime error query returned no runtime errors.
+- [ ] Production still points to `68d6dc0`; Vercel has not created a deployment for merge commit `5581460` yet. Latest preview is still earlier commit `aaa8baf`.
+- [ ] Vercel Git status on later branch commits reports `build-rate-limit`. The project's Production Only setting does not exempt production builds from plan-level build/deployment quotas.
+- [ ] Browser-side runtime/console execution has not been inspected, so the reported blank screen is not yet conclusively diagnosed. The new error boundary should make future React render failures visible instead of silently blanking.
+- [ ] Google and Apple OAuth provider credentials and Supabase redirect allow-list remain external configuration tasks.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
