@@ -46,14 +46,17 @@ Deno.serve(async (req: Request) => {
     if(productError||!product||!['draft','needs_changes'].includes(product.status))
       return response({error:'Only your own draft or returned product can receive a file'},403,origin);
 
-    const key=`${user.id}/${productId}/${crypto.randomUUID()}.pdf`;
+    const {data:latestFile,error:versionError}=await service.from('product_files').select('version').eq('product_id',productId).order('version',{ascending:false}).limit(1).maybeSingle();
+    if(versionError)throw versionError;
+    const nextVersion=(latestFile?.version||0)+1;
+    const key=`${user.id}/${productId}/v${nextVersion}-${crypto.randomUUID()}.pdf`;
     const hash=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
     const sha256=Array.from(new Uint8Array(hash)).map(v=>v.toString(16).padStart(2,'0')).join('');
     const {error:uploadError}=await service.storage.from('product-files').upload(key,file,{contentType:'application/pdf',upsert:false});
     if(uploadError)throw uploadError;
     const {data:metadata,error:metadataError}=await service.from('product_files').insert({
       product_id:productId,object_key:key,original_filename:file.name.slice(0,240),
-      content_type:'application/pdf',file_size_bytes:file.size,sha256,uploaded_by:user.id,
+      content_type:'application/pdf',file_size_bytes:file.size,sha256,uploaded_by:user.id,version:nextVersion,
     }).select('id,product_id,original_filename,file_size_bytes,version,created_at').single();
     if(metadataError){await service.storage.from('product-files').remove([key]);throw metadataError;}
     return response({file:metadata},200,origin);
