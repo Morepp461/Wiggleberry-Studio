@@ -341,3 +341,15 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Vercel Production deployment `dpl_BtKudd4ifsaZ8T5hq5T6CB1oBD6k` reached `READY`; `https://wiggleberry-studio-mu.vercel.app` returned HTTP 200 after the production alias was attached.
 - [x] Persistent basket is deployed as a preview-only improvement; it does not create orders or take payments.
 - [ ] The marketplace remains not ready for real-money launch. R2 activation, approved provider onboarding, server-side order/payment lifecycle, ledger/payout/reconciliation, private file delivery, real inventory assets, and complete E2E/security/accessibility validation remain open.
+
+
+### 2026-12-18 — Full audit and mobile render-crash hardening
+- [x] Re-audited the current production deployment, Vercel delivery, frontend entry point, React error boundary, primary app render path, Supabase client initialization, and page-level data-loading paths.
+- [x] Confirmed the production alias and compiled JavaScript/CSS assets return HTTP 200; latest main CI run 50250618680 completed successfully. This does not prove the browser-side React tree renders successfully.
+- [x] Confirmed the Supabase project is healthy and the products table currently has no rows. No schema, auth settings, or production records were modified during this audit.
+- [x] Found an unsafe nullable-data assumption in live catalogue mapping: subtitle fallback called item.description.slice(0, 90) without verifying description was a string. A published product with a null description could throw during catalogue loading and trigger the global React error screen.
+- [x] Hardened live catalogue mapping to tolerate missing/blank descriptions and invalid price values, added a safe product-detail description fallback, and handled rejected session restoration without an unhandled promise rejection.
+- [ ] The exact runtime exception from the user's original browser session could not be recovered: Vercel server runtime logs do not capture React render exceptions in the visitor's browser, and no browser automation runtime is available in this audit environment. The nullable-description crash path is a concrete defect fixed, but final device reproduction is still required.
+- [ ] Full marketplace audit remains open: storefront is a preview, live inventory is empty, basket is local-only, and real checkout/orders/payments, seller ledger/payouts, private digital file storage/downloads, real launch assets, legal/support content, admin bootstrap, Google OAuth E2E, and browser/accessibility/security QA remain incomplete.
+- [ ] Cloudflare R2 and payment provider activation are intentionally deferred per current project direction. No Cloudflare or payment gateway configuration was changed.
+- [ ] Fix branch: fix/mobile-render-crash-audit-2026-12-18. Changes are subject to CI and production verification before merge.
