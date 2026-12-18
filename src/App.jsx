@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import './marketplace.css';
 import AuthPanel from './components/AuthPanel.jsx';
 import SellerApplicationForm from './components/SellerApplicationForm.jsx';
