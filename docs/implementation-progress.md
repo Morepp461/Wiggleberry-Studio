@@ -27,15 +27,17 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 
 ### 2026-12-18 — Public pages and demo workflow expansion
 - [x] Replaced modal-only product previews with dedicated product detail routes for the six illustrative product concepts.
-- [x] Added standalone routes for home, explore, categories, wishlist, basket, freebies, about, FAQ, contact, policy previews, seller application preview, seller workspace preview, buyer account preview, and a clearly labelled admin dashboard preview.
+- [x] Added standalone routes for home, explore, categories, wishlist, basket, product details, freebies, about, FAQ, contact, policy previews, learning resources, print guide, creator directory, seller application preview, seller workspace preview, buyer account preview, and a clearly labelled admin dashboard preview.
 - [x] Added mobile bottom navigation with the six approved destinations: Home, Explore, Categories, Freebies, Wishlist, Account.
 - [x] Added demonstration contact and seller application forms with explicit no-submit/no-storage notices; form completion does not create a real record.
 - [x] Added seller workspace and admin operations dashboard previews using only labelled illustrative data.
-- [x] Added Vercel SPA rewrite configuration to support direct path navigation.
+- [x] Added Vercel SPA rewrite configuration to support direct path navigation and canonical URLs.
+- [x] Added route-specific page titles, descriptions, Open Graph metadata, canonical URLs, and noindex rules for account/cart/seller/admin areas.
 - [x] Added favicon, robots.txt, sitemap.xml, canonical metadata, Open Graph and Twitter metadata.
 - [x] Preserved clear preview-only labels. No checkout, payment, product download, authentication, or payout is represented as active.
-- [ ] Build, automated tests, accessibility review, and public route smoke tests are pending verification after this branch is deployed.
-- [ ] Product page metadata is currently shared at the SPA shell level; per-product dynamic SEO metadata/SSR is not yet implemented.
+- [x] Vercel production build completed successfully for branch commit `16246823d1e172f9c1374eab15018c70f30560cf`; deployment `dpl_BT228D3asdNdhUCNgeT24p89DDsD` is `READY` at `https://wiggleberry-studio-3hzb7c2qb-morepp.vercel.app`.
+- [ ] Browser-based route smoke tests and accessibility review remain pending; the public preview URL could not be independently opened by the available inspection browser.
+- [ ] Page metadata is updated client-side after route load; server-rendered metadata/SSR is not implemented.
 
 ### 2026-12-18 — Supabase project discovery (read-only)
 - [x] Located the newly created project under the connected Wiggleberry Supabase account.
