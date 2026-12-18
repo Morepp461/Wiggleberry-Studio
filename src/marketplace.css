@@ -139,3 +139,16 @@
 .wb-support-ticket-footer button{border:1px solid #e9dfd2;background:#fffdfa;border-radius:16px;padding:7px 10px;font-size:9px;font-weight:800;color:#73685d}
 .wb-support-ticket-footer button:disabled{opacity:.5}
 @media(max-width:680px){.wb-support-ticket-footer{align-items:flex-start;flex-direction:column}.wb-support-ticket-footer>div{width:100%}.wb-support-ticket-footer button{flex:1}}
+
+.wb-social-auth{display:grid;grid-template-columns:1fr;gap:9px;margin:18px 0 12px}
+.wb-social-button{width:100%;min-height:46px;border:1px solid #e8dfd3;background:#fffdf9;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:10px;color:#51483e;font-size:12px;font-weight:800;cursor:pointer}
+.wb-social-button:disabled{opacity:.55;cursor:wait}
+.wb-google-mark{font:800 18px Arial,sans-serif;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);background-clip:text;color:transparent}
+.wb-apple-button{background:#292929;color:#fff;border-color:#292929}
+.wb-apple-mark{font-size:15px;line-height:1}
+.wb-auth-divider{display:flex;align-items:center;gap:12px;margin:14px 0;color:#a29688;font-size:10px}
+.wb-auth-divider:before,.wb-auth-divider:after{content:"";height:1px;flex:1;background:#eee5d9}
+.wb-fatal-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:#fffaf1;color:#403b34;font-family:'DM Sans',sans-serif}
+.wb-fatal-card{max-width:440px;text-align:center;background:#fff;border:1px solid #eee5d9;border-radius:24px;padding:34px;box-shadow:0 18px 50px #6d59401a}
+.wb-fatal-card>span{font-size:36px}.wb-fatal-card h1{font:600 28px 'Fredoka',sans-serif}.wb-fatal-card p{font-size:13px;line-height:1.7;color:#82796d}
+.wb-fatal-card button{border:0;border-radius:24px;background:#e99b7e;color:white;padding:13px 22px;font-weight:800}
