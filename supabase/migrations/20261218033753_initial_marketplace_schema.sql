@@ -269,6 +269,8 @@ alter table public.audit_logs enable row level security;
 
 grant usage on schema public to anon, authenticated;
 grant all on all tables in schema public to service_role;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
 grant select, insert, update on public.profiles to authenticated;
 grant select on public.user_roles to authenticated;
 grant select, insert on public.seller_applications to authenticated;
