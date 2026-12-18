@@ -17,6 +17,7 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [productFile, setProductFile] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -40,6 +41,7 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
     const amount = Math.round(Number(price) * 100);
     if (!Number.isSafeInteger(amount) || amount < 1) return setError('Enter a valid price greater than zero.');
     if (Number(ageMin) > Number(ageMax)) return setError('Minimum age cannot be greater than maximum age.');
+    if (submitForReview && !productFile) return setError('Attach a PDF file before submitting this product for moderation.');
     setBusy(true);
     try {
       const slug = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -55,7 +57,7 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
         age_max:Number(ageMax),
         page_count:Number(pages),
         product_type:productType,
-        status:submitForReview?'submitted':'draft',
+        status:'draft',
       };
       let data, saveError;
       if (product) {
@@ -66,7 +68,21 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
           .select('id,title,status,price_cents,currency,category_id,subtitle,description,age_min,age_max,page_count,product_type').single());
       }
       if (saveError) throw saveError;
-      setNotice(submitForReview?'Product submitted for moderation. A private downloadable file is still required before publication.':'Draft saved. You can submit it for moderation later.');
+      if (productFile) {
+        const uploadBody = new FormData();
+        uploadBody.append('product_id', data.id);
+        uploadBody.append('file', productFile);
+        const { error: uploadError } = await supabase.functions.invoke('upload-product-file', { body: uploadBody });
+        if (uploadError) throw uploadError;
+      }
+      if (submitForReview) {
+        const { data: submitted, error: submitError } = await supabase.from('products').update({ status:'submitted' }).eq('id', data.id).eq('seller_user_id', user.id)
+          .select('id,title,status,price_cents,currency,category_id,subtitle,description,age_min,age_max,page_count,product_type').single();
+        if (submitError) throw submitError;
+        data = submitted;
+      }
+      setProductFile(null);
+      setNotice(submitForReview?'Product file uploaded and listing submitted for moderation.':'Draft saved. Add a PDF file and submit it for moderation when ready.');
       if(product)onUpdated?.(data);else onCreated?.(data);
     } catch (err) {
       setError(err?.message || 'Product could not be saved.');
@@ -85,6 +101,7 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
     <label>Price (USD)<input required type="number" min="0.01" max="9999" step="0.01" value={price} onChange={e=>setPrice(e.target.value)} placeholder="4.99"/></label>
     <div className="wb-product-form-row"><label>Minimum age<input type="number" min="0" max="18" value={ageMin} onChange={e=>setAgeMin(e.target.value)}/></label><label>Maximum age<input type="number" min="0" max="18" value={ageMax} onChange={e=>setAgeMax(e.target.value)}/></label><label>Pages<input type="number" min="1" max="500" value={pages} onChange={e=>setPages(e.target.value)}/></label></div>
     <label>Product type<select value={productType} onChange={e=>setProductType(e.target.value)}><option value="single">Single product</option><option value="bundle">Bundle</option><option value="freebie">Freebie</option></select></label>
+    <label>Private product PDF (max 25 MB)<input type="file" accept="application/pdf,.pdf" onChange={e=>setProductFile(e.target.files?.[0]||null)}/><small>Only PDF files are accepted. Files stay private until an eligible buyer has a valid download entitlement.</small></label>
     <label className="wb-auth-check"><input type="checkbox" checked={submitForReview} onChange={e=>setSubmitForReview(e.target.checked)}/> Submit this listing for admin moderation now.</label>
     <button className="wb-primary-button" type="submit" disabled={busy||!categories.length}>{busy?'Saving…':product?'Update product':'Save product'}</button>
     {error&&<p className="wb-form-error" role="alert">{error}</p>}
