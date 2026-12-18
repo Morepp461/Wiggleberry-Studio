@@ -56,7 +56,7 @@ export default function SellerProductForm({ user, product = null, onCreated, onU
         product_type:productType,
         status:submitForReview?'submitted':'draft',
       };
-      let data,error:saveError;
+      let data, saveError;
       if (product) {
         ({data,error:saveError}=await supabase.from('products').update(values).eq('id',product.id).eq('seller_user_id',user.id)
           .select('id,title,status,price_cents,currency,category_id,subtitle,description,age_min,age_max,page_count,product_type').single());
