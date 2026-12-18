@@ -548,3 +548,9 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Authenticated E2E for sign-up/email confirmation/password recovery, buyer A/B isolation, seller profile/edit/upload/moderation, demo order, and entitlement download requires authorized buyer/seller/admin test accounts. CI build/test alone does not prove these flows.
 - [ ] Final mobile/desktop browser QA, accessibility review, and legal/policy review remain launch gates. Draft policy copy is not final legal approval.
 - [ ] Payment gateway and Cloudflare remain excluded by project instruction. Paid order capture and actual paid download entitlements are intentionally not activated.
+
+### 2026-12-18 — Lock every basket row during demo order snapshot
+- [x] Additional race-condition review found legacy/preview basket IDs do not join to published products and therefore were not locked by the original product join.
+- [x] Added an explicit row lock over every basket row before price calculation, including non-catalogue IDs, so concurrent product_id/quantity edits cannot alter the basket between validation and snapshot.
+- [x] Applied migration `20261218103844_lock_all_demo_order_basket_rows` and synced its source filename.
+- [ ] CI and authenticated order E2E remain required; no test order or account data was inserted.
