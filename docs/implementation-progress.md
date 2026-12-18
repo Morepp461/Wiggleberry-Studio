@@ -159,6 +159,17 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [ ] Product file upload, preview image upload, and actual publishing remain blocked until private R2 storage is configured.
 - [ ] Admin moderation end-to-end remains blocked until an authorized adult operator provisions the initial admin role. No account or role was fabricated.
 
+
+### 2026-12-18 — Live catalogue, wishlist, seller product editing, and write-privilege hardening
+- [x] Storefront now loads published products and active categories from Supabase; the six static concepts remain a preview fallback only when the live catalogue is empty.
+- [x] Signed-in users persist wishlist items to Supabase; guest wishlist remains browser-local. Preview-only fallback products are not written to the UUID-backed database.
+- [x] Approved sellers can create product drafts, submit listings for moderation, and edit drafts or products returned for changes.
+- [x] Admin product moderation screen supports approve, request changes, and reject. Publishing is intentionally unavailable until a private product file has been uploaded.
+- [x] Applied `client_column_privileges` migration; Supabase history records version `20261218040539`.
+- [x] Verified authenticated clients cannot update review notes, profile timestamps, publication timestamps, or support ticket status; approved seller fields remain writable under RLS.
+- [x] Updated both Edge Functions to allow only the production origin, localhost development, and the Wiggleberry Vercel preview hostname pattern. Both functions redeployed as ACTIVE version 2 with JWT verification enabled.
+- [ ] The Vercel preview for PR #19 remains blocked by the Vercel account's build rate limit. This is an external platform limit, not a code/build error; no bypass or alternate account was used.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
@@ -167,7 +178,7 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
 | 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema, RLS, migrations and client/Auth UI wired; Auth redirect settings and real mailbox tests pending |
 | 3 | Seller onboarding and admin approval | Partial | Application submission, admin-only review Edge Function, approval role/store creation, and resubmission flow implemented; end-to-end test awaits adult admin bootstrap |
-| 4 | Seller catalog CRUD, private digital-file storage, moderation | Partial | Product listing creation/draft/submission and admin moderation implemented; editing, R2 upload, private object access, and publication remain |
+| 4 | Seller catalog CRUD, private digital-file storage, moderation | Partial | Live public catalog, seller draft/create/edit/submit, and admin moderation implemented; R2 upload, private object access, and publication remain |
 | 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
 | 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and approved sandbox credentials |
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
