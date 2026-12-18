@@ -92,13 +92,25 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [ ] Migration has not yet been applied to the hosted project. Awaiting PR review/build and a final SQL safety pass before applying to the clean project.
 - [ ] Supabase Auth settings, user-facing auth UI, Edge Functions, private R2 storage, and RLS runtime tests remain outstanding.
 
+
+### 2026-12-18 — Supabase initial schema applied and verified
+- [x] PR #14 merged to `main`: https://github.com/Morepp461/Wiggleberry-Studio/pull/14; merge commit `e261989d75533c9593ce2bae2da4bf958f64ab07`.
+- [x] Vercel production deployment `dpl_3yKPMAsDDoB3M1aZhS9NEKJLZwCg` reached `READY` for that merge commit.
+- [x] Applied `initial_marketplace_schema` to the dedicated project `ggsfcjtkobbecenemscu`; Supabase migration history records version `20261218034009`.
+- [x] Verified 20 public application tables, RLS enabled on every table, and 25 policies.
+- [x] Verified public users can read published product listings but cannot read orders; authenticated users cannot insert/update orders, assign roles, or read private product files.
+- [x] Verified authenticated users can submit their own seller application; service role can access private file metadata.
+- [x] Verified three approved category taxonomy rows; no user/product/order/payment/payout sample data exists.
+- [x] Renamed the local migration file to match the remote applied migration version so repository and Supabase history remain aligned.
+- [ ] Supabase Auth client/UI, Auth redirect configuration, seller approval Edge Functions, R2 private file integration, and runtime RLS tests remain outstanding.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
 | 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR workflow and progress history |
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
-| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | CLI-generated migration and RLS policies prepared; remote application and runtime tests pending |
+| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Remote schema applied; table/RLS/grant checks pass; Auth UI and runtime policy tests pending |
 | 3 | Seller onboarding and admin approval | Demo preview only | Real role and approval tests |
 | 4 | Seller catalog CRUD, private digital-file storage, moderation | Not implemented | Upload validation, moderation and private-object tests |
 | 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
