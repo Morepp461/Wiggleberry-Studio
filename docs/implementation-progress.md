@@ -416,3 +416,9 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Mobile Playwright smoke test against the production build: added a product to the basket, opened `/checkout` without a session, confirmed the sign-in gate rendered, confirmed `form.wb-demo-checkout` was absent, and observed zero browser JS/console errors.
 - [ ] Verify signed-in continuation using an authorized adult-managed test account; no account credentials were used or created for this test.
 - [ ] This remains a local demo checkout only. It does not create server-side orders or provide real payment/order security; server-authoritative commerce remains future work.
+
+
+### 2026-12-18 — Preserve checkout destination during authentication
+- [x] Checkout-specific sign-in and email-confirmation redirects now return to `/checkout` rather than sending the buyer to the generic account page.
+- [x] The cart remains in browser storage during the authentication round-trip, so the buyer can continue with the items they selected.
+- [ ] Run CI and merge this follow-up before production release.
