@@ -42,7 +42,11 @@ begin
     raise exception 'Download limit has been reached';
   end if;
 
-  select pf.* into v_file from public.product_files pf where pf.id = v_entitlement.product_file_id;
+  select pf.* into v_file
+  from public.product_files pf
+  join public.order_items oi on oi.product_id = pf.product_id
+  where pf.id = v_entitlement.product_file_id
+    and oi.id = v_entitlement.order_item_id;
   if not found then raise exception 'Product file is unavailable'; end if;
 
   update public.download_entitlements
