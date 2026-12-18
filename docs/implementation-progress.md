@@ -1,7 +1,7 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
-Current implementation branch: `chore/disable-apple-login-2026-12-18`
+Current implementation branch: `main`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
 Repository: https://github.com/Morepp461/Wiggleberry-Studio
@@ -29,8 +29,8 @@ Authentication:
 
 Hosting:
 - Vercel project: `wiggleberry-studio`, framework Vite, production domain `https://wiggleberry-studio-mu.vercel.app`.
-- Latest known production deployment is behind `main`; a new production deployment must be verified after this change.
-- Vercel's prior daily deployment/build quota blocked the latest-main rollout. No quota bypass or plan/billing change is authorized.
+- Latest production deployment is `READY` for `main` commit `0b9579647b0ddf088a4b43b6109d8e3fd29e9982` (`dpl_EgbdXLiTi5cSggHNja4p3zoDrQgy`) with the `wiggleberry-studio-mu.vercel.app` alias.
+- The previous Vercel daily deployment/build quota issue no longer blocks this release. No quota bypass or plan/billing change was made.
 
 Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflare R2 and Airwallex remain later-stage integrations. Real catalog assets remain deferred and are not a blocker for frontend implementation. Do not activate real-money commerce or seller payouts until provider/legal eligibility and an eligible adult account holder have completed the required approvals.
 
@@ -255,6 +255,19 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Vercel preview for corrected commit `c11f86bde396c8f544e1c9889d69c5615f187392` reached `READY`: `https://wiggleberry-studio-gcm0ufktq-morepp.vercel.app` (deployment `dpl_EsaDSHuSpxTcRfPR2u9VBehsvruU`).
 - [ ] CI Quality Gate for the corrected PR head and production deployment after merge remain pending.
 
+### 2026-12-18 — PR #20 merged and production release verified
+
+- [x] PR #20 merged to `main`: https://github.com/Morepp461/Wiggleberry-Studio/pull/20.
+- [x] Merge commit: `0b9579647b0ddf088a4b43b6109d8e3fd29e9982`.
+- [x] Apple sign-in button, provider-specific OAuth branch, and unused styles removed. Google and email/password remain.
+- [x] GitHub Actions CI Quality Gate run `50248492894` passed on the PR head: `npm ci`, `npm test`, and `npm run build`.
+- [x] GitHub Actions CI Quality Gate run `50248614363` passed on the merged `main` commit.
+- [x] Vercel production deployment `dpl_EgbdXLiTi5cSggHNja4p3zoDrQgy` reached `READY` for the merge commit; alias `https://wiggleberry-studio-mu.vercel.app` is assigned and verified.
+- [x] Vercel runtime-error scan for the latest hour returned no runtime errors.
+- [x] Supabase read-only verification: project ACTIVE_HEALTHY, 20 public tables with RLS, 10 migrations through `20261218041705`, and three ACTIVE JWT-verified Edge Functions.
+- [ ] Interactive browser testing of Google OAuth and email/password remains pending; deployment readiness and clean runtime-error scan do not prove provider round-trip success.
+- [ ] Full accessibility/browser route QA, R2 private file delivery, payment lifecycle, seller ledger/payouts, real catalog assets, admin bootstrap, and legal/operational approvals remain open.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
@@ -271,7 +284,7 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
 | 10 | Admin console, support, audit, privacy and operations | Partial | Seller/product moderation, support intake and admin support inbox implemented; ticket status management, privacy operations and final audit QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
-| 12 | Full QA, CI, security review and production deployment | Partial | Corrected Vercel preview build is READY; GitHub Actions CI, production deployment, browser route/auth QA, accessibility and final security review remain pending |
+| 12 | Full QA, CI, security review and production deployment | Partial | PR and main CI pass; latest main production deployment is READY and the latest-hour runtime-error scan is clean; interactive auth, browser routes, accessibility and final security review remain pending |
 
 ## Decisions and safety gates
 
