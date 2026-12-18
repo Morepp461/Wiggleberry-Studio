@@ -177,6 +177,13 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Fixed one-to-one download entitlement relation handling in the buyer order summary.
 - [ ] Order creation and checkout remain disabled until payment integration is the final stage; download delivery remains disabled until private R2 storage is ready.
 
+
+### 2026-12-18 — Admin support inbox and URL integrity
+- [x] Added admin-only support-ticket read access and an admin inbox UI. Customer support requests remain private to the requester and assigned admin accounts.
+- [x] Added a global unique index for product slugs so public `/products/:slug` routes cannot collide between sellers.
+- [x] Applied `admin_support_and_global_product_slugs`; Supabase history records version `20261218040857`.
+- [x] Removed the one-time migration-generation workflow after the timestamped migration was created.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
@@ -191,7 +198,7 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
 | 8 | Entitlements and one-successful-download enforcement | Not implemented | Atomic concurrency and private signed-URL tests |
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
-| 10 | Admin console, support, audit, privacy and operations | Partial | Seller/product moderation and buyer support-ticket intake implemented; admin support queue, privacy operations and final audit QA remain |
+| 10 | Admin console, support, audit, privacy and operations | Partial | Seller/product moderation, support intake and admin support inbox implemented; ticket status management, privacy operations and final audit QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
 | 12 | Full QA, CI, security review and production deployment | Partial | GitHub Actions tests/build pass; current Vercel preview is blocked by account build rate limit; route smoke tests, accessibility, security review and final acceptance remain |
 
