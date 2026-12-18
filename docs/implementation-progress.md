@@ -65,6 +65,14 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Preview deployment for the pre-merge branch build also reached `READY`; Vercel build output confirms Vite production build completed.
 - [ ] Browser-based route smoke tests remain unverified because the available external page inspector could not open the deployment URLs. This is not represented as a successful browser test.
 
+
+### 2026-12-18 — Marketplace rule tests and continuous integration
+- [x] Added integer-minor-unit commission helper implementing 10% for product lines <= USD 10.00 and 15% above USD 10.00.
+- [x] Added automated boundary, rounding, invalid-input, and route-normalization tests using Node's built-in test runner.
+- [x] Added GitHub Actions CI for pull requests and main pushes: install dependencies, run tests, and build the production bundle.
+- [x] GitHub Actions run `50218203495` completed successfully; install, business-rule tests, and Vite production build all passed.
+- [ ] Browser-based route smoke tests and accessibility review remain outstanding.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
@@ -81,7 +89,7 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
 | 10 | Admin console, support, audit, privacy and operations | Demo preview only | Server-enforced permission matrix, audit and policy QA |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
-| 12 | Full QA, CI, security review and production deployment | Not complete | CI green, Vercel READY, public smoke tests and acceptance checklist |
+| 12 | Full QA, CI, security review and production deployment | Partial | CI business-rule tests and build pass; route smoke tests, accessibility, security review and final acceptance remain |
 
 ## Decisions and safety gates
 
