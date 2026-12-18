@@ -29,7 +29,7 @@ Authentication:
 
 Hosting:
 - Vercel project: `wiggleberry-studio`, framework Vite, production domain `https://wiggleberry-studio-mu.vercel.app`.
-- Latest deployment known from the previous release log was `READY` on commit `ac87dd3a9cbe0b266d2374e1716aec40bb07f83e` (`dpl_GCkMYfjii3FbaJERb12SNjkbap68`). The current session independently confirmed the production host responds HTTP 200 on `/`, `/explore`, `/account`, `/seller/apply`, and `/admin`; these checks confirm SPA delivery, not authenticated workflow success.
+- Latest production deployment is `READY` for `main` commit `1563b308856ea8f5e570ac74bab2157b26cb9b8b` (`dpl_BtKudd4ifsaZ8T5hq5T6CB1oBD6k`) with alias `https://wiggleberry-studio-mu.vercel.app`. The current session confirmed HTTP 200 on `/`; `/explore`, `/account`, `/seller/apply`, and `/admin` also returned HTTP 200 before the latest UI-only basket change. These checks confirm SPA delivery, not authenticated workflow success.
 - The previous Vercel daily deployment/build quota issue no longer blocks this release. No quota bypass or plan/billing change was made.
 
 Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflare R2 and Airwallex remain later-stage integrations. Real catalog assets remain deferred and are not a blocker for frontend implementation. Do not activate real-money commerce or seller payouts until provider/legal eligibility and an eligible adult account holder have completed the required approvals.
@@ -325,7 +325,19 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Re-audited production delivery: homepage, explore, account, seller application, and admin SPA routes each returned HTTP 200. This is a route delivery smoke check only, not a browser interaction, authentication, or end-to-end test.
 - [x] Reconfirmed Supabase project `ggsfcjtkobbecenemscu` is `ACTIVE_HEALTHY`; remote schema reports 20 public application tables with RLS enabled, 10 migration records through `20261218041705`, and three ACTIVE Edge Functions with JWT verification enabled.
 - [x] Reconfirmed Cloudflare account exists, but R2 API returns HTTP 403 / error 10042: R2 must first be enabled in Cloudflare Dashboard. No bucket or credentials were created.
-- [ ] CI/build and Vercel Preview/Production checks for this branch are pending.
+- [x] PR #22 merged to `main` as commit `1563b308856ea8f5e570ac74bab2157b26cb9b8b`.
+- [x] GitHub CI Quality Gate passed on PR and `main` push: business-rule tests and production bundle build succeeded (run `50250457088`).
+- [x] Vercel Preview deployment `dpl_6kSUqDbS1KgwrgbTooMDZbxPHC1L` reached `READY`.
+- [x] Vercel Production deployment `dpl_BtKudd4ifsaZ8T5hq5T6CB1oBD6k` reached `READY` for commit `1563b308856ea8f5e570ac74bab2157b26cb9b8b`; production alias `https://wiggleberry-studio-mu.vercel.app` is attached and returned HTTP 200.
 - [ ] Payment provider activation remains blocked pending lawful provider approval and eligible adult account-holder onboarding. No production payment, seller balance custody, or payout path may be enabled before written approval.
 - [ ] Secure server-side order/payment lifecycle, signed webhook verification, idempotent refund/reconciliation, append-only seller ledger, payout workflow, R2 private uploads/download entitlements, real product files, admin bootstrap, real Google OAuth round-trip, and full browser/E2E/accessibility QA remain incomplete.
 - [ ] Launch catalog target remains 3–5 real approved products; current illustrative concepts are not sale inventory.
+
+
+### 2026-12-18 — PR #22 production release verification
+- [x] PR #22 merged to `main`; squash merge commit `1563b308856ea8f5e570ac74bab2157b26cb9b8b`.
+- [x] CI Quality Gate passed for PR and `main` push: dependency install, business-rule tests, and Vite production build succeeded.
+- [x] Vercel Preview deployment `dpl_6kSUqDbS1KgwrgbTooMDZbxPHC1L` reached `READY`.
+- [x] Vercel Production deployment `dpl_BtKudd4ifsaZ8T5hq5T6CB1oBD6k` reached `READY`; `https://wiggleberry-studio-mu.vercel.app` returned HTTP 200 after the production alias was attached.
+- [x] Persistent basket is deployed as a preview-only improvement; it does not create orders or take payments.
+- [ ] The marketplace remains not ready for real-money launch. R2 activation, approved provider onboarding, server-side order/payment lifecycle, ledger/payout/reconciliation, private file delivery, real inventory assets, and complete E2E/security/accessibility validation remain open.
