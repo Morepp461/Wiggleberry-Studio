@@ -432,3 +432,15 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Production alias update is blocked: Vercel API returned HTTP 402 `api-deployments-free-per-day` (more than 100 deployment API calls; retry after 24 hours). The mapped CLI fallback was attempted but this sandbox has no authenticated Vercel credentials. Do not claim the live production site is fixed until a new production deployment reaches READY.
 - [ ] Signed-in continuation needs E2E with an authorized adult-managed test account. No credentials or accounts were created for this verification.
 - [ ] This remains a local demo checkout. Real server-side order creation, payment processing, and fulfillment are not implemented.
+
+
+### 2026-12-18 — Account-owned basket (replaces guest/localStorage cart)
+- [x] Guest visitors can browse products, but Add to Cart routes them to the account basket sign-in gate; no guest basket is created.
+- [x] Removed `wiggleberry-cart-preview-v1` localStorage persistence. Basket rows now load from and save to `public.cart_items` for the authenticated Supabase user.
+- [x] Added quantity update/removal and a loading state so checkout does not race account-basket restoration.
+- [x] Created and applied `account_owned_cart` migration on Supabase production project `ggsfcjtkobbecenemscu`.
+- [x] Verified `cart_items` exists with RLS enabled, a unique `(user_id, product_id)` constraint, quantity bounds 1–99, and four authenticated-only RLS policies (SELECT/INSERT/UPDATE/DELETE) bound to `auth.uid()`.
+- [x] Supabase security advisor reports no RLS-without-policy finding for `cart_items`; existing unrelated findings remain on `audit_logs`, `product_files`, `provider_events`, and leaked-password protection.
+- [ ] Run authenticated browser E2E with an authorized test account, including cross-device cart restoration and user-to-user isolation.
+- [ ] Run CI, merge this branch, deploy Production, and verify the live domain before calling the cart change released.
+- [ ] Cart supports the current demo catalogue IDs. Real order creation and server-authoritative pricing remain separate future commerce work; Cloudflare and payment gateway are unchanged/deferred.
