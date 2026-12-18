@@ -24,6 +24,7 @@ export default function AuthPanel({ session, profile, roles = [], application, a
       };
       if (provider === 'google') {
         options.queryParams = { prompt: 'select_account' };
+      }
       const { error: authError } = await supabase.auth.signInWithOAuth({
         provider,
         options,
