@@ -469,3 +469,25 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Production alias `https://wiggleberry-studio-mu.vercel.app` still serves the previous Wiggleberry build. Vercel deployment API returned HTTP 402 `api-deployments-free-per-day` with retry-after 86400 seconds; the Vercel CLI fallback reports `Logged out` in the sandbox. Do not mark the live rebrand released until a Production deployment for commit `fdd1c76e95fadf410a554d6e66bf254bc9177a7c` reaches READY and the alias smoke test shows Bumbleberry Studio.
 - [ ] Required deployment action: after Vercel's quota reset, deploy the current `main` commit to Production from the authorized Vercel account, or authorize a deployment CLI session for the correct team/project.
 - [x] Cloudflare and payment gateway remain unchanged/deferred as requested. No other product behavior was intentionally changed by the brand-only PR.
+
+
+### 2026-12-18 — Full-scope completion audit (Cloudflare and payment gateway excluded)
+- [x] Rechecked current `main`: `6d0c7806cf5cd75ca0946aa4ad179ed0d7f1b0a4`; main CI run `50274363554` completed successfully.
+- [x] Rechecked Supabase production project `ggsfcjtkobbecenemscu`: migration history includes `20261218083505_account_owned_cart`; all 21 application tables report RLS enabled. The cart table has owner-scoped SELECT/INSERT/UPDATE/DELETE policies.
+- [x] Rechecked Supabase row counts: products=0, orders=0, product_files=0, download_entitlements=0. No production demo or placeholder business data was inserted.
+- [x] Rechecked Supabase Edge Functions: only `review-seller-application`, `manage-support-ticket`, and `moderate-product` are ACTIVE (JWT verification enabled). There is no order-creation or download-delivery function.
+- [x] Rechecked security advisor: INFO findings for service-role-only tables `audit_logs`, `product_files`, and `provider_events` with no client policies; WARN finding that leaked-password protection is disabled. The three no-policy tables are intentionally server-only; leaked-password protection requires Auth dashboard configuration and remains open.
+- [x] Rechecked storefront code: six sample products are explicitly illustrative/not purchasable; the catalogue displays a preview notice. Product detail pages remain preview-only.
+- [x] Rechecked checkout/account: demo orders are stored in browser `localStorage` under the legacy key and are not server-side `orders`; therefore receipts/history do not sync across devices. Buyer account summary reads real `orders`, currently empty.
+- [x] Rechecked seller workflow: seller application, role-gated workspace, product draft submission/edit, and admin moderation UI exist. Actual product upload/publishing is blocked until private file storage and secure file workflow exist.
+- [x] Rechecked Vercel Production alias on 2026-12-18 17:21 Asia/Jakarta: HTTP 200 but still serves old Wiggleberry HTML/title. Latest deployment records are preview deployments; latest Production target remains an older `main` commit. Public rebrand is NOT deployed.
+- [ ] Production deployment for current main `6d0c7806cf5cd75ca0946aa4ad179ed0d7f1b0a4` was attempted via the authorized Vercel integration and rejected with HTTP 402 `api-deployments-free-per-day`, retry-after 86400 seconds. Existing sandbox session is stopped; CLI fallback cannot be run there. Do not bypass Vercel quota, change billing/plan, or use another account. Requires Vercel quota reset or account-owner action.
+- [ ] Implement persistent demo-order creation/history scoped to buyer accounts; keep demo status explicitly unpaid and separate from real payment state.
+- [ ] Implement seller/admin order views and server-authoritative order snapshots; no paid state or seller payout may be fabricated.
+- [ ] Implement private product file upload, metadata validation, storage policies, entitlement issuance, one-time authorization, signed delivery, and audit events. Cloudflare R2 remains excluded; an eligible private storage provider/configuration must be selected and enabled.
+- [ ] Populate the launch catalogue with real original product content/files and seller-owned inventory. Current production has zero products/files; do not claim a sellable catalogue until assets are supplied or authored and moderated.
+- [ ] Complete authenticated buyer/seller/admin E2E, cross-account isolation, cross-device basket restoration, password-reset/email-confirmation round-trip, mobile+desktop browser QA, accessibility, and security regression checks using authorized adult-managed test accounts.
+- [ ] Confirm Supabase Auth Site URL/redirect allow-list, enable leaked-password protection in Auth settings, and provision initial admin role only through an authorized adult operator. No credentials, user, or privileged role were created during this audit.
+- [ ] Re-run CI after implementation, merge only after QA, deploy Production after Vercel permits it, then verify the alias HTML/title/logo/assets and key routes.
+- [x] Cloudflare and payment gateway were not modified. No production records or storage buckets were created during this audit.
+
