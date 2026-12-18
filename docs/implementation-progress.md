@@ -1,7 +1,7 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
-Branch: `feat/marketplace-foundation-and-progress-doc`
+Branch: `docs/record-progress-tracker-deployment`
 Baseline production commit: `be384623e70d86019b57fb254d528c32d3ca7a78`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
@@ -15,19 +15,22 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 ## Progress log
 
 ### 2026-12-18 — Baseline audit and progress tracking
+- [x] PR #4 merged to main: https://github.com/Morepp461/Wiggleberry-Studio/pull/4 (merge commit `4735ad76c266d885e6bb89c4ca934e7cbd44e9f5`).
+- [x] Vercel preview deployment READY: https://wiggleberry-studio-fzkxhb3hv-morepp.vercel.app (deployment `dpl_Bqix2SrXnK1pMqnCPCva433qvLfz`).
+- [x] Vercel production deployment READY: https://wiggleberry-studio-mu.vercel.app (deployment `dpl_CtCH2Njowa63N22iCnT5Vu8sUvCd`, alias error null).
 - [x] Inspected the current `main` commit and confirmed it is `be384623e70d86019b57fb254d528c32d3ca7a78`.
 - [x] Inspected the React/Vite app, package manifest, existing product rules, payment constraints, technical architecture, data/security model, roadmap, and open constraints.
 - [x] Confirmed current production Vercel project is configured for Vite and its latest production deployment reports `READY`.
 - [x] Confirmed current repo dependencies are only React 18, React DOM, Vite and the Vite React plugin; there is no Supabase SDK, test runner, router, backend, or storage integration.
 - [x] Confirmed no Wiggleberry Supabase project exists in either connected Supabase account. Existing projects found belong to other projects and must not be reused.
 - [x] Created this mandatory progress and remaining-work document on a feature branch.
-- [ ] No application implementation changes have been made in this progress entry.
+- [x] This entry was documentation-only; no application implementation changes were made.
 
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
-| 0 | Repository audit, branch/PR workflow, progress documentation | In progress | Progress file merged; baseline and constraints recorded |
+| 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR #4 merged; preview and production Vercel deployments READY |
 | 1 | Storefront UX, real public pages, responsive/accessibility/SEO | Partial | Page-level QA, metadata, sitemap, policies/content |
 | 2 | Supabase project, migrations, Auth, roles, RLS | Blocked on project/organization selection | Project created, migrations applied, RLS tests |
 | 3 | Seller onboarding and admin approval | Not implemented | End-to-end role and approval tests |
