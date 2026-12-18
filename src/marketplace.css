@@ -71,3 +71,22 @@
 .wb-learning-grid article{background:#fff;border:1px solid #eee5d9;border-radius:18px;padding:25px;box-shadow:0 10px 28px #6d59400b}
 .wb-learning-grid article>span{font-size:30px}.wb-learning-grid h2{font:600 22px 'Fredoka';color:#51483e}.wb-learning-grid p{font-size:12px;line-height:1.8;color:#82786d}
 @media(max-width:680px){.wb-learning-grid{grid-template-columns:1fr;padding:0 20px}}
+
+.wb-auth-panel{max-width:620px;margin:0 auto;background:#fff;border:1px solid #eee5d9;border-radius:18px;padding:24px;box-shadow:0 10px 28px #6d59400b}
+.wb-auth-panel h2{font:600 27px 'Fredoka';color:#51483e;margin:18px 0 8px}
+.wb-auth-help{font-size:11px;line-height:1.8;color:#82786d}
+.wb-auth-tabs{display:flex;gap:8px;border-bottom:1px solid #eee5d9;padding-bottom:12px}
+.wb-auth-tabs button{border:0;background:#f7f1e8;color:#766b5e;border-radius:20px;padding:9px 15px;font-size:11px;font-weight:800}
+.wb-auth-tabs button.selected{background:#e9b69f;color:#51483e}
+.wb-auth-profile{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.wb-auth-avatar{width:48px;height:48px;display:grid;place-items:center;background:#f7e3d9;border-radius:50%;font-size:24px;color:#8b6454}
+.wb-auth-profile div{display:grid;gap:4px}.wb-auth-profile b{color:#51483e;font-size:14px}.wb-auth-profile small{color:#928577;font-size:10px}
+.wb-auth-roles{display:flex;justify-content:space-between;gap:15px;padding:12px 0;border-top:1px solid #f0e9df;font-size:11px}
+.wb-auth-roles span{color:#928577}.wb-auth-roles b{color:#51483e;text-transform:capitalize}
+.wb-auth-check{display:flex!important;grid-template-columns:auto 1fr;align-items:flex-start;gap:9px!important;line-height:1.7}
+.wb-auth-check input{width:15px!important;height:15px;margin-top:1px;accent-color:#c77f67}
+.wb-auth-text-button{border:0;background:transparent;color:#a66f5b;font-size:11px;font-weight:800;padding:12px 0;cursor:pointer}
+.wb-form-error{color:#9a4138;background:#fbefed;padding:12px;border-radius:10px;font-size:11px;line-height:1.6}
+.wb-seller-product-row{display:grid;grid-template-columns:1fr auto auto;gap:15px;align-items:center;padding:13px 0;border-top:1px solid #f0e9df;font-size:11px;color:#51483e}
+.wb-seller-product-row span{color:#928577;text-transform:capitalize}
+@media(max-width:680px){.wb-auth-panel{padding:18px}.wb-seller-product-row{grid-template-columns:1fr auto}.wb-seller-product-row strong{grid-column:1/-1}}
