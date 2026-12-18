@@ -208,6 +208,11 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Re-ran performance advisors: multiple-permissive-policy WARN findings are cleared. The remaining 22 unused-index INFO findings are expected on a newly created database with no real marketplace activity; indexes are retained for the planned query patterns.
 - [x] The three RLS-enabled tables without client policies (`audit_logs`, `product_files`, `provider_events`) remain intentionally service-role-only.
 
+
+### 2026-12-18 — Final CI confirmation for current PR head
+- [x] GitHub Actions CI Quality Gate run `50223538003` passed on PR head `8d84e8a`: dependency install, all five business-rule tests, and Vite production build.
+- [ ] Vercel deployment remains blocked by the account's daily free deployment quota (HTTP 402, retry-after 86400 seconds). The latest code is not yet deployed to preview or production.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
