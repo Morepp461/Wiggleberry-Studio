@@ -1,7 +1,7 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
-Current implementation branch: `feat/public-pages-demo-workflows-2026-12-18`
+Current implementation branch: `chore/disable-apple-login-2026-12-18`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
 Repository: https://github.com/Morepp461/Wiggleberry-Studio
@@ -243,7 +243,7 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Production still points to `68d6dc0`; Vercel has not created a deployment for merge commit `5581460` yet. Latest preview is still earlier commit `aaa8baf`.
 - [ ] Vercel Git status on later branch commits reports `build-rate-limit`. The project's Production Only setting does not exempt production builds from plan-level build/deployment quotas.
 - [ ] Browser-side runtime/console execution has not been inspected, so the reported blank screen is not yet conclusively diagnosed. The new error boundary should make future React render failures visible instead of silently blanking.
-- [ ] Google and Apple OAuth provider credentials and Supabase redirect allow-list remain external configuration tasks.
+- [ ] Google provider configuration is reported complete by the user; perform an interactive OAuth round-trip test. Apple sign-in is cancelled for V1.
 
 ### 2026-12-18 — Apple sign-in cancelled for V1
 
@@ -251,7 +251,9 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Removed the Apple-specific OAuth options branch and unused Apple button styles.
 - [x] Decision: Apple sign-in is deferred indefinitely for V1; no Apple Developer Team ID, Services ID, private key, or Apple Client Secret is required.
 - [ ] Verify Google OAuth with a real authorized test account after production deployment; the user reports provider setup is complete, but this session has not performed the interactive browser round-trip.
-- [ ] Run CI and deploy the resulting `main` commit to Vercel production; deployment must be confirmed READY and the production alias checked.
+- [x] Corrected a JSX brace error found by the first Vercel build after the Apple removal.
+- [x] Vercel preview for corrected commit `c11f86bde396c8f544e1c9889d69c5615f187392` reached `READY`: `https://wiggleberry-studio-gcm0ufktq-morepp.vercel.app` (deployment `dpl_EsaDSHuSpxTcRfPR2u9VBehsvruU`).
+- [ ] CI Quality Gate for the corrected PR head and production deployment after merge remain pending.
 
 ## Implementation stages
 
@@ -269,7 +271,7 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
 | 10 | Admin console, support, audit, privacy and operations | Partial | Seller/product moderation, support intake and admin support inbox implemented; ticket status management, privacy operations and final audit QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
-| 12 | Full QA, CI, security review and production deployment | Partial | GitHub Actions tests/build pass on earlier changes; current Apple-removal change needs CI, production deployment, browser route/auth QA, accessibility and final security review |
+| 12 | Full QA, CI, security review and production deployment | Partial | Corrected Vercel preview build is READY; GitHub Actions CI, production deployment, browser route/auth QA, accessibility and final security review remain pending |
 
 ## Decisions and safety gates
 
