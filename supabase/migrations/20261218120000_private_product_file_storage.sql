@@ -6,6 +6,9 @@ on conflict (id) do update set
   file_size_limit = 26214400,
   allowed_mime_types = array['application/pdf'];
 
+create unique index if not exists product_files_product_version_unique
+  on public.product_files(product_id, version);
+
 create or replace function public.claim_product_download(p_entitlement_id uuid, p_buyer_user_id uuid)
 returns table(object_key text, original_filename text, content_type text)
 language plpgsql
