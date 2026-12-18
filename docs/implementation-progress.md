@@ -422,3 +422,13 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Checkout-specific sign-in and email-confirmation redirects now return to `/checkout` rather than sending the buyer to the generic account page.
 - [x] The cart remains in browser storage during the authentication round-trip, so the buyer can continue with the items they selected.
 - [ ] Run CI and merge this follow-up before production release.
+
+
+### 2026-12-18 — Checkout sign-in release status
+- [x] PR #30 merged: checkout requires a restored authenticated Supabase session; guest visitors retain browsing and basket access but cannot see or submit the checkout form.
+- [x] PR #31 merged: OAuth and email-confirmation sign-in initiated from checkout return the buyer to `/checkout` with the local basket preserved.
+- [x] Both PRs passed GitHub Actions production build and business-rule checks. Local mobile Playwright verified that a signed-out visitor with a populated basket sees the sign-in gate, not the checkout form, with zero browser errors.
+- [x] Built and served the updated main commit in a temporary Vercel deployment; `/checkout` returned HTTP 200 and loaded the new JS bundle.
+- [ ] Production alias update is blocked: Vercel API returned HTTP 402 `api-deployments-free-per-day` (more than 100 deployment API calls; retry after 24 hours). The mapped CLI fallback was attempted but this sandbox has no authenticated Vercel credentials. Do not claim the live production site is fixed until a new production deployment reaches READY.
+- [ ] Signed-in continuation needs E2E with an authorized adult-managed test account. No credentials or accounts were created for this verification.
+- [ ] This remains a local demo checkout. Real server-side order creation, payment processing, and fulfillment are not implemented.
