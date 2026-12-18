@@ -73,6 +73,14 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] GitHub Actions run `50218203495` completed successfully; install, business-rule tests, and Vite production build all passed.
 - [ ] Browser-based route smoke tests and accessibility review remain outstanding.
 
+
+### 2026-12-18 — Commission tests and CI release
+- [x] PR #13 merged to `main`: https://github.com/Morepp461/Wiggleberry-Studio/pull/13.
+- [x] Merge commit: `40bc1cad0055818f101463f4d558bd73aea72bc6`.
+- [x] Five Node tests passed: commission threshold boundary, >USD 10 tier, integer rounding, invalid values, and route normalization.
+- [x] GitHub Actions CI run `50218271220` completed successfully, including tests and Vite production build.
+- [x] Vercel production deployment `dpl_4GTtZRwTdPvgDvVTu4SqnTRvcPeB` reached `READY` for the merge commit; production alias remains `https://wiggleberry-studio-mu.vercel.app`.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
