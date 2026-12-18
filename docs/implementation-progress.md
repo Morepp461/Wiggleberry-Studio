@@ -401,5 +401,7 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] PR #27 merged: added browser-local demo order history and clarified demo-only behaviour.
 - [x] Main CI after PR #27 passed (run 50254422031).
 - [x] Final temporary preview built successfully and verified: homepage HTTP 200, account route HTTP 200, printable asset HTTP 200 (`image/svg+xml`). Temporary preview: https://flying-timpani-bzvcs11.tmp.now (expires after 60 minutes).
-- [ ] Production alias still serves commit 1563b308. Authenticated Vercel deployment API is currently rate-limited (`api-deployments-free-per-day`, 100/day); anonymous temporary preview cannot be promoted to the user's project/domain. Production redeploy remains pending until Vercel quota/authorized deployment is available.
+- [x] Production deployment completed: `dpl_5BpDbWV114EbNanfBSYGbWKRcXVD`, READY, commit `c167aa8e9381b737560e3cf18fc9ddfe7e87955d`; alias `https://wiggleberry-studio-mu.vercel.app` attached.
+- [x] Live smoke verification: `/`, `/explore`, `/account`, JavaScript bundle, CSS bundle, and free printable SVG all returned HTTP 200. Vercel runtime error query for the last hour returned no runtime errors.
+- [x] GitHub main CI after PR #28 passed (run 50254619353).
 - [ ] Full authenticated Supabase end-to-end tests still need authorized test accounts. Cloudflare R2 and payment gateway remain deferred as requested.
