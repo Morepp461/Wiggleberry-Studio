@@ -390,4 +390,5 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Corrected preview notice wording so it accurately explains that demo orders are local-only and never create real purchases, payments, emails, digital deliveries, or seller payouts.
 - [x] Updated the FAQ to reflect that the Little Shape Safari free worksheet is now available.
 - [x] Added responsive order-history styling.
-- [ ] Re-run full browser QA and merge after CI.
+- [x] Local verification: `npm test` 5/5 and `npm run build` passed.
+- [x] Mobile Playwright E2E: add item → demo checkout → confirmation → account history shows the order → download Little Shape Safari; download filename correct and no JS/console errors.
