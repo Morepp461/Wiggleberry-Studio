@@ -184,6 +184,13 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Applied `admin_support_and_global_product_slugs`; Supabase history records version `20261218040857`.
 - [x] Removed the one-time migration-generation workflow after the timestamped migration was created.
 
+
+### 2026-12-18 — Creator directory and latest quality gate
+- [x] Added live creator directory and individual creator storefront routes using approved active stores and published products.
+- [x] Added creator attribution and route-specific SEO metadata to product/store pages.
+- [x] GitHub Actions CI Quality Gate run `50222817816` passed: npm ci, all 5 business-rule tests, and Vite production build.
+- [ ] Vercel still returns `upgradeToPro=build-rate-limit` for the current branch commit; no preview deployment exists for the latest SHA. No bypass was attempted.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
