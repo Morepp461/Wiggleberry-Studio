@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase, supabaseConfigured } from '../lib/supabase.js';
 
-export default function AuthPanel({ session, profile, roles = [], application, onSignOut }) {
+export default function AuthPanel({ session, profile, roles = [], application, authEvent, onSignOut }) {
   const [mode, setMode] = useState('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -10,6 +10,8 @@ export default function AuthPanel({ session, profile, roles = [], application, o
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+
+  useEffect(()=>{if(authEvent==='PASSWORD_RECOVERY')setMode('update');},[authEvent]);
 
   async function submit(event) {
     event.preventDefault();
@@ -22,7 +24,14 @@ export default function AuthPanel({ session, profile, roles = [], application, o
     }
     setBusy(true);
     try {
-      if (mode === 'signup') {
+      if (mode === 'update') {
+        const { error: updateError } = await supabase.auth.updateUser({ password });
+        if (updateError) throw updateError;
+        await supabase.auth.signOut();
+        setPassword('');
+        setMode('signin');
+        setMessage('Password updated. Sign in with your new password.');
+      } else if (mode === 'signup') {
         const { data, error: authError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -60,7 +69,7 @@ export default function AuthPanel({ session, profile, roles = [], application, o
     return <div className="wb-auth-panel"><div className="wb-demo-banner"><b>Account service is not configured</b><p>Supabase connection settings are missing from this deployment.</p></div></div>;
   }
 
-  if (session) {
+  if (session && mode !== 'update') {
     return <section className="wb-auth-panel">
       <div className="wb-auth-profile"><span className="wb-auth-avatar">☺</span><div><b>{profile?.display_name || session.user.user_metadata?.display_name || 'Wiggleberry member'}</b><small>{session.user.email}</small></div></div>
       <div className="wb-auth-roles"><span>Account status</span><b>Signed in</b></div>
@@ -76,12 +85,12 @@ export default function AuthPanel({ session, profile, roles = [], application, o
       <button className={mode === 'signin' ? 'selected' : ''} onClick={() => {setMode('signin');setError('');setMessage('');}}>Sign in</button>
       <button className={mode === 'signup' ? 'selected' : ''} onClick={() => {setMode('signup');setError('');setMessage('');}}>Create account</button>
     </div>
-    <h2>{mode === 'signup' ? 'A little space of your own.' : mode === 'reset' ? 'Reset your password.' : 'Welcome back.'}</h2>
+    <h2>{mode === 'signup' ? 'A little space of your own.' : mode === 'reset' ? 'Reset your password.' : mode === 'update' ? 'Choose a new password.' : 'Welcome back.'}</h2>
     <p className="wb-auth-help">Wiggleberry accounts are intended for adults managing learning resources and creator shops.</p>
     <form className="wb-demo-form" onSubmit={submit}>
       {mode === 'signup' && <label>Display name<input required maxLength="80" value={displayName} onChange={e=>setDisplayName(e.target.value)} placeholder="Your name"/></label>}
       <label>Email address<input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/></label>
-      {mode !== 'reset' && <label>Password<input required type="password" minLength="8" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label>}
+      {mode !== 'reset' && <label>Password<input required type="password" minLength="8" autoComplete={mode === 'signup' || mode === 'update' ? 'new-password' : 'current-password'} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label>}
       {mode === 'signup' && <label className="wb-auth-check"><input type="checkbox" checked={adultConfirmed} onChange={e=>setAdultConfirmed(e.target.checked)}/> I confirm this account is managed by an adult.</label>}
       <button className="wb-primary-button" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : mode === 'reset' ? 'Send reset link' : 'Sign in'}</button>
     </form>
