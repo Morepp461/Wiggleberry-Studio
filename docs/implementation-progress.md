@@ -1,6 +1,7 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
+Latest documentation merge: `35da4eb95c268d8dc0c87f8c20cd397e302f5a6c`
 Branch: `docs/log-storefront-expansion-2026-12-18`
 Baseline production commit: `ce78357c83115605d7708e433361af354a51cf9c`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
@@ -21,7 +22,8 @@ The application is an expanded storefront prototype. It is not yet a functioning
 - [x] Kept all listings explicitly marked as preview concepts; no fabricated real seller, inventory, download file, or completed order is represented.
 - [x] GitHub Vercel preview check for commit `758e5fa55c4f1f34c48b8e087f43eb2a795fb8ba` reported `success` (PR #9 preview build check).
 - [x] PR #9 merged to `main` as `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15`.
-- [ ] Production deployment check for merge commit `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15` was still `pending` at the time of this update; final production READY confirmation remains pending.
+- [x] Production Vercel Git check for merge commit `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15` subsequently reported `success` at `https://vercel.com/morepp/wiggleberry-studio/8Mh7DZPFHSsjzr9mG8DmKorxwRnM`.
+- [x] Production deployment check for the storefront code merge is successful. The following PR #10 only changed documentation; GitHub reported no deployment status for its documentation-only merge commit.
 - [ ] This is frontend-only progress. Authentication, persistence, backend, moderation, R2, real catalog, payments and payouts remain unimplemented.
 
 ### 2026-12-18 — Follow-up audit
