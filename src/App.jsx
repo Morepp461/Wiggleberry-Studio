@@ -12,7 +12,7 @@ const products = [
 const categories = ['All activities','Early Learning','Numbers & Counting','Creative Play'];
 const nav = [['home','Home','⌂'],['explore','Explore','⌕'],['categories','Categories','▦'],['freebies','Freebies','✿'],['wishlist','Wishlist','♡'],['account','Account','☺']];
 const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
-const pathFor = (page, value='') => value ? `/${page}/${value}` : `/${page}`;
+const pathFor = (page, value='') => page==='home'&&!value ? '/' : value ? `/${page}/${value}` : `/${page}`;
 function Brand(){return <a className="wb-brand" href="#/"><span className="wb-brand-icon">✿</span><span>wiggleberry<small>STUDIO</small></span></a>}
 function Eyebrow({children}){return <div className="wb-eyebrow"><span>✷</span>{children}</div>}
 function ProductArt({p,onOpen}){return <button className={`wb-product-art ${p.color}`} onClick={()=>onOpen(p)} aria-label={`Open ${p.title}`}><span className="wb-product-emoji">{p.emoji}</span><span className="wb-paper"><b>{p.mark}</b><i/><i/><small>PLAY • LEARN • GROW</small></span><span className="wb-art-spark">✦</span></button>}
@@ -22,7 +22,7 @@ function DemoNotice(){return <div className="wb-demo-banner"><span>✦</span><di
 function App(){
  const [route,setRoute]=useState(()=>window.location.pathname.split('/').filter(Boolean).join('/')||'home');
  const [category,setCategory]=useState('All activities'),[query,setQuery]=useState(''),[saved,setSaved]=useState([]),[cart,setCart]=useState([]),[menu,setMenu]=useState(false),[notice,setNotice]=useState(''),[accountTab,setAccountTab]=useState('buyer'),[formSent,setFormSent]=useState(false);
- useEffect(()=>{const update=()=>{setRoute(window.location.pathname.split('/').filter(Boolean).join('/')||'home');setMenu(false);window.scrollTo({top:0,behavior:'auto'});};window.addEventListener('popstate',update);return()=>window.removeEventListener('popstate',update);},[]);
+ useEffect(()=>{const update=()=>{setRoute(window.location.pathname.split('/').filter(Boolean).join('/')||'home');setMenu(false);setFormSent(false);setNotice('');window.scrollTo({top:0,behavior:'auto'});};window.addEventListener('popstate',update);return()=>window.removeEventListener('popstate',update);},[]);
  const [page,slug='']=route.split('/');
  const count=cart.reduce((n,item)=>n+item.qty,0);
  const shown=useMemo(()=>products.filter(p=>(category==='All activities'||p.category===category)&&(p.title+p.subtitle+p.category).toLowerCase().includes(query.toLowerCase())&&(page!=='wishlist'||saved.includes(p.id))),[category,query,page,saved]);
