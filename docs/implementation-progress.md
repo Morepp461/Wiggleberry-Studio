@@ -56,6 +56,15 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] PRs #10 and #11 updated implementation documentation.
 - [ ] No claim is made that the earlier production deployment independently passed a browser-based route smoke test.
 
+
+### 2026-12-18 — PR #12 public-page release
+- [x] PR #12 merged to `main`: https://github.com/Morepp461/Wiggleberry-Studio/pull/12.
+- [x] Merge commit: `7f832f00c5c499fa1459ecd5af6817c611405b6a`.
+- [x] Vercel production deployment `dpl_C79paLpzQU9jZsUnm5vS8GBndL4S` reached `READY` for the merge commit.
+- [x] Production deployment alias: `https://wiggleberry-studio-mu.vercel.app`.
+- [x] Preview deployment for the pre-merge branch build also reached `READY`; Vercel build output confirms Vite production build completed.
+- [ ] Browser-based route smoke tests remain unverified because the available external page inspector could not open the deployment URLs. This is not represented as a successful browser test.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
