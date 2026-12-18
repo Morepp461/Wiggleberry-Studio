@@ -1,0 +1,45 @@
+name: Generate initial Supabase migration
+
+on:
+  push:
+    branches:
+      - feat/supabase-core-schema-2026-12-18
+
+permissions:
+  contents: write
+
+jobs:
+  generate-migration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: supabase/setup-cli@v3
+        with:
+          version: v2.stable
+      - name: Generate migration with Supabase CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f supabase/config.toml ]; then
+            supabase init
+          fi
+          if ! compgen -G 'supabase/migrations/*_initial_marketplace_schema.sql' > /dev/null; then
+            supabase migration new initial_marketplace_schema
+            migration_file="$(find supabase/migrations -type f -name '*_initial_marketplace_schema.sql' | sort | tail -n 1)"
+            test -n "$migration_file"
+            cp supabase/schema.sql "$migration_file"
+            rm supabase/schema.sql
+          fi
+      - name: Commit generated migration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add supabase
+          if ! git diff --cached --quiet; then
+            git commit -m "db: generate initial marketplace schema migration"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
