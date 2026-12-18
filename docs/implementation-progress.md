@@ -508,3 +508,5 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Actual paid entitlements cannot be issued until the later payment-provider stage; this implementation intentionally does not simulate payment success.
 
 - [x] Added a seller-scoped order summary endpoint and dashboard panel. It exposes only the seller's own order line items and status; buyer contact details are not returned.
+
+- [x] Added an admin marketplace overview endpoint and panel with recent orders, product count, and pending seller application count. It is gated by a verified admin role and labels demo orders as unpaid.
