@@ -149,3 +149,15 @@
 .wb-fatal-card{max-width:440px;text-align:center;background:#fff;border:1px solid #eee5d9;border-radius:24px;padding:34px;box-shadow:0 18px 50px #6d59401a}
 .wb-fatal-card>span{font-size:36px}.wb-fatal-card h1{font:600 28px 'Fredoka',sans-serif}.wb-fatal-card p{font-size:13px;line-height:1.7;color:#82796d}
 .wb-fatal-card button{border:0;border-radius:24px;background:#e99b7e;color:white;padding:13px 22px;font-weight:800}
+
+.wb-demo-checkout{display:grid;gap:1rem;max-width:680px}
+.wb-demo-checkout>label{display:grid;gap:.45rem;font-weight:700;color:var(--ink,#3b3935)}
+.wb-demo-checkout input{width:100%;min-height:48px;border:1px solid #e6ddd1;border-radius:14px;padding:.8rem 1rem;background:#fffdf9;color:#37332f;font:inherit}
+.wb-demo-checkout input:focus{outline:3px solid #f4d8ca;border-color:#d98f73}
+.wb-order-summary{margin:.5rem 0;padding:1rem;border:1px solid #eee4d9;border-radius:18px;background:#fffdf9}
+.wb-order-summary h2{font-size:1.2rem;margin:0 0 .75rem}
+.wb-demo-disclaimer{font-size:.88rem;line-height:1.55;color:#827b72}
+.wb-order-confirmation{max-width:680px;margin:0 auto;padding:clamp(1.25rem,4vw,2.5rem);border:1px solid #eee4d9;border-radius:24px;background:#fffdf9;box-shadow:0 16px 48px #5c45300d}
+.wb-order-confirmation>span{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#f5e7d7;color:#a66f50;font-size:1.8rem}
+.wb-order-confirmation h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:.9rem 0 .5rem}
+.wb-order-confirmation .wb-basket-row{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid #f0e9e1}

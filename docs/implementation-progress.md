@@ -353,3 +353,26 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Full marketplace audit remains open: storefront is a preview, live inventory is empty, basket is local-only, and real checkout/orders/payments, seller ledger/payouts, private digital file storage/downloads, real launch assets, legal/support content, admin bootstrap, Google OAuth E2E, and browser/accessibility/security QA remain incomplete.
 - [ ] Cloudflare R2 and payment provider activation are intentionally deferred per current project direction. No Cloudflare or payment gateway configuration was changed.
 - [ ] Fix branch: fix/mobile-render-crash-audit-2026-12-18. Changes are subject to CI and production verification before merge.
+
+
+### 2026-12-18 — Demo shopping journey
+- [x] Added a clearly labelled local demo checkout from the basket, with required name/email validation and an order summary.
+- [x] Added local demo order confirmation with a reference, line items, total, and explicit no-payment/no-delivery disclosure.
+- [x] Demo orders persist only in the current browser via localStorage; no Supabase order rows, payment details, emails, file delivery, or seller payouts are created.
+- [x] Added responsive styling for checkout and order confirmation.
+- [x] Local verification: npm test passes (5/5); Vite production build passes.
+- [ ] Browser E2E on an actual mobile viewport remains pending; the sandbox has no installed browser binary.
+- [ ] Current Vercel deployment quota is exhausted for API-created deployments; Vercel CLI sandbox is unauthenticated. Production alias remains on the prior deployed commit until an authorized deployment can be created.
+
+
+### 2026-12-18 — Root-cause fix and browser QA
+- [x] Reproduced the exact fatal screen in headless Chromium at a 390×844 mobile viewport and captured the browser console exception: ReferenceError: React is not defined.
+- [x] Root cause: the app uses the classic JSX transform, but the app entry component and eight JSX component modules relied on named React hook imports without importing the React namespace used by JSX. Added explicit default React imports to all nine JSX modules.
+- [x] The earlier nullable product-description issue was an additional defensive bug, not the root cause of the reproduced screenshot. The earlier null-safe mapping changes remain in the fix already merged to main.
+- [x] Rebuilt the production bundle after the React import correction; Vite build passes.
+- [x] Browser smoke-tested 19 routes at 390×844 and 1365×900: no React fatal screen, no page errors/console errors, and no horizontal overflow.
+- [x] Exercised the complete demo shopping journey on mobile: add item → basket → checkout form → local demo order confirmation → reload; confirmation persisted in browser storage.
+- [x] Demo checkout is intentionally local-only and explicitly discloses that it creates no real order, payment, email, download, or seller payout.
+- [x] Existing unit tests pass: 5/5.
+- [ ] Authenticated Supabase E2E (Google OAuth, buyer wishlist sync, seller submission/review, seller product lifecycle, admin queue) still requires valid test accounts and a browser session connected to the configured Supabase project.
+- [ ] Production deployment is pending because the Vercel deployment API returned 402 api-deployments-free-per-day (limit 100/day). The current CLI sandbox is not authenticated to the user's Vercel account.
