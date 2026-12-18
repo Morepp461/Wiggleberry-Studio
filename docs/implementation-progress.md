@@ -126,23 +126,120 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] Re-ran Supabase advisors: the two SECURITY DEFINER exposure warnings and the unindexed-foreign-key warning are no longer reported. Remaining INFO findings are intentional service-role-only tables without client policies and unused indexes on a currently empty/new database.
 - [x] Renamed the tracked security migration to the exact version recorded by Supabase so repository migration history stays aligned.
 
+
+### 2026-12-18 — Seller application moderation workflow
+- [x] Added a service-role-only SQL RPC that checks the admin role again, locks the application row, records a review decision, creates the seller store and seller role only on approval, and writes an audit event.
+- [x] Added admin-only read policies for seller applications, stores, products, product assets, and moderation events.
+- [x] Added an authenticated Edge Function `review-seller-application`; it verifies the caller JWT, checks the caller's admin role, validates the decision, and calls the restricted SQL RPC. Function is ACTIVE, version 1, with JWT verification enabled.
+- [x] Added an admin seller-review screen with approve/reject/request-information actions.
+- [x] Added a resubmission flow when an admin requests more information; column-level UPDATE grants and RLS restrict the transition to the applicant's own row from `needs_information` to `submitted`.
+- [x] Applied `seller_application_review` and `seller_application_resubmission` migrations to the dedicated Supabase project; remote versions are `20261218035118` and `20261218035237`.
+- [x] Verified Edge Function is listed as ACTIVE and `verify_jwt=true`.
+- [ ] End-to-end admin review cannot be exercised until an authorized adult operator provisions the initial admin role to a verified adult-managed account. No account or admin role was fabricated or self-assigned.
+- [ ] Supabase Auth Site URL/redirect allow-list must be confirmed in project Auth settings; real email confirmation/reset flows need a controlled test mailbox.
+
+
+### 2026-12-18 — Admin review policies consolidated
+- [x] Consolidated overlapping SELECT policies for seller applications, stores, products, product assets, and moderation events into one policy per table/action.
+- [x] Applied migration `consolidate_read_policies`; Supabase history records version `20261218035416`.
+- [x] Re-ran Supabase advisor checks: multiple-permissive-policy warnings are cleared. Remaining INFO findings are service-role-only tables with no client policy and unused indexes on the new/empty marketplace.
+- [x] Verified the seller-review RPC can be executed by `service_role` only; anon and authenticated cannot call it. Ordinary users cannot assign roles or update review notes, but can update their own application details only when resubmission is requested.
+- [x] Renamed the tracked migration file to match the exact remote Supabase version.
+
+
+### 2026-12-18 — Seller product submission and admin moderation
+- [x] Added seller product listing creation using Supabase categories, USD integer-cent pricing, age range, page count, and product type. Sellers can save drafts or submit metadata for moderation; active seller role/store is enforced by RLS.
+- [x] Added admin product moderation queue with approve, request-changes, and reject actions.
+- [x] Added JWT-verified `moderate-product` Edge Function and service-role-only SQL RPC. Both seller-review and product-moderation RPCs now run as `SECURITY INVOKER`, are executable only by `service_role`, and re-check the admin role in SQL.
+- [x] Product publication is explicitly blocked until a private downloadable product file exists and the seller store is active.
+- [x] Applied `product_moderation` migration; Supabase history records version `20261218040301`.
+- [x] Deployed Edge Function `moderate-product` as ACTIVE with JWT verification enabled.
+- [x] Verified SQL function privileges: anon/authenticated cannot execute either admin RPC; service_role can. Both functions are SECURITY INVOKER.
+- [ ] Cloudflare account does not yet have R2 enabled; bucket listing returns the provider's instruction to enable R2 from its dashboard. Enabling storage can involve account/billing setup, so this requires the authorized adult account holder. No bucket or billable resource was created.
+- [ ] Product file upload, preview image upload, and actual publishing remain blocked until private R2 storage is configured.
+- [ ] Admin moderation end-to-end remains blocked until an authorized adult operator provisions the initial admin role. No account or role was fabricated.
+
+
+### 2026-12-18 — Live catalogue, wishlist, seller product editing, and write-privilege hardening
+- [x] Storefront now loads published products and active categories from Supabase; the six static concepts remain a preview fallback only when the live catalogue is empty.
+- [x] Signed-in users persist wishlist items to Supabase; guest wishlist remains browser-local. Preview-only fallback products are not written to the UUID-backed database.
+- [x] Approved sellers can create product drafts, submit listings for moderation, and edit drafts or products returned for changes.
+- [x] Admin product moderation screen supports approve, request changes, and reject. Publishing is intentionally unavailable until a private product file has been uploaded.
+- [x] Applied `client_column_privileges` migration; Supabase history records version `20261218040539`.
+- [x] Verified authenticated clients cannot update review notes, profile timestamps, publication timestamps, or support ticket status; approved seller fields remain writable under RLS.
+- [x] Updated both Edge Functions to allow only the production origin, localhost development, and the Wiggleberry Vercel preview hostname pattern. Both functions redeployed as ACTIVE version 2 with JWT verification enabled.
+- [ ] The Vercel preview for PR #19 remains blocked by the Vercel account's build rate limit. This is an external platform limit, not a code/build error; no bypass or alternate account was used.
+
+
+### 2026-12-18 — Buyer account and support workflows
+- [x] Added buyer account order-history view using buyer-scoped RLS for orders and order items, with entitlement status summary.
+- [x] Connected the signed-in contact page to private support-ticket creation; guest contact remains a clearly labelled sign-in/demo state and does not pretend to send email.
+- [x] Fixed one-to-one download entitlement relation handling in the buyer order summary.
+- [ ] Order creation and checkout remain disabled until payment integration is the final stage; download delivery remains disabled until private R2 storage is ready.
+
+
+### 2026-12-18 — Admin support inbox and URL integrity
+- [x] Added admin-only support-ticket read access and an admin inbox UI. Customer support requests remain private to the requester and assigned admin accounts.
+- [x] Added a global unique index for product slugs so public `/products/:slug` routes cannot collide between sellers.
+- [x] Applied `admin_support_and_global_product_slugs`; Supabase history records version `20261218040857`.
+- [x] Removed the one-time migration-generation workflow after the timestamped migration was created.
+
+
+### 2026-12-18 — Creator directory and latest quality gate
+- [x] Added live creator directory and individual creator storefront routes using approved active stores and published products.
+- [x] Added creator attribution and route-specific SEO metadata to product/store pages.
+- [x] GitHub Actions CI Quality Gate run `50222817816` passed: npm ci, all 5 business-rule tests, and Vite production build.
+- [ ] Vercel rejects deployment creation for the current branch commit with HTTP 402 `api-deployments-free-per-day`, retry-after 86400 seconds; no preview deployment exists for the latest SHA. No bypass was attempted.
+
+
+### 2026-12-18 — Support ticket workflow and deployment quota state
+- [x] Added admin support-ticket status management through a JWT-verified `manage-support-ticket` Edge Function and a service-role-only, SECURITY INVOKER SQL RPC.
+- [x] Applied `support_ticket_management`; Supabase remote migration history records version `20261218041336`.
+- [x] Corrected the tracked migration filename to exactly match Supabase history version `20261218041336`.
+- [x] Supabase now lists three ACTIVE Edge Functions, each with JWT verification enabled.
+- [x] Latest CI Quality Gate on PR head `1a1f79e` passed: install, five tests, and Vite production build.
+- [x] Latest READY Vercel preview remains on earlier commit `883624a`; current PR head has no deployment.
+- [ ] Direct deployment attempt for the current PR head was rejected by Vercel with HTTP 402 `api-deployments-free-per-day` and `retryAfter=86400` (one day). No account plan or billing setting was changed and no rate-limit workaround was attempted.
+
+
+### 2026-12-18 — Supabase policy advisor cleanup
+- [x] Consolidated the duplicate admin/seller SELECT policies for product moderation events and support tickets.
+- [x] Applied `consolidate_admin_read_policies`; Supabase history records version `20261218041705`.
+- [x] Re-ran performance advisors: multiple-permissive-policy WARN findings are cleared. The remaining 22 unused-index INFO findings are expected on a newly created database with no real marketplace activity; indexes are retained for the planned query patterns.
+- [x] The three RLS-enabled tables without client policies (`audit_logs`, `product_files`, `provider_events`) remain intentionally service-role-only.
+
+
+### 2026-12-18 — Final CI confirmation for current PR head
+- [x] GitHub Actions CI Quality Gate run `50223538003` passed on PR head `8d84e8a`: dependency install, all five business-rule tests, and Vite production build.
+- [ ] Vercel deployment remains blocked by the account's daily free deployment quota (HTTP 402, retry-after 86400 seconds). The latest code is not yet deployed to preview or production.
+
+
+### 2026-12-18 — Social sign-in and blank-screen diagnostics
+- [x] Added Supabase OAuth UI for Google and Apple using PKCE redirect flow back to `/account`.
+- [x] Added a root React error boundary with a visible recovery screen so render-time failures no longer degrade to an unexplained blank page.
+- [x] Added responsive styling for social login controls and the recovery screen.
+- [x] GitHub Actions CI Quality Gate run `50225821260` passed on commit `00a22f5`: dependency install, five business-rule tests, and Vite production build.
+- [x] Production URL responds HTTP 200; HTML, JS bundle, CSS bundle, and favicon all respond HTTP 200. Vercel runtime-error query over the last hour found no runtime errors.
+- [ ] The production deployment is still commit `68d6dc0`; the latest branch code has not reached production. Browser-side console execution could not be inspected from the HTTP fetch, so the user's reported blank screen is not yet conclusively root-caused.
+- [ ] Google and Apple providers still require provider credentials and redirect allow-list configuration in Supabase. UI buttons alone do not activate OAuth until those settings are completed.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
 |---|---|---|---|
 | 0 | Repository audit, branch/PR workflow, progress documentation | Complete | PR workflow and progress history |
 | 1 | Storefront UX, public pages, responsive/accessibility/SEO | Partial | Build, route smoke tests, accessibility and SEO QA |
-| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema/RLS verified; client/Auth UI wired; email redirect settings and real auth/RLS tests pending |
-| 3 | Seller onboarding and admin approval | Demo preview only | Real role and approval tests |
-| 4 | Seller catalog CRUD, private digital-file storage, moderation | Not implemented | Upload validation, moderation and private-object tests |
-| 5 | Buyer cart, order creation, commission snapshots | Client-side preview only | Server-side decimal-safe pricing and ownership tests |
+| 2 | Supabase schema, migrations, Auth, roles, RLS | Partial | Schema, RLS, migrations and client/Auth UI wired; Auth redirect settings and real mailbox tests pending |
+| 3 | Seller onboarding and admin approval | Partial | Application submission, admin-only review Edge Function, approval role/store creation, and resubmission flow implemented; end-to-end test awaits adult admin bootstrap |
+| 4 | Seller catalog CRUD, private digital-file storage, moderation | Partial | Live public catalog, seller draft/create/edit/submit, and admin moderation implemented; R2 upload, private object access, and publication remain |
+| 5 | Buyer cart, order creation, commission snapshots | Partial | Live wishlist and buyer order-history view implemented; cart remains preview-only and order creation is deferred until payment stage |
 | 6 | Airwallex adapter and sandbox payment lifecycle | Not implemented / externally conditional | Provider eligibility and approved sandbox credentials |
 | 7 | Webhook verification, idempotency, refunds and reconciliation | Not implemented | Signature, replay, duplicate-event and reconciliation tests |
 | 8 | Entitlements and one-successful-download enforcement | Not implemented | Atomic concurrency and private signed-URL tests |
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
-| 10 | Admin console, support, audit, privacy and operations | Demo preview only | Server-enforced permission matrix, audit and policy QA |
+| 10 | Admin console, support, audit, privacy and operations | Partial | Seller/product moderation, support intake and admin support inbox implemented; ticket status management, privacy operations and final audit QA remain |
 | 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
-| 12 | Full QA, CI, security review and production deployment | Partial | CI business-rule tests and build pass; route smoke tests, accessibility, security review and final acceptance remain |
+| 12 | Full QA, CI, security review and production deployment | Partial | GitHub Actions tests/build pass; current Vercel preview is blocked by account build rate limit; route smoke tests, accessibility, security review and final acceptance remain |
 
 ## Decisions and safety gates
 

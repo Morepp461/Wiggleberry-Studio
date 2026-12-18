@@ -49,6 +49,14 @@ Do not bypass identity/business verification, use another person's identity, mis
 ## Age and account responsibility
 Payment, banking, business, and contractual accounts must be opened and controlled by an eligible adult/legal representative in accordance with provider terms and applicable law. Do not falsify age, identity, or ownership. A parent/guardian or other legally authorized adult must handle required financial accounts and contracts.
 
+
+## Supabase account bootstrap and Auth configuration
+- The dedicated Wiggleberry Supabase project now has the application schema, RLS policies, and seller-review Edge Function deployed.
+- The Supabase Auth Site URL and allowed redirect URLs must be confirmed in the Supabase project Auth URL configuration. Production URL: `https://wiggleberry-studio-mu.vercel.app`; local development URL: `http://localhost:5173`.
+- The first `admin` role must be provisioned only by the authorized adult project owner/operator through a trusted Supabase administrative session after that adult-managed account is created and email-verified. There is intentionally no public admin bootstrap endpoint and no self-service role assignment.
+- The initial admin account must not be created by pretending a minor is an adult or by using another person's identity without authorization.
+- Seller review Edge Function requires a valid Supabase JWT and checks the database-backed admin role before calling the service-role-only review RPC.
+
 ## Pre-launch professional review
 Review platform/seller relationship, consumer protection and refunds, privacy/data handling, tax/reporting duties, copyright/takedown, provider funds flow, seller verification, and country coverage. This is a product/engineering specification, not legal, tax, or financial advice.
 
