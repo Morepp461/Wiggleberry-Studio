@@ -1,7 +1,7 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
-Branch: `docs/record-pr6-production`
+Branch: `docs/record-pr7-production`
 Baseline production commit: `be384623e70d86019b57fb254d528c32d3ca7a78`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
@@ -15,6 +15,9 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 ## Progress log
 
 ### 2026-12-18 — Baseline audit and progress tracking
+- [x] PR #7 merged to main: https://github.com/Morepp461/Wiggleberry-Studio/pull/7 (merge commit `ce78357c83115605d7708e433361af354a51cf9c`).
+- [x] PR #7 preview deployment READY: https://wiggleberry-studio-o4kju9euq-morepp.vercel.app (deployment `dpl_DkuD4oTu7ZyALNdjB6uAubbZwzQU`).
+- [x] Latest production deployment READY: https://wiggleberry-studio-mu.vercel.app (deployment `dpl_EHFgE5o6FrZA292Uer3BpGUnPikx`, alias error null).
 - [x] PR #6 merged to main: https://github.com/Morepp461/Wiggleberry-Studio/pull/6 (merge commit `1eb824a9631e9f0f0c09556c0e09a64df2bc8568`).
 - [x] PR #6 preview deployment READY: https://wiggleberry-studio-3ffdv4z6f-morepp.vercel.app (deployment `dpl_8mFi19KhB3QGeGvHhCPugKtucatc`).
 - [x] Latest production deployment READY: https://wiggleberry-studio-mu.vercel.app (deployment `dpl_74RT1ZuipcidiYtmNVzYaVaukcGy`, alias error null).
