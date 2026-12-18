@@ -4,7 +4,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const PRODUCTION_ORIGIN = 'https://wiggleberry-studio-mu.vercel.app';
-const PREVIEW_ORIGIN = /^https:\\/\\/wiggleberry-studio-[a-z0-9-]+-morepp\\.vercel\\.app$/;
+const PREVIEW_ORIGIN = /^https:\/\/wiggleberry-studio-[a-z0-9-]+-morepp\.vercel\.app$/;
 const isAllowedOrigin = (origin: string) => origin === PRODUCTION_ORIGIN || origin === 'http://localhost:5173' || PREVIEW_ORIGIN.test(origin);
 
 function response(body: unknown, status = 200, origin = '') {
