@@ -405,3 +405,13 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Live smoke verification: `/`, `/explore`, `/account`, JavaScript bundle, CSS bundle, and free printable SVG all returned HTTP 200. Vercel runtime error query for the last hour returned no runtime errors.
 - [x] GitHub main CI after PR #28 passed (run 50254619353).
 - [ ] Full authenticated Supabase end-to-end tests still need authorized test accounts. Cloudflare R2 and payment gateway remain deferred as requested.
+
+
+### 2026-12-18 — Require sign-in before checkout
+- [x] Kept browsing and adding products to the basket available to visitors; the basket is retained while the buyer signs in.
+- [x] Added an auth-session readiness state so direct visits to `/checkout` wait for Supabase session restoration before deciding whether to show checkout.
+- [x] Unauthenticated visitors now see the existing Supabase sign-in/create-account panel at checkout instead of the order form.
+- [x] Added a second guard in the demo order submit handler; a missing authenticated user cannot create a local demo order through the form handler.
+- [x] Associate demo receipts with the signed-in user ID and filter account history/receipt lookup by that ID.
+- [ ] Verify the unauthenticated checkout gate and signed-in continuation in a deployed preview; real account E2E requires an authorized adult-managed test account.
+- [ ] This remains a local demo checkout only. It does not create server-side orders or provide real payment/order security; server-authoritative commerce remains future work.
