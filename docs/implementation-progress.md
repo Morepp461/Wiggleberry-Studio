@@ -1,7 +1,7 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
 Last updated: 2026-12-18 (Asia/Jakarta)
-Branch: `chore/update-progress-audit-2026-12-18`
+Branch: `docs/log-storefront-expansion-2026-12-18`
 Baseline production commit: `ce78357c83115605d7708e433361af354a51cf9c`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
@@ -10,7 +10,7 @@ Vercel project: `wiggleberry-studio`
 
 ## Current truthful status
 
-The deployed application is a visual storefront prototype. It is not yet a functioning multi-seller marketplace. Product cards are illustrative launch previews only; no real product files/catalog have been supplied.
+The application is an expanded storefront prototype. It is not yet a functioning multi-seller marketplace. Product cards and prices are illustrative UI data only; no real product files/catalog have been supplied. Build the complete public-facing site and demo flows first; connect Supabase and Airwallex at the end of the agreed implementation sequence.
 
 ## Progress log
 
@@ -19,7 +19,9 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 - [x] Added a client-side basket preview with quantity controls, removal, and calculated USD preview totals. Checkout is explicitly disabled and does not collect payment.
 - [x] Added buyer/seller account information panels, seller information entry point, FAQ section, and responsive styling for new sections.
 - [x] Kept all listings explicitly marked as preview concepts; no fabricated real seller, inventory, download file, or completed order is represented.
-- [ ] Build and browser QA are pending because the Vercel sandbox execution endpoint is currently returning HTTP 403 Forbidden; no test result is claimed.
+- [x] GitHub Vercel preview check for commit `758e5fa55c4f1f34c48b8e087f43eb2a795fb8ba` reported `success` (PR #9 preview build check).
+- [x] PR #9 merged to `main` as `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15`.
+- [ ] Production deployment check for merge commit `dc9fe425f21f1a40fccfa0675f0e3ff50c720c15` was still `pending` at the time of this update; final production READY confirmation remains pending.
 - [ ] This is frontend-only progress. Authentication, persistence, backend, moderation, R2, real catalog, payments and payouts remain unimplemented.
 
 ### 2026-12-18 — Follow-up audit
@@ -28,8 +30,7 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 - [x] Inspected `src/App.jsx`: storefront content is hard-coded sample data; wishlist is browser-memory state only; account navigation is an explanatory notice; product detail is a local preview modal; no real buyer/seller/admin workflows exist.
 - [x] Inspected `index.html`: basic title, description, Open Graph metadata and Google Fonts are present; no sitemap/robots or full SEO/content implementation verified.
 - [x] Read-only inventory of both connected Supabase accounts confirms there is no Wiggleberry project. Primary account currently contains only Caleris testing/production; Asatriyo account contains only Janji-Kita staging/production. No existing project was modified.
-- [x] Confirmed the organization choice is still unresolved. No new Supabase project was created and no billing/ownership choice was assumed.
-- [ ] Vercel deployment re-verification is pending: Vercel project/deployment API returned HTTP 403 Forbidden in this session. Do not infer current deployment state from that failed request. The previously recorded production deployment remains the last known successful verification, not a fresh check.
+- [x] Confirmed Supabase can remain deferred until the final integration stage, as requested. No new Supabase project was created and no existing project was modified.
 - [ ] No application code was changed in this audit; no build or test was run.
 
 ## Implementation stages
@@ -47,7 +48,7 @@ The deployed application is a visual storefront prototype. It is not yet a funct
 | 8 | Entitlements and one-successful-download enforcement | Not implemented | Atomic concurrency and private signed-URL tests |
 | 9 | Seller ledger, payout workflow and reporting | Not implemented / externally conditional | Approved funds flow and reconciliation tests |
 | 10 | Admin console, support, audit, privacy and operations | Not implemented | Permission matrix, audit and policy QA |
-| 11 | Real catalog and launch content (3–5 approved products) | Blocked on owner-supplied product files/content | Approved files, previews, metadata and pricing |
+| 11 | Real catalog and launch content (3–5 approved products) | Deferred until site/platform build is ready | Approved files, previews, metadata and pricing |
 | 12 | Full QA, CI, security review and production deployment | Not complete | CI green, Vercel READY, public smoke tests and acceptance checklist |
 
 ## Decisions and safety gates
