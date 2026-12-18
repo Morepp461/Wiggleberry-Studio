@@ -444,3 +444,11 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [ ] Run authenticated browser E2E with an authorized test account, including cross-device cart restoration and user-to-user isolation.
 - [ ] Run CI, merge this branch, deploy Production, and verify the live domain before calling the cart change released.
 - [ ] Cart supports the current demo catalogue IDs. Real order creation and server-authoritative pricing remain separate future commerce work; Cloudflare and payment gateway are unchanged/deferred.
+
+
+### 2026-12-18 — Account basket release follow-up
+- [x] PR #33 merged to `main` (account-required basket UI, Supabase-backed persistence, RLS migration).
+- [x] Local production build passed; business-rule tests passed 5/5 on the account-basket branch.
+- [x] Production Supabase migration applied and verified: `cart_items` table plus four owner-only RLS policies.
+- [ ] Vercel Production deployment cannot currently be triggered: deployment API quota returned HTTP 402 `api-deployments-free-per-day` (retry after 24 hours); CLI fallback has no authenticated Vercel credentials in the build sandbox. Existing Production alias has not yet received this basket release.
+- [ ] Cross-account and cross-device browser E2E remains pending an authorized adult-managed test account. Automated browser launch in the isolated build sandbox failed before the browser test ran; do not treat it as a passed E2E test.
