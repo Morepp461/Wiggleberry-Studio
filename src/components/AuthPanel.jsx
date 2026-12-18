@@ -24,9 +24,6 @@ export default function AuthPanel({ session, profile, roles = [], application, a
       };
       if (provider === 'google') {
         options.queryParams = { prompt: 'select_account' };
-      } else if (provider === 'apple') {
-        options.scopes = 'name email';
-      }
       const { error: authError } = await supabase.auth.signInWithOAuth({
         provider,
         options,
@@ -115,9 +112,6 @@ export default function AuthPanel({ session, profile, roles = [], application, a
     <div className="wb-social-auth" aria-label="Social sign in">
       <button type="button" className="wb-social-button" onClick={() => signInWithProvider('google')} disabled={busy}>
         <span className="wb-google-mark" aria-hidden="true">G</span> Continue with Google
-      </button>
-      <button type="button" className="wb-social-button wb-apple-button" onClick={() => signInWithProvider('apple')} disabled={busy}>
-        <span className="wb-apple-mark" aria-hidden="true">●</span> Continue with Apple
       </button>
     </div>
     <div className="wb-auth-divider"><span>or use email</span></div>
