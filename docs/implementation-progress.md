@@ -529,3 +529,22 @@ Agreed boundaries: Supabase is integrated; do not reset or replace it. Cloudflar
 - [x] Verified that only an active seller can update their own shop name, slug, and description; seller status and ownership remain unmodifiable.
 - [x] Renamed the account-owned cart, server-side demo orders, demo order compatibility, and seller store profile migration files to match exact remote migration versions.
 - [ ] Authenticated seller profile update and order/upload E2E remain pending a verified active seller account and test data.
+
+
+### 2026-12-18 — Current readiness gates after core workflow implementation
+- [x] PR #38 merged: server-side unpaid demo order transaction and buyer account receipt/history.
+- [x] PR #39 merged: lock buyer basket rows during order creation and restrict Edge Function CORS origins.
+- [x] PR #40 merged: fix text basket product ID compatibility and integer-cent overflow guards.
+- [x] PR #41 merged: private PDF upload/download workflow, seller order activity, admin marketplace overview, and seller storefront profile editor.
+- [x] PR #42 merged: private storage migration history sync.
+- [x] PR #43 merged: align applied migration filenames with exact remote Supabase versions.
+- [x] Supabase now records 14 application migrations through `20261218103604_seller_store_profile_edit`; private `product-files` bucket is verified non-public, PDF-only, 25 MiB.
+- [x] Eight Supabase Edge Functions are ACTIVE with JWT verification enabled, including demo order creation, private PDF upload/download, seller order summary, and admin overview.
+- [x] Read-only production data audit: one Auth account exists; role assignments=0, stores=0, products=0, orders=0, product files=0, download entitlements=0. No privileged role, seller, product, order, or paid entitlement was fabricated.
+- [x] Security advisor recheck: no new privilege escalation finding. INFO notices for `audit_logs`, `product_files`, and `provider_events` are intentional service-role-only tables with RLS and no client policies.
+- [ ] Supabase Auth leaked-password protection remains disabled (WARN). Enable it in Supabase Dashboard → Authentication → Settings → Password Security before public account launch.
+- [ ] Initial admin role must be assigned by the authorized adult marketplace operator to a verified adult-managed account. No role was self-assigned.
+- [ ] A real approved seller/store and original product PDF/preview assets must be supplied/created and moderated. Production catalogue is currently empty; illustrative fallback concepts are not purchasable inventory.
+- [ ] Authenticated E2E for sign-up/email confirmation/password recovery, buyer A/B isolation, seller profile/edit/upload/moderation, demo order, and entitlement download requires authorized buyer/seller/admin test accounts. CI build/test alone does not prove these flows.
+- [ ] Final mobile/desktop browser QA, accessibility review, and legal/policy review remain launch gates. Draft policy copy is not final legal approval.
+- [ ] Payment gateway and Cloudflare remain excluded by project instruction. Paid order capture and actual paid download entitlements are intentionally not activated.
