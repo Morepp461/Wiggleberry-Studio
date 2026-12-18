@@ -30,7 +30,7 @@ export default function BuyerAccountSummary({ userId }) {
         <div className="wb-order-head"><div><b>Order {order.id.slice(0,8).toUpperCase()}</b><small>{new Date(order.created_at).toLocaleDateString()}</small></div><span>{order.status.replaceAll('_',' ')}</span></div>
         {(order.order_items||[]).map(item=><div className="wb-order-item" key={item.id}><span>{item.product_title_snapshot} × {item.quantity}</span><b>{currency(item.line_total_cents,order.currency)}</b></div>)}
         <div className="wb-order-total"><span>Total</span><b>{currency(order.total_cents,order.currency)}</b></div>
-        {(order.order_items||[]).some(item=>item.download_entitlements?.length>0)&&<p className="wb-auth-help">Your download entitlement is recorded. Secure file delivery will be enabled when private storage is configured.</p>}
+        {(order.order_items||[]).some(item=>Boolean(item.download_entitlements))&&<p className="wb-auth-help">Your download entitlement is recorded. Secure file delivery will be enabled when private storage is configured.</p>}
       </article>)}
     </div>}
   </section>;
