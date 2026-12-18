@@ -213,6 +213,16 @@ Agreed implementation sequence: finish public website and demo workflows first; 
 - [x] GitHub Actions CI Quality Gate run `50223538003` passed on PR head `8d84e8a`: dependency install, all five business-rule tests, and Vite production build.
 - [ ] Vercel deployment remains blocked by the account's daily free deployment quota (HTTP 402, retry-after 86400 seconds). The latest code is not yet deployed to preview or production.
 
+
+### 2026-12-18 — Social sign-in and blank-screen diagnostics
+- [x] Added Supabase OAuth UI for Google and Apple using PKCE redirect flow back to `/account`.
+- [x] Added a root React error boundary with a visible recovery screen so render-time failures no longer degrade to an unexplained blank page.
+- [x] Added responsive styling for social login controls and the recovery screen.
+- [x] GitHub Actions CI Quality Gate run `50225821260` passed on commit `00a22f5`: dependency install, five business-rule tests, and Vite production build.
+- [x] Production URL responds HTTP 200; HTML, JS bundle, CSS bundle, and favicon all respond HTTP 200. Vercel runtime-error query over the last hour found no runtime errors.
+- [ ] The production deployment is still commit `68d6dc0`; the latest branch code has not reached production. Browser-side console execution could not be inspected from the HTTP fetch, so the user's reported blank screen is not yet conclusively root-caused.
+- [ ] Google and Apple providers still require provider credentials and redirect allow-list configuration in Supabase. UI buttons alone do not activate OAuth until those settings are completed.
+
 ## Implementation stages
 
 | Stage | Scope | Status | Completion evidence required |
