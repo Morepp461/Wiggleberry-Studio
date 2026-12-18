@@ -66,3 +66,8 @@
  .wb-content-page{padding:0 20px}.wb-faq-page{padding:0 20px}.wb-freebie-library{grid-template-columns:1fr;padding:0 20px;gap:25px}.wb-freebie-library .wb-freebie-art{min-height:240px}
  .wb-dashboard-grid{grid-template-columns:1fr;padding:0 20px}.wb-account-page{margin-left:20px;margin-right:20px}
 }
+
+.wb-learning-grid{max-width:1050px;margin:0 auto 85px;padding:0 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wb-learning-grid article{background:#fff;border:1px solid #eee5d9;border-radius:18px;padding:25px;box-shadow:0 10px 28px #6d59400b}
+.wb-learning-grid article>span{font-size:30px}.wb-learning-grid h2{font:600 22px 'Fredoka';color:#51483e}.wb-learning-grid p{font-size:12px;line-height:1.8;color:#82786d}
+@media(max-width:680px){.wb-learning-grid{grid-template-columns:1fr;padding:0 20px}}
