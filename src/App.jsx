@@ -46,7 +46,7 @@ function App(){
    const [profileResult,roleResult,applicationResult,storeResult,productResult]=await Promise.all([
     supabase.from('profiles').select('id,display_name').eq('id',userId).maybeSingle(),
     supabase.from('user_roles').select('role').eq('user_id',userId),
-    supabase.from('seller_applications').select('status,submitted_at').eq('user_id',userId).maybeSingle(),
+    supabase.from('seller_applications').select('id,status,submitted_at,studio_name,contact_email,website_url,description,review_note').eq('user_id',userId).maybeSingle(),
     supabase.from('stores').select('store_name,slug,status').eq('seller_user_id',userId).maybeSingle(),
     supabase.from('products').select('id,title,status,price_cents,currency').eq('seller_user_id',userId).order('created_at',{ascending:false})
    ]);
