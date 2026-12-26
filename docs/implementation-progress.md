@@ -10,7 +10,7 @@ Repository: https://github.com/Morepp461/Wiggleberry-Studio
 
 ## Current truthful status
 
-The V1 storefront now includes account-owned baskets, server-side unpaid demo orders, buyer order history, seller product draft/moderation workflows, private PDF upload and entitlement-gated download delivery, seller order activity, seller storefront profile editing, and an admin operations overview. It is still **not a production commerce marketplace**: the catalogue has no real products/files, no seller role/store has been provisioned, paid checkout is deferred, and authenticated end-to-end launch QA is outstanding. One existing Auth account has been assigned the `admin` role in Supabase; the documentation record is PR #48 (open, documentation-only).
+The V1 storefront now includes account-owned baskets, server-side unpaid demo orders, buyer order history, seller product draft/moderation workflows, private PDF upload and entitlement-gated download delivery, seller order activity, seller storefront profile editing, and an admin operations overview. It is still **not a production commerce marketplace**: the catalogue has no real products/files, no seller role/store has been provisioned, paid checkout is deferred, and authenticated end-to-end launch QA is outstanding. One existing Auth account has been assigned the `admin` role in Supabase; documented in merged PR #48 (documentation-only).
 
 Supabase project:
 - Project: `Wiggleberry-Studio-production`
@@ -21,7 +21,7 @@ Supabase project:
 - Remote migration history: 15 application migrations applied through `20261218103844_lock_all_demo_order_basket_rows`.
 - Eight Edge Functions are ACTIVE with JWT verification enabled.
 - Private Storage bucket `product-files` is ACTIVE, non-public, PDF-only, with a 25 MiB limit.
-- Latest recorded data audit before admin provisioning: one Auth account existed; stores=0, products=0, orders=0, product files=0, download entitlements=0. The existing account has since been assigned the `admin` role; see PR #48 and `docs/admin-provisioning.md`. No seller, store, product, order, file, or entitlement records were fabricated.
+- Latest recorded data audit before admin provisioning: one Auth account existed; stores=0, products=0, orders=0, product files=0, download entitlements=0. The existing account has since been assigned the `admin` role; see merged PR #48 and `docs/admin-provisioning.md`. No seller, store, product, order, file, or entitlement records were fabricated.
 
 Authentication:
 - Email/password sign-up, sign-in, sign-out, and password recovery UI are implemented.
@@ -574,6 +574,6 @@ Agreed boundaries: Supabase is integrated and must not be reset or replaced. Clo
 - [x] Verified `https://wiggleberry-studio-mu.vercel.app/` now returns HTTP 200 and its live HTML title, description, and Open Graph identity show Bumbleberry Studio.
 - [x] Verified the live JavaScript bundle references the uploaded PNG asset and the image endpoint returns HTTP 200.
 - [x] No application source, design, database schema, database records, environment variables, or Vercel project settings were changed during this deployment recovery.
-- [ ] PR #48 (`docs: record initial admin provisioning`) remains open and documentation-only; its CI and Vercel preview checks passed. Merge after review to bring the admin provisioning record into `main`.
+- [x] PR #48 (`docs: record initial admin provisioning`) merged after its CI and Vercel preview checks passed; `docs/admin-provisioning.md` is now part of `main`.
 - [ ] Authenticated browser QA for buyer/seller/admin flows, real seller/store/catalogue setup, leaked-password protection, accessibility, and legal/policy review remain launch gates.
 - [ ] Payment gateway remains deferred; Cloudflare R2 remains excluded. No paid checkout or seller payout is active.
