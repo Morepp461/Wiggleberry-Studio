@@ -601,4 +601,8 @@ Agreed boundaries: Supabase is integrated and must not be reset or replaced. Clo
 ### 2026-12-26 — Production canonical URL correction
 - [x] Verified the Vercel production alias `https://wiggleberry-studio-mu.vercel.app/` resolves to the latest READY deployment and returns HTTP 200.
 - [x] Found the static canonical and Open Graph URL in `index.html` still pointed to an unassigned `bumbleberry-studio-mu.vercel.app` hostname.
-- [ ] Correct the static canonical and Open Graph URL to the verified production alias; run CI, preview/production deployment, and verify the live HTML after merge.
+- [x] Corrected the static canonical and Open Graph URL to `https://wiggleberry-studio-mu.vercel.app/`; PR #52 merged to main as `8f46f1225966793eaecf8c0aa13b40b9f17503c4`.
+- [x] CI Quality Gate run `51907702907` passed (dependency install, business-rule tests, and production build); Vercel deployment `dpl_DFY5Z8a15pkwmYYDqpGV6q3L2k9d` reached `READY` and production alias was assigned.
+- [x] Live homepage HTML returned HTTP 200 with canonical and Open Graph URLs matching the verified production alias. Uploaded official PNG asset returned HTTP 200 (`image/png`, 566,065 bytes).
+
+- [ ] Supabase restoration remains in `COMING_UP` despite a successful restore request. Database connectivity is still refused/timing out; repeat migration/schema/security verification only after it reaches `ACTIVE_HEALTHY`.
