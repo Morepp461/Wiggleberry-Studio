@@ -584,3 +584,15 @@ Agreed boundaries: Supabase is integrated and must not be reset or replaced. Clo
 - [x] Removed the existing account's personal email address and Auth user UUID from the current `docs/admin-provisioning.md` source.
 - [x] Kept the operational fact that the existing Auth account has the `admin` role, without publishing identity details.
 - [ ] Earlier commit history still contains the original documentation version. Full historical removal would require a coordinated Git history rewrite and force-push; it is not performed as part of this safe current-file redaction.
+
+
+### 2026-12-26 — Continued completion audit and Supabase recovery
+- [x] Re-audited the current main branch, application entry points, auth/product/order components, test suite, migration inventory, CI status, and production deployment history.
+- [x] Confirmed the latest main commit 9b943617919ce5ffb412d3ba42fad851797811a2 has a successful GitHub Actions CI run (51907209047) and a successful Vercel Git status.
+- [x] Confirmed all eight deployed Supabase Edge Functions are still listed as ACTIVE with JWT verification enabled.
+- [x] Found the production Supabase project had become INACTIVE, which made direct database verification unavailable and contradicted the older ACTIVE_HEALTHY status recorded above.
+- [x] Requested restoration of the existing Supabase project. The restore request returned success; the project is currently COMING_UP.
+- [ ] Database migration/table queries currently fail with connection timeout/refused while Supabase is starting. Recheck after status becomes ACTIVE_HEALTHY; do not apply migrations or make schema/data changes until the existing remote history and schema can be read.
+- [ ] Complete authenticated buyer/seller/admin E2E, OAuth/email recovery checks, storage entitlement/download tests, security/performance advisor review, mobile/desktop accessibility QA, and legal/policy review.
+- [ ] Payment gateway and real catalogue products remain explicitly excluded from the 100% implementation target.
+- [ ] Do not mark launch readiness complete until the above non-deferred acceptance gates are verified. No production dummy accounts, stores, products, orders, or entitlements were created during this audit.
