@@ -577,3 +577,10 @@ Agreed boundaries: Supabase is integrated and must not be reset or replaced. Clo
 - [x] PR #48 (`docs: record initial admin provisioning`) merged after its CI and Vercel preview checks passed; `docs/admin-provisioning.md` is now part of `main`.
 - [ ] Authenticated browser QA for buyer/seller/admin flows, real seller/store/catalogue setup, leaked-password protection, accessibility, and legal/policy review remain launch gates.
 - [ ] Payment gateway remains deferred; Cloudflare R2 remains excluded. No paid checkout or seller payout is active.
+
+
+### 2026-12-26 — Public repository privacy cleanup
+- [x] Confirmed the repository visibility is public.
+- [x] Removed the existing account's personal email address and Auth user UUID from the current `docs/admin-provisioning.md` source.
+- [x] Kept the operational fact that the existing Auth account has the `admin` role, without publishing identity details.
+- [ ] Earlier commit history still contains the original documentation version. Full historical removal would require a coordinated Git history rewrite and force-push; it is not performed as part of this safe current-file redaction.
