@@ -1,6 +1,6 @@
 # Wiggleberry Studio — Implementation Progress & Remaining Work
 
-Last updated: 2026-12-18 (Asia/Jakarta)
+Last updated: 2026-12-26 (Asia/Jakarta)
 Current implementation branch: `main`
 Production domain: https://wiggleberry-studio-mu.vercel.app/
 Vercel project: `wiggleberry-studio`
@@ -10,7 +10,7 @@ Repository: https://github.com/Morepp461/Wiggleberry-Studio
 
 ## Current truthful status
 
-The V1 storefront now includes account-owned baskets, server-side unpaid demo orders, buyer order history, seller product draft/moderation workflows, private PDF upload and entitlement-gated download delivery, seller order activity, seller storefront profile editing, and an admin operations overview. It is still **not a production commerce marketplace**: the catalogue has no real products/files, no seller/admin roles have been provisioned, paid checkout is deferred, and authenticated end-to-end launch QA is outstanding.
+The V1 storefront now includes account-owned baskets, server-side unpaid demo orders, buyer order history, seller product draft/moderation workflows, private PDF upload and entitlement-gated download delivery, seller order activity, seller storefront profile editing, and an admin operations overview. It is still **not a production commerce marketplace**: the catalogue has no real products/files, no seller role/store has been provisioned, paid checkout is deferred, and authenticated end-to-end launch QA is outstanding. One existing Auth account has been assigned the `admin` role in Supabase; the documentation record is PR #48 (open, documentation-only).
 
 Supabase project:
 - Project: `Wiggleberry-Studio-production`
@@ -21,7 +21,7 @@ Supabase project:
 - Remote migration history: 15 application migrations applied through `20261218103844_lock_all_demo_order_basket_rows`.
 - Eight Edge Functions are ACTIVE with JWT verification enabled.
 - Private Storage bucket `product-files` is ACTIVE, non-public, PDF-only, with a 25 MiB limit.
-- Read-only data audit: one Auth account exists; role assignments=0, stores=0, products=0, orders=0, product files=0, download entitlements=0. No privileged role or demo business records were fabricated.
+- Latest recorded data audit before admin provisioning: one Auth account existed; stores=0, products=0, orders=0, product files=0, download entitlements=0. The existing account has since been assigned the `admin` role; see PR #48 and `docs/admin-provisioning.md`. No seller, store, product, order, file, or entitlement records were fabricated.
 
 Authentication:
 - Email/password sign-up, sign-in, sign-out, and password recovery UI are implemented.
@@ -31,9 +31,9 @@ Authentication:
 
 Hosting:
 - Vercel project: `wiggleberry-studio`, framework Vite, production alias `https://wiggleberry-studio-mu.vercel.app`.
-- Deployment verification is intentionally outside this work session per the current instruction; merging to `main` is expected to trigger the connected Vercel deployment.
+- Production alias `https://wiggleberry-studio-mu.vercel.app` now points to READY deployment `dpl_FWmH7TQB1zEyDM1oJEqG3zmBhhp3` built from `main` commit `b2017ef8696b3d94cf7c9f43e4a2435c5f1b1620`. Live homepage HTML and the uploaded Bumbleberry logo asset were independently fetched successfully (HTTP 200) on 2026-12-26.
 
-Agreed boundaries: Supabase is integrated and must not be reset or replaced. Cloudflare R2 and the payment gateway remain excluded. Demo orders are unpaid and do not create payment attempts, paid status, download entitlements, or seller payouts. Real-money commerce and seller payouts must wait for provider/legal eligibility and an eligible adult account holder. A real approved seller, original product files, initial admin provisioning, and authenticated E2E QA are required before the catalogue and dashboards can be considered operationally launch-ready.
+Agreed boundaries: Supabase is integrated and must not be reset or replaced. Cloudflare R2 and the payment gateway remain excluded. Demo orders are unpaid and do not create payment attempts, paid status, download entitlements, or seller payouts. Real-money commerce and seller payouts must wait for provider/legal eligibility and an eligible adult account holder. A real approved seller, original product files, authenticated E2E QA, and the remaining security/account checks are required before the catalogue and dashboards can be considered operationally launch-ready. Initial admin provisioning is complete and documented in PR #48.
 
 ## Progress log
 
@@ -562,3 +562,18 @@ Agreed boundaries: Supabase is integrated and must not be reset or replaced. Clo
 - [x] Applied Supabase migration `20261218103844_lock_all_demo_order_basket_rows`; repository filename matches remote migration history.
 - [x] PR #45 merged: refreshed the top-level current implementation summary with the actual Supabase state and remaining launch gates.
 - [ ] Final authenticated buyer/seller/admin E2E and browser QA remain blocked on authorized adult-managed roles, real seller/product fixtures, and account settings; CI passing does not substitute for those runtime checks.
+
+
+### 2026-12-26 — Production deployment recovery and uploaded brand logo verification
+- [x] Audited the connected repository `Morepp461/Wiggleberry-Studio`, its `main` source, recent pull requests, and linked Vercel project.
+- [x] Confirmed the approved public brand is **Bumbleberry Studio** while the repository and Vercel project identifiers remain Wiggleberry.
+- [x] Confirmed the uploaded source image `Bumbleberry Studio.png` exists at the repository root and is imported by `src/App.jsx` through `../Bumbleberry Studio.png`.
+- [x] Confirmed the production bundle references the emitted asset `/assets/Bumbleberry%20Studio-DqhChO48.png`; the asset returned HTTP 200 with `image/png`.
+- [x] Identified the live alias was still attached to the pre-rebrand production deployment built from commit `965a56da66c70e7d5b391dcf28c2b7be973423f8`.
+- [x] Created a new Vercel Production deployment from current `main` commit `b2017ef8696b3d94cf7c9f43e4a2435c5f1b1620`; deployment `dpl_FWmH7TQB1zEyDM1oJEqG3zmBhhp3` reached `READY` and the Production alias was assigned successfully.
+- [x] Verified `https://wiggleberry-studio-mu.vercel.app/` now returns HTTP 200 and its live HTML title, description, and Open Graph identity show Bumbleberry Studio.
+- [x] Verified the live JavaScript bundle references the uploaded PNG asset and the image endpoint returns HTTP 200.
+- [x] No application source, design, database schema, database records, environment variables, or Vercel project settings were changed during this deployment recovery.
+- [ ] PR #48 (`docs: record initial admin provisioning`) remains open and documentation-only; its CI and Vercel preview checks passed. Merge after review to bring the admin provisioning record into `main`.
+- [ ] Authenticated browser QA for buyer/seller/admin flows, real seller/store/catalogue setup, leaked-password protection, accessibility, and legal/policy review remain launch gates.
+- [ ] Payment gateway remains deferred; Cloudflare R2 remains excluded. No paid checkout or seller payout is active.
