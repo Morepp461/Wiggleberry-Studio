@@ -596,3 +596,9 @@ Agreed boundaries: Supabase is integrated and must not be reset or replaced. Clo
 - [ ] Complete authenticated buyer/seller/admin E2E, OAuth/email recovery checks, storage entitlement/download tests, security/performance advisor review, mobile/desktop accessibility QA, and legal/policy review.
 - [ ] Payment gateway and real catalogue products remain explicitly excluded from the 100% implementation target.
 - [ ] Do not mark launch readiness complete until the above non-deferred acceptance gates are verified. No production dummy accounts, stores, products, orders, or entitlements were created during this audit.
+
+
+### 2026-12-26 — Production canonical URL correction
+- [x] Verified the Vercel production alias `https://wiggleberry-studio-mu.vercel.app/` resolves to the latest READY deployment and returns HTTP 200.
+- [x] Found the static canonical and Open Graph URL in `index.html` still pointed to an unassigned `bumbleberry-studio-mu.vercel.app` hostname.
+- [ ] Correct the static canonical and Open Graph URL to the verified production alias; run CI, preview/production deployment, and verify the live HTML after merge.
